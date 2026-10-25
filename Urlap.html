@@ -43,6 +43,12 @@ legend.qt{margin-bottom:8px}
 .qt .sub{display:block}
 .qt .sub.inl{display:inline;margin:0 2px 0 4px}
 .vchoice.swatch:empty{display:none}
+/* a színminták kártyái sötét módban is világosak, hogy a színek hűen látsszanak */
+.vchoice.swatch .vopt,.vopt:has(svg.sw){--fg:#241f1a;--muted:#6d645a;--card:#fffdf9;--line:#ddd5c9;--accent:#8a5a2b;--solid:#a9b8a4;--wood:#d2a46c;--wood-l:#a8743f;--stone:#dcd9d3;--stone-v:#9f988e;background:#fffdf9;color:#241f1a;border-color:#ddd5c9}
+.vchoice.swatch .vopt.on,.vopt.on:has(svg.sw){background:#f4e8da;border-color:#8a5a2b}
+.vchoice.swatch .vopt small,.vopt:has(svg.sw) small{color:#6d645a}
+.vchoice.swatch .ic .room{stroke:#ddd5c9}.vchoice.swatch .ic .q{fill:#6d645a}
+.idline{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
 .toc svg{width:28px;height:28px;flex:none}
 .toc .s{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .toc .f{fill:var(--accent)}
@@ -235,7 +241,8 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     <!-- 0. Bevezető -->
     <section class="step" data-step="0">
       <h1 tabindex="-1">Konyha igényfelmérő</h1>
-      <p class="lead">Írja le, milyen konyhát szeretne. Kb. 10–15 perc.</p>
+      <p class="lead">A kérdéseken végighaladva megadhatja, milyen konyhát szeretne. Ha valami nem egyértelmű, a végén jelezheti, és minden kérdésére válaszolunk. Kb. 10–15 perc.</p>
+      <p class="sub">A kitöltés semmire nem kötelez, és regisztrálni sem kell. A végén tájékoztató ársávot kap.</p>
       <div class="intro">
         <p class="it">Így halad a lap</p>
         <ol class="toc">
@@ -710,6 +717,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <label class="q" data-q="forras_info"><span class="qt">Részletek <span class="sub">pl. ki ajánlott, melyik hirdetés</span></span><input name="forras_info" maxlength="200"></label>
       </div>
       <label class="q" data-q="megj"><span class="qt">Egyéb kérések, megjegyzések, fontos tudnivalók <span class="sub">Bármi, amit fontosnak tart.</span></span><textarea name="megj" rows="4" maxlength="3000"></textarea></label>
+      <label class="q" data-q="visszajelzes"><span class="qt">Minden érthető volt? <span class="sub">Ha valami nem volt világos, vagy szívesen hozzátenne valamit, írja meg. Ez segít, hogy az igényfelmérőt tovább fejlesszük.</span></span><textarea name="visszajelzes" rows="3" maxlength="2000"></textarea></label>
       <details class="note">
         <summary><strong>Adatkezelési tájékoztató</strong></summary>
         <p><strong>Adatkezelő:</strong> Kávai Bútor Kft., 1156 Budapest, Nyírpalota út 16. 1. em. 6., cégjegyzékszám: 01-09-452385, e-mail: ajanlat@kavaibutor.hu.</p>
@@ -736,6 +744,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
 
   <section id="result" class="result" hidden tabindex="-1" aria-live="polite">
     <p class="snum">Az Ön konyhája</p>
+    <p class="idline" id="idline" hidden></p>
     <p class="dream" id="dream"></p>
     <div class="kdraw" id="kdraw"></div>
     <p id="dream2"></p>
@@ -819,7 +828,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
   function $(id){return document.getElementById(id);}
   var f=$('f'), steps=[].slice.call(f.querySelectorAll('.step')), nextBtn=$('next'), backBtn=$('back'), errBox=$('err');
   var MODE=(typeof google!=='undefined'&&google.script&&google.script.run)?'gas':(API_URL?'fetch':'preview');
-  if(MODE!=='preview') document.documentElement.setAttribute('data-theme','light');
+  document.documentElement.setAttribute('data-theme','dark');   // mindig a sötét, meleg színvilág
   if(MODE==='preview') $('previewBanner').hidden=false;
   var TEST=false;
   try{
@@ -868,12 +877,12 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     fal_a:{s:8,r:1}, fal_b:{s:8,r:1,show:function(d){return nWalls(d.alak)>=2;}}, fal_c:{s:8,r:1,show:function(d){return nWalls(d.alak)>=3;}},
     mag:{s:8,r:1}, kiallasok:{s:8}, tudomas:{s:8,c:1,r:1},
     ugyfel:{s:9,r:1}, cegnev:{s:9,show:function(d){return d.ugyfel==='Cég';}},
-    tel:{s:9,r:1}, nyelv:{s:9,r:1}, forras:{s:9,r:1}, forras_info:{s:9}, megj:{s:9}, gdpr:{s:9,c:1,r:1}
+    tel:{s:9,r:1}, nyelv:{s:9,r:1}, forras:{s:9,r:1}, forras_info:{s:9}, megj:{s:9}, visszajelzes:{s:9}, gdpr:{s:9,c:1,r:1}
   };
   // Ezek nem mennek külön mezőként (jelölőnégyzetek, fotófeltöltők, összevont alkérdések)
   var NOSAVE={gdpr:1,tudomas:1,villanyfoto:1,egyedifoto:1,front_arny:1,pult_arny:1,hatlap_arny:1};
   // Személyes adat: csak a beküldéskor megy el (kitöltés közben név nélkül mentünk)
-  var PERSONAL={nev:1,email:1,tel:1,cegnev:1,megj:1};
+  var PERSONAL={nev:1,email:1,tel:1,cegnev:1,megj:1,visszajelzes:1};
 
   var PRIO={'Gyorsan meglegyen':'A gyorsaság','Olcsó legyen':'Az ár','Szép legyen':'A külső','Funkcionális legyen':'A funkció','Tartós, strapabíró legyen':'A tartósság','Különleges, egyedi megoldások legyenek':'Az egyediség'};
 
@@ -1417,7 +1426,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
   }
 
   // ===== Lépések =====
-  var cur=0, SID='', lastD=null;
+  var cur=0, SID='', lastD=null, IGID='';
   function go(n){
     steps.forEach(function(sec){ sec.hidden=(+sec.getAttribute('data-step')!==n); });
     cur=n;
@@ -1466,7 +1475,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     var meta={perc:perc,valaszok:valaszok,auto:c.auto,hp:(f.elements.website&&f.elements.website.value)||'',fotok:photoCount()};
     nextBtn.disabled=true; backBtn.disabled=true; nextBtn.textContent='Küldés…';
     send({action:'submit',sid:SID,test:TEST,step:LAST,answers:answers,meta:meta}).then(function(r){
-      showResult(c.answers,dream,meta,(r&&r.calc)||null,!!(r&&r.fast)); uploadPhotos();
+      IGID=(r&&r.id)||''; showResult(c.answers,dream,meta,(r&&r.calc)||null,!!(r&&r.fast)); uploadPhotos();
     },function(r){
       nextBtn.disabled=false; backBtn.disabled=false; nextBtn.textContent='Beküldöm';
       if(r&&r.error==='already'){ go(1); showAlready(true); return; }
@@ -1483,6 +1492,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     $('dream2').textContent=dream.extra.join(' ');
     $('dream2').hidden=!dream.extra.length;
     $('stat').textContent=meta.perc+' perc alatt '+meta.valaszok+' kérdésre válaszolt. Köszönjük, hogy ilyen részletesen leírta!';
+    $('idline').textContent=IGID?'Az igényfelmérő azonosítója: '+IGID:''; $('idline').hidden=!IGID;
     var b=calc&&calc.band, net=calc?!!calc.net:a.ugyfel==='Cég', rows='', basis=net?'nettó, + '+Math.round(VAT*100)+'% ÁFA':'bruttó';
     var demo=a.bontas==='Igen'||a.bontas==='Nem tudom';
     if(calc&&!fast){
@@ -1551,7 +1561,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
   function showDone(v){
     var email=(lastD&&lastD.email)||'';
     var t={'Tervezés':'Hamarosan hívjuk, és egyeztetjük a tervezést.','Kérek visszahívást':'Hamarosan hívjuk a megadott számon.','Csak tájékozódik':'Ha később döntene, keressen minket bátran.'}[v]||'';
-    var txt=(email?'Visszaigazolást küldtünk ide: '+email+'. ':'')+t;
+    var txt=(IGID?'Azonosító: '+IGID+'. ':'')+(email?'Visszaigazolást küldtünk ide: '+email+'. ':'')+t;
     if(MODE==='preview') txt='Előnézet: semmi nem mentődött, e-mail sem ment ki. '+t;
     $('donetext').textContent=txt;
     $('result').hidden=true; var dn=$('done'); dn.hidden=false;
@@ -1597,7 +1607,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
   $('pt_logout').addEventListener('click',function(){ $('pt_answers').innerHTML=''; $('pt_draw').innerHTML=''; $('pt_price').innerHTML=''; $('pt_otp').value=''; ptScreen('pt_email'); });
   function renderView(v){
     var a=v.answers||{};
-    $('pt_date').textContent=v.date?'Beküldve: '+v.date:'';
+    $('pt_date').textContent=(a.azonosito?'Azonosító: '+a.azonosito+' · ':'')+(v.date?'Beküldve: '+v.date:'');
     $('pt_dream').textContent=a.konyha||dreamText(a).text;
     $('pt_draw').innerHTML=drawKitchen(a);
     var rows='';
