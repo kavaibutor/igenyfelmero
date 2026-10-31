@@ -1635,7 +1635,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
   function showResult(a,dream,meta,calc,fast){
     f.hidden=true; $('prog').hidden=true;
     $('dream').textContent=dream.main;
-    $('kdraw').innerHTML=drawKitchen(a);
+    $('kdraw').innerHTML='';   // a rajz egyelőre kikerült (a logikáját még megbeszéljük)
     $('dream2').textContent=dream.extra.join(' ');
     $('dream2').hidden=!dream.extra.length;
     $('stat').textContent=meta.perc+' perc alatt '+meta.valaszok+' kérdésre válaszolt. Köszönjük, hogy ilyen részletesen leírta!';
@@ -1646,10 +1646,8 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
       if(b){
         var e=calc.extras||{};
         rows+='<tr><th>Bútor<small>tájékoztató ársáv, '+basis+'</small></th><td>'+band(calc.furniture)+'</td></tr>';
-        rows+='<tr class="apart"><th>Járulékos költségek<small>'+basis+'</small></th><td></td></tr>';
-        rows+='<tr><th>Szállítás</th><td>'+nw(ft(e.delivery))+'</td></tr>';
-        rows+='<tr><th>Helyszíni kiszállás<small>'+e.days+' nap</small></th><td>'+nw(ft(e.trip))+'</td></tr>';
-        if(e.parking>0) rows+='<tr><th>Parkolás<small>'+esc(e.parkNote||'becsült')+'</small></th><td>'+nw(ft(e.parking))+'</td></tr>';
+        var exl=['szállítás','helyszíni kiszállás ('+e.days+' nap)']; if(e.parking>0) exl.push('parkolás ('+(e.parkNote||'becsült')+')');
+        rows+='<tr class="apart"><th>Járulékos költségek<small>'+esc(exl.join(', '))+'; '+basis+'</small></th><td>'+nw(ft((e.delivery||0)+(e.trip||0)+(e.parking||0)))+'</td></tr>';
         rows+='<tr class="main apart"><th>Összesen<small>tájékoztató ársáv, '+basis+'</small></th><td>'+band(b)+'</td></tr>';
       } else rows+='<tr class="main"><th>Konyha<small>'+basis+'</small></th><td><small>a tervezés után</small></td></tr>';
       rows+='<tr class="apart"><th>Tervezési díj<small>'+basis+'</small></th><td>'+nw(ft(calc.design)+'-tól')+'</td></tr>';
@@ -1816,7 +1814,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     PTOK=v.token||''; renderProject(v.project||null);
     var cid=(v.project&&v.project.id)||a.azonosito||''; $('pt_cid').textContent=cid; $('pt_cidw').hidden=!cid;
     $('pt_dream').textContent=a.konyha||dreamText(a).text;
-    $('pt_draw').innerHTML=drawKitchen(a);
+    $('pt_draw').innerHTML='';
     var rows='';
     if(a.butor) rows+='<tr><th>Bútor</th><td>'+esc(a.butor)+'</td></tr>';
     if(a.jarulekos) rows+='<tr><th>Járulékos költségek</th><td><small>'+esc(a.jarulekos)+'</small></td></tr>';
