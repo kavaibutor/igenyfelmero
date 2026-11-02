@@ -928,7 +928,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     <div class="kdraw" id="kdraw"></div>
     <p id="dream2"></p>
     <p class="stat" id="stat"></p>
-    <h3 id="pricehead">Tájékoztató ár</h3>
+    <h3 id="pricehead">Tájékoztató árunk</h3>
     <div class="tablewrap"><table class="res"><tbody id="resrows"></tbody></table></div>
     <p class="sub" id="notes"></p>
     <fieldset class="q" id="keretbox"><legend class="qt" id="keretq">Ez az ársáv belefér abba, amit a konyhára szán?</legend>
@@ -1814,15 +1814,15 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
     var notes=[];
     if(fast) notes.push('Köszönjük, megkaptuk! Hamarosan átnézzük a válaszait, és jelentkezünk.');
     else {
-      if(b) notes.push('Az ársáv nem tartalmazza a gépek árát.');
+      if(b) notes.push('Az ár tájékoztató jellegű, nem számít ajánlattételnek, és a gépek árát nem tartalmazza.');
       if(calc&&calc.advice) notes.push('Az ár a megbeszélendő tételek függvényében változhat.');
       if(calc&&calc.unknown) notes.push('Ahol nem tudta a választ, a drágább megoldással számoltunk; a tervezésnél pontosítjuk.');
       if(a.egyedi==='Igen') notes.push('Az egyedi elem ára a tervezés után derül ki.');
       if(/^Van/.test(a.ablak||'')) notes.push('Az ablak miatt a becslést a tervezéskor felülvizsgáljuk.');
       if(calc&&calc.extras&&calc.extras.parkNoteExtra) notes.push(calc.extras.parkNoteExtra);
       if(a.parkolas==='Nincs közeli parkolási lehetőség') notes.push('A parkolást külön egyeztetjük.');
-      notes.push(b?'A pontos árajánlat a tervezés után készül.':'A konyha árát a tervezés után adjuk meg.');
-      notes.push('Megrendelés esetén gyártás előtt kötelező helyszíni felmérés és tervellenőrzés van, előre egyeztetett időpontban.');
+      notes.push(b?'A pontos árajánlat a végső tervezés után készül.':'A konyha árát a tervezés után adjuk meg.');
+      notes.push('Megrendelés esetén a gyártás előtt mindenképpen helyszíni felmérést végzünk, és egyeztetjük Önnel az elkészült terveinket, egy Önnel előre egyeztetett időpontban.');
     }
     $('notes').textContent=notes.join(' ');
     $('keretbox').hidden=fast;
