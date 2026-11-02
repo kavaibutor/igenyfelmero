@@ -211,6 +211,9 @@ button.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--accen
 .yr{font-size:.78rem;letter-spacing:.06em;color:var(--muted);margin-bottom:-2px}
 .chips.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .chips.months .chip{justify-content:center}
+.chips.g4,.chips.g3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chips.g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){.chips.g4,.chips.g3{grid-template-columns:1fr}}
+.chip .ci{width:22px;height:22px;flex:none;margin-right:8px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .chip .dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);margin-right:8px;flex:none;display:inline-block}
 .ic .knob{fill:var(--fg)}
 .ic .hnd2{fill:none;stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -282,8 +285,8 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
           <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="8" height="18" rx="2" fill="#B48D6E"/><rect x="12" y="7" width="8" height="18" rx="2" fill="#B8BBBC"/><rect x="21" y="7" width="8" height="18" rx="2" fill="#A8C1A0"/></svg><span>7. Anyagok és színek</span></li>
           <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="2.5" y="10.5" width="27" height="11" rx="1.5"/><path class="s" d="M7 10.5v4.5M11.5 10.5v3M16 10.5v4.5M20.5 10.5v3M25 10.5v4.5"/></svg><span>8. Méretek</span></li>
           <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s" d="M9 4h4l2 6-3 2c1.5 3.5 4.5 6.5 8 8l2-3 6 2v4c0 1.5-1 2.5-2.5 2.5C14 25 7 18 6.5 6.5 6.5 5 7.5 4 9 4z"/></svg><span>9. Az Ön adatai</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="4" width="22" height="24" rx="2"/><path class="s" d="M10 11h12M10 16h12M10 21h7"/><circle class="s" cx="23" cy="23" r="5" style="fill:var(--card)"/><path class="s" d="M21 23h4M23 21v4"/></svg><span>10. Az Ön konyhája és a tájékoztató ár</span></li>
         </ol>
-        <p class="final">A végén: <strong>az Ön konyhája</strong> rajzban és szövegben, és <strong>tájékoztató ársáv</strong>.</p>
       </div>
       <p class="sub">A „kötelező” jelölésű kérdésekre kérünk választ. A többit hagyja üresen, ha még nem tudja, azt később együtt tisztázzuk.</p>
       <p class="sub">Már beküldte? <button type="button" class="linkbtn" id="toportal">Itt megnézheti a beküldött igényfelmérőjét.</button></p>
@@ -361,9 +364,9 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
       </fieldset>
       <fieldset class="q" data-q="sziget"><legend class="qt">Sziget, félsziget</legend>
         <div class="vchoice">
-          <label class="vopt"><input type="radio" name="sziget" value="Nem kell"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="room" x="6" y="6" width="52" height="52"/><line class="wall" x1="6" y1="6" x2="58" y2="6"/><rect class="cab" x="6" y="7" width="52" height="12"/></svg>Nem kell</label>
           <label class="vopt"><input type="radio" name="sziget" value="Sziget"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="room" x="6" y="6" width="52" height="52"/><polyline class="wall" points="58,6 6,6 6,58"/><rect class="cab" x="7" y="7" width="51" height="12"/><rect class="cab" x="7" y="19" width="12" height="39"/><rect class="cab" x="28" y="33" width="22" height="12"/></svg>Sziget</label>
           <label class="vopt"><input type="radio" name="sziget" value="Félsziget"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="room" x="6" y="6" width="52" height="52"/><line class="wall" x1="6" y1="6" x2="58" y2="6"/><rect class="cab" x="6" y="7" width="40" height="12"/><rect class="cab" x="34" y="19" width="12" height="28"/></svg>Félsziget</label>
+          <label class="vopt"><input type="radio" name="sziget" value="Nem kell"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="room" x="6" y="6" width="52" height="52"/><line class="wall" x1="6" y1="6" x2="58" y2="6"/><rect class="cab" x="6" y="7" width="52" height="12"/></svg>Nem kell</label>
           <label class="vopt"><input type="radio" name="sziget" value="Nem tudom"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="room" x="6" y="6" width="52" height="52"/><text class="q" x="32" y="42" text-anchor="middle">?</text></svg>Nem tudom</label>
         </div>
       </fieldset>
@@ -380,7 +383,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <label class="q" data-q="sziget_m"><span class="qt">Mélység (cm)</span><input name="sziget_m" inputmode="numeric" maxlength="6" placeholder="pl. 90"></label>
       </div>
       <label class="q" data-q="sziget_ules"><span class="qt">Ülnének a <span data-lbl="szigetnev2">szigetnél</span>?</span>
-        <select name="sziget_ules"><option value="">Válasszon…</option><option>Nem</option><option>Igen</option></select>
+        <select name="sziget_ules"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
       </label>
       <div class="row" data-show="szules">
         <label class="q" data-q="sziget_fo"><span class="qt">Hány fő?</span><input name="sziget_fo" inputmode="numeric" maxlength="2" placeholder="pl. 3"></label>
@@ -444,12 +447,12 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
       <label class="q" data-q="vezanyag"><span class="qt">Milyen anyagúak a villanyvezetékek?</span>
         <select name="vezanyag"><option value="">Válasszon…</option><option>Réz</option><option>Alumínium</option><option>Nem tudom</option></select>
       </label>
-      <p class="note" data-show="alu">Alumínium vezetéknél a konyha előtt fel kell újítani a villanyhálózatot. Ehhez villanyszerelőt ajánlunk, és árbecslést is tudunk rá adni.</p>
+      <p class="note" data-show="alu">Alumínium vezetéknél a konyha előtt fel kell újítani a villanyhálózatot. Ehhez villanyszerelőt ajánlunk, aki árat is ad rá.</p>
       <label class="q" data-q="aram"><span class="qt">Milyen a lakás áram-bekötése? <span class="sub">Tájékoztatásul: egy indukciós főzőlap kb. 7,4 kW, egy sütő kb. 3,5 kW. Az 1 fázisú (pl. 32 A-es) bekötés kb. 7,4 kW-ot bír; a 3 fázisú általában mindenre elég. A gépek kiválasztása után kiírjuk, mennyi kell.</span></span>
         <select name="aram"><option value="">Válasszon…</option><option>1 fázis</option><option>3 fázis</option><option>Nem tudom</option></select>
       </label>
       <label class="q" data-q="aram_menny"><span class="qt">Mekkora a főbiztosíték? <span class="sub">pl. 32 A vagy 3 × 16 A — ha tudja</span></span><input name="aram_menny" maxlength="60"></label>
-      <p class="note" data-show="aramkell">Lehet, hogy a fő elosztót bővíteni kell. Ebben villanyszerelő segít; kérésre ajánlunk, és árbecslést is tudunk rá adni.</p>
+      <p class="note" data-show="aramkell">Lehet, hogy a fő elosztót bővíteni kell. Ebben villanyszerelő segít; kérésre ajánlunk szakembert, aki árat is ad rá.</p>
       <label class="q" data-q="padlofutes"><span class="qt">Van padlófűtés a konyhában? <span class="sub">Ha van, a padlóba nem fúrunk.</span></span>
         <select name="padlofutes"><option value="">Válasszon…</option><option>Van</option><option>Nincs</option><option>Nem tudom</option></select>
       </label>
@@ -465,15 +468,15 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <select name="bontas"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option><option>Nem tudom</option></select>
       </label>
       <fieldset class="q" data-q="szakember"><legend class="qt">Ajánljunk szakembert? <span class="sub">Több is jelölhető.</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="szakember" value="Nem kérek" data-excl><span>Nem kérek</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Villanyszerelő"><span>Villanyszerelő</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Vízszerelő"><span>Vízszerelő</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Gázszerelő"><span>Gázszerelő</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Gipszkartonos"><span>Gipszkartonos</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Festő"><span>Festő</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Hidegburkoló"><span>Hidegburkoló</span></label>
-          <label class="chip"><input type="checkbox" name="szakember" value="Belsőépítész"><span>Belsőépítész</span></label>
+        <div class="chips g4">
+          <label class="chip"><input type="checkbox" name="szakember" value="Belsőépítész"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h16v10"/><path d="M4 14h16"/><path d="M7 10V6h10v4"/><path d="M6 20v1M18 20v1"/></svg><span>Belsőépítész</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Villanyszerelő"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg><span>Villanyszerelő</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Vízszerelő"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 4.5-5 7.3-5 10a5 5 0 0 0 10 0c0-2.7-2-5.5-5-10z"/></svg><span>Vízszerelő</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Gázszerelő"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4 0-6-2.6-6-6 0-3.5 3-6 4-10 2 2 3 4 3 6 1-1 1.5-2 1.5-3 2 2 3.5 4.5 3.5 7 0 3.4-2 6-6 6z"/></svg><span>Gázszerelő</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Gipszkartonos"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16"/></svg><span>Gipszkartonos</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Festő"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/></svg><span>Festő</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Hidegburkoló"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18M12 3v18"/></svg><span>Hidegburkoló</span></label>
+          <label class="chip"><input type="checkbox" name="szakember" value="Nem kérek" data-excl><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></svg><span>Nem kérek</span></label>
         </div>
       </fieldset>
       <fieldset class="q" data-q="ny3" data-show="ny3"><legend class="qt">Mit tud vállalni a szerelés kezdetéig?</legend>
@@ -495,14 +498,14 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <p class="qt">Mely konyhai gépekre lesz szüksége, és milyen típusban gondolkodik?</p>
         <p class="sub">Amelyiknél még nem tudja, hagyja üresen.</p>
         <div class="row">
-          <label class="q" data-q="g_suto" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="4" width="24" height="24" rx="2"/><line class="s" x1="4" y1="10" x2="28" y2="10"/><circle class="f" cx="9" cy="7" r="1.3"/><circle class="f" cx="14" cy="7" r="1.3"/><line class="s" x1="11" y1="13" x2="21" y2="13"/><rect class="s" x="8" y="15.5" width="16" height="9" rx="1.5"/></svg>Sütő</span><select name="g_suto"><option value="">Válasszon…</option><option>Nem kell</option><option>Beépített</option><option>Beépített, mikrós (egyben)</option><option>Szabadon álló</option><option>Nem tudom</option></select></label>
-          <label class="q" data-q="g_fozolap" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="3" y="5" width="26" height="22" rx="2"/><circle class="s" cx="10.5" cy="12" r="4"/><circle class="s" cx="21.5" cy="12" r="3"/><circle class="s" cx="10.5" cy="21" r="3"/><circle class="s" cx="21.5" cy="20.5" r="4"/></svg>Főzőlap</span><select name="g_fozolap"><option value="">Válasszon…</option><option>Nem kell</option><option>Indukciós</option><option>Gáz</option><option>Kerámia</option><option>Szabadon álló tűzhely</option><option>Nem tudom</option></select></label>
-          <label class="q" data-q="g_miko" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="2" y="7" width="28" height="18" rx="2"/><rect class="s" x="5" y="10" width="16" height="12" rx="1"/><line class="s" x1="24" y1="10" x2="24" y2="22"/><circle class="f" cx="27" cy="12" r="1.1"/><circle class="f" cx="27" cy="16" r="1.1"/></svg>Mikrohullámú sütő</span><select name="g_miko"><option value="">Válasszon…</option><option>Nem kell</option><option>Beépített</option><option>Szabadon álló</option><option>Nem tudom</option></select></label>
-          <label class="q" data-q="g_mosogato" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="3" width="22" height="26" rx="2"/><line class="s" x1="5" y1="9" x2="27" y2="9"/><circle class="f" cx="9" cy="6" r="1.2"/><line class="s" x1="12" y1="12.5" x2="20" y2="12.5"/><path class="s" d="M16 15.5c-2.2 3.2-3.4 5-3.4 6.6a3.4 3.4 0 0 0 6.8 0c0-1.6-1.2-3.4-3.4-6.6z"/></svg>Mosogatógép</span><select name="g_mosogato"><option value="">Válasszon…</option><option>Nem kell</option><option>Teljesen beépített</option><option>Félig beépített (a kezelőpanel látszik)</option><option>Szabadon álló</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_suto" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="4" width="24" height="24" rx="2"/><line class="s" x1="4" y1="10" x2="28" y2="10"/><circle class="f" cx="9" cy="7" r="1.3"/><circle class="f" cx="14" cy="7" r="1.3"/><line class="s" x1="11" y1="13" x2="21" y2="13"/><rect class="s" x="8" y="15.5" width="16" height="9" rx="1.5"/></svg>Sütő</span><select name="g_suto"><option value="">Válasszon…</option><option>Beépített</option><option>Beépített, mikrós (egyben)</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_fozolap" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="3" y="5" width="26" height="22" rx="2"/><circle class="s" cx="10.5" cy="12" r="4"/><circle class="s" cx="21.5" cy="12" r="3"/><circle class="s" cx="10.5" cy="21" r="3"/><circle class="s" cx="21.5" cy="20.5" r="4"/></svg>Főzőlap</span><select name="g_fozolap"><option value="">Válasszon…</option><option>Indukciós</option><option>Gáz</option><option>Kerámia</option><option>Szabadon álló tűzhely</option><option>Nem kell</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_miko" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="2" y="7" width="28" height="18" rx="2"/><rect class="s" x="5" y="10" width="16" height="12" rx="1"/><line class="s" x1="24" y1="10" x2="24" y2="22"/><circle class="f" cx="27" cy="12" r="1.1"/><circle class="f" cx="27" cy="16" r="1.1"/></svg>Mikrohullámú sütő</span><select name="g_miko"><option value="">Válasszon…</option><option>Beépített</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_mosogato" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="3" width="22" height="26" rx="2"/><line class="s" x1="5" y1="9" x2="27" y2="9"/><circle class="f" cx="9" cy="6" r="1.2"/><line class="s" x1="12" y1="12.5" x2="20" y2="12.5"/><path class="s" d="M16 15.5c-2.2 3.2-3.4 5-3.4 6.6a3.4 3.4 0 0 0 6.8 0c0-1.6-1.2-3.4-3.4-6.6z"/></svg>Mosogatógép</span><select name="g_mosogato"><option value="">Válasszon…</option><option>Teljesen beépített</option><option>Félig beépített (a kezelőpanel látszik)</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
           <label class="q" data-q="g_mosogato_szel"><span class="qt">A mosogatógép szélessége</span><select name="g_mosogato_szel"><option value="">Válasszon…</option><option>45 cm (keskeny)</option><option>60 cm</option><option>Nem tudom</option></select></label>
-          <label class="q" data-q="g_huto" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="8" y="2" width="16" height="28" rx="2"/><line class="s" x1="8" y1="12" x2="24" y2="12"/><line class="s" x1="20.5" y1="5" x2="20.5" y2="9"/><line class="s" x1="20.5" y1="15" x2="20.5" y2="21"/></svg>Hűtőszekrény</span><select name="g_huto"><option value="">Válasszon…</option><option>Nem kell</option><option>Beépített (bútorajtóval)</option><option>Félig beépített (szabadon álló, bútorba illesztve)</option><option>Szabadon álló</option><option>Nem tudom</option></select></label>
-          <label class="q" data-q="g_mosogep" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="3" width="22" height="26" rx="2"/><line class="s" x1="5" y1="9" x2="27" y2="9"/><circle class="f" cx="9" cy="6" r="1.2"/><circle class="f" cx="13" cy="6" r="1.2"/><circle class="s" cx="16" cy="19" r="6"/><circle class="s" cx="16" cy="19" r="3.2"/></svg>Mosógép a konyhában</span><select name="g_mosogep"><option value="">Válasszon…</option><option>Nem kell</option><option>Beépített (bútorajtóval)</option><option>Szabadon álló, pult alá</option><option>Nem tudom</option></select></label>
-          <label class="q" data-q="g_elszivo" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="13" y="2" width="6" height="11"/><path class="s" d="M4 24 L11 13 H21 L28 24 Z"/><rect class="s" x="4" y="24" width="24" height="3"/></svg>Páraelszívó</span><select name="g_elszivo"><option value="">Válasszon…</option><option>Nem kell</option><option>Kivezetett</option><option>Recirkulációs (szűrős)</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_huto" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="8" y="2" width="16" height="28" rx="2"/><line class="s" x1="8" y1="12" x2="24" y2="12"/><line class="s" x1="20.5" y1="5" x2="20.5" y2="9"/><line class="s" x1="20.5" y1="15" x2="20.5" y2="21"/></svg>Hűtőszekrény</span><select name="g_huto"><option value="">Válasszon…</option><option>Beépített (bútorajtóval)</option><option>Félig beépített (szabadon álló, bútorba illesztve)</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_mosogep" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="3" width="22" height="26" rx="2"/><line class="s" x1="5" y1="9" x2="27" y2="9"/><circle class="f" cx="9" cy="6" r="1.2"/><circle class="f" cx="13" cy="6" r="1.2"/><circle class="s" cx="16" cy="19" r="6"/><circle class="s" cx="16" cy="19" r="3.2"/></svg>Mosógép a konyhában</span><select name="g_mosogep"><option value="">Válasszon…</option><option>Beépített (bútorajtóval)</option><option>Szabadon álló, pult alá</option><option>Nem kell</option><option>Nem tudom</option></select></label>
+          <label class="q" data-q="g_elszivo" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="13" y="2" width="6" height="11"/><path class="s" d="M4 24 L11 13 H21 L28 24 Z"/><rect class="s" x="4" y="24" width="24" height="3"/></svg>Páraelszívó</span><select name="g_elszivo"><option value="">Válasszon…</option><option>Kivezetett</option><option>Recirkulációs (szűrős)</option><option>Nem kell</option><option>Nem tudom</option></select></label>
         </div>
       </div>
       <div class="row">
@@ -515,7 +518,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
       </div>
       <p class="note" id="powerneed" hidden></p>
       <label class="q" data-q="gep_megtart"><span class="qt">Megtart valamelyik meglévő gépet?</span>
-        <select name="gep_megtart"><option value="">Válasszon…</option><option>Nem</option><option>Igen</option></select>
+        <select name="gep_megtart"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
       </label>
       <label class="q" data-q="gep_megtart_mi"><span class="qt">Melyiket, és mekkora? <span class="sub">szélesség × magasság × mélység, cm-ben, ha tudja</span></span><input name="gep_megtart_mi" maxlength="300" placeholder="pl. hűtő, 60 × 185 × 65"></label>
       <div class="row">
@@ -659,7 +662,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
       </label>
       <label class="q" data-q="labazat_cm"><span class="qt">Milyen magas legyen? (cm)</span><input name="labazat_cm" inputmode="numeric" maxlength="10" placeholder="pl. 12"></label>
       <label class="q" data-q="munkalap_mag"><span class="qt">Munkalap magassága <span class="sub">A 90 cm az átlag. Szeretne ennél magasabbat vagy alacsonyabbat?</span></span>
-        <select name="munkalap_mag"><option value="">Válasszon…</option><option>A 90 cm jó</option><option>Magasabbat</option><option>Alacsonyabbat</option><option>Nem tudom</option></select>
+        <select name="munkalap_mag"><option value="">Válasszon…</option><option>90 cm (általános)</option><option>Magasabbat</option><option>Alacsonyabbat</option><option>Nem tudom</option></select>
       </label>
       <label class="q" data-q="munkalap_cm"><span class="qt">Milyen magas legyen? (cm)</span><input name="munkalap_cm" inputmode="numeric" maxlength="5" placeholder="pl. 95"></label>
       <label class="q" data-q="munkalap_mely"><span class="qt">Munkalap mélysége <span class="sub">A 60 cm az általános.</span></span>
@@ -676,7 +679,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         </div>
       </fieldset>
       <label class="q" data-q="egyedi"><span class="qt">Szeretne valahova valami teljesen egyedi dolgot? <span class="sub">pl. különleges polc, beépített ülőpad, egyedi tároló</span></span>
-        <select name="egyedi"><option value="">Válasszon…</option><option>Nem</option><option>Igen</option></select>
+        <select name="egyedi"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
       </label>
       <label class="q" data-q="egyedi_leiras"><span class="qt">Írja le, mit szeretne <span class="sub">Leírás vagy kép, vagy mindkettő.</span></span><textarea name="egyedi_leiras" rows="3" maxlength="1500"></textarea></label>
       <div class="q" data-q="egyedifoto">
@@ -731,7 +734,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
       </label>
       <label class="q" data-q="szinek"><span class="qt">Egyéb a színekhez, dekorokhoz <span class="sub">pl. dekorkód, márka, bármi, ami fontos</span></span><textarea name="szinek" rows="2" maxlength="500"></textarea></label>
       <label class="q" data-q="led"><span class="qt">Kér LED-világítást?</span>
-        <select name="led"><option value="">Válasszon…</option><option>Nem</option><option>Igen</option><option>Tanácsot kérek</option></select>
+        <select name="led"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option><option>Tanácsot kérek</option></select>
       </label>
       <fieldset class="q" data-q="ledhely"><legend class="qt">Hová kerüljön a LED? <span class="sub">Több is jelölhető. Minden LED-sor külön tétel.</span></legend>
         <figure>
@@ -789,7 +792,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <label class="q" data-q="fal_c"><span class="qt">„C” fal (cm)</span><input name="fal_c" inputmode="numeric" maxlength="6" placeholder="pl. 180"></label>
       </div>
       <label class="q" data-q="ablak"><span class="qt">Van ablak a munkalap fölött?</span>
-        <select name="ablak"><option value="">Válasszon…</option><option>Nincs</option><option>Van</option></select>
+        <select name="ablak"><option value="">Válasszon…</option><option>Van</option><option>Nincs</option></select>
       </label>
       <fieldset class="q" data-q="ablak_fal"><legend class="qt">Melyik falon? <span class="sub">Több is jelölhető. Az ablak pontos helyét lent, a 7–10. méretnél adhatja meg.</span></legend>
         <div class="chips">
@@ -831,7 +834,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
           <p class="sub">Centiméterben mérjen, és a fotókon látsszon a mérőszalag.</p>
         </div>
       </details>
-      <p class="qt" style="margin-bottom:0">Méretek a segédlet szerint <span class="sub">cm-ben. Sokat segít; ami a fotókon jól látszik, kihagyható.</span></p>
+      <p class="qt" style="margin-bottom:0">Méretek a segédlet szerint <span class="sub">cm-ben. Sokat segít.</span></p>
       <div class="mrow">
         <label class="q" data-q="m1"><span class="qt"><b>1</b>Fal hossza</span><input name="m1" inputmode="decimal" maxlength="40" placeholder="cm"></label>
         <label class="q" data-q="m2"><span class="qt"><b>2</b>Belmagasság</span><input name="m2" inputmode="decimal" maxlength="40" placeholder="cm"></label>
@@ -848,13 +851,13 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <label class="q" data-q="m13"><span class="qt"><b>13</b>Ajtó magassága</span><input name="m13" inputmode="decimal" maxlength="40" placeholder="cm"></label>
       </div>
       <fieldset class="q" data-q="akadaly"><legend class="qt">Van ezek közül valami a konyha falain? <span class="sub">Jelölje, ami van; a helyét lent megadhatja.</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="akadaly" value="Nincs" data-excl><span>Nincs</span></label>
-          <label class="chip"><input type="checkbox" name="akadaly" value="Radiátor"><span>Radiátor</span></label>
-          <label class="chip"><input type="checkbox" name="akadaly" value="Gázóra"><span>Gázóra</span></label>
-          <label class="chip"><input type="checkbox" name="akadaly" value="Villanyóra"><span>Villanyóra</span></label>
-          <label class="chip"><input type="checkbox" name="akadaly" value="Vízóra"><span>Vízóra</span></label>
-          <label class="chip"><input type="checkbox" name="akadaly" value="Kémény, szellőző"><span>Kémény, szellőző</span></label>
+        <div class="chips g3">
+          <label class="chip"><input type="checkbox" name="akadaly" value="Radiátor"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 6v12M11 6v12M15 6v12M19 6v12"/><path d="M5 18v2M19 18v2"/></svg><span>Radiátor</span></label>
+          <label class="chip"><input type="checkbox" name="akadaly" value="Gázóra"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="4" rx=".5"/><path d="M12 13c-1.6 2-2.5 3.2-2.5 4.3a2.5 2.5 0 0 0 5 0c0-1.1-.9-2.3-2.5-4.3z"/></svg><span>Gázóra</span></label>
+          <label class="chip"><input type="checkbox" name="akadaly" value="Villanyóra"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="4" rx=".5"/><path d="M13 12.5l-3 4h3l-1 3.5 3-4.5h-3z"/></svg><span>Villanyóra</span></label>
+          <label class="chip"><input type="checkbox" name="akadaly" value="Vízóra"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M2 12h3M19 12h3"/><path d="M12 9.5V7"/></svg><span>Vízóra</span></label>
+          <label class="chip"><input type="checkbox" name="akadaly" value="Kémény, szellőző"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M7 8h10M7 12h10M7 16h10"/></svg><span>Kémény, szellőző</span></label>
+          <label class="chip"><input type="checkbox" name="akadaly" value="Nincs" data-excl><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></svg><span>Nincs</span></label>
         </div>
       </fieldset>
       <label class="q" data-q="kiallasok"><span class="qt">Egyéb, amit tudnunk kell <span class="sub">pl. több ablak vagy ajtó, egyéb kiállás, ami a fenti mezőkbe nem fért</span></span><textarea name="kiallasok" rows="3" maxlength="2000"></textarea></label>
@@ -890,7 +893,7 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
         <label class="q" data-q="forras"><span class="qt">Honnan talált ránk?</span>
           <select name="forras"><option value="">Válasszon…</option><option>Google keresés</option><option>Facebook</option><option>Instagram</option><option>Ismerős ajánlása</option><option>Belsőépítész, építész ajánlása</option><option>Hirdetés</option><option>Egyéb</option></select>
         </label>
-        <label class="q" data-q="forras_info"><span class="qt">Részletek <span class="sub">pl. ki ajánlott, melyik hirdetés</span></span><input name="forras_info" maxlength="200"></label>
+        <label class="q" data-q="forras_info"><span class="qt">Részletek <span class="sub inl">pl. ki ajánlott, melyik hirdetés</span></span><input name="forras_info" maxlength="200"></label>
       </div>
       <label class="q" data-q="megj"><span class="qt">Egyéb kérések, megjegyzések, fontos tudnivalók <span class="sub">Bármi, amit fontosnak tart.</span></span><textarea name="megj" rows="4" maxlength="3000"></textarea></label>
       <label class="q" data-q="visszajelzes"><span class="qt">Minden érthető volt? <span class="sub">Ha valami nem volt világos, vagy szívesen hozzátenne valamit, írja meg. Ez segít, hogy az igényfelmérőt tovább fejlesszük.</span></span><textarea name="visszajelzes" rows="3" maxlength="2000"></textarea></label>
@@ -1799,8 +1802,8 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
           rows+='<tr class="tier"><th colspan="2">Összehasonlításképp ugyanez a konyha a három szinten (csak a bútor):</th></tr>';
           calc.tiers.forEach(function(t){ rows+='<tr class="tier'+(t.name===calc.tier?' own':'')+'"><th>'+esc(t.name)+'</th><td>'+band(t)+'</td></tr>'; });
         }
-        var exl=['szállítás','helyszíni kiszállás ('+e.days+' nap)']; if(e.parking>0) exl.push('parkolás ('+(e.parkNote||'becsült')+')');
-        rows+='<tr class="apart"><th>Járulékos költségek<small>'+esc(exl.join(', '))+'; '+basis+'</small></th><td>'+nw(ft((e.delivery||0)+(e.trip||0)+(e.parking||0)))+'</td></tr>';
+        var exl=['szállítás']; if(e.parking>0) exl.push('parkolás (becsült)');
+        rows+='<tr class="apart"><th>Járulékos költségek<small>'+esc(exl.join(', '))+'</small></th><td>'+nw(ft((e.delivery||0)+(e.trip||0)+(e.parking||0)))+'</td></tr>';
         rows+='<tr class="main apart"><th>Összesen<small>tájékoztató ársáv, '+basis+'</small></th><td>'+band(b)+'</td></tr>';
       } else rows+='<tr class="main"><th>Konyha<small>'+basis+'</small></th><td><small>a tervezés után</small></td></tr>';
       rows+='<tr class="apart"><th>Tervezési díj<small>'+basis+'</small></th><td>'+nw(ft(calc.design)+'-tól')+'</td></tr>';
