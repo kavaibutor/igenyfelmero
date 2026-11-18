@@ -250,6 +250,12 @@ dl.answers dd{margin:0;overflow-wrap:anywhere}
 .kpick .kchip{min-height:30px;padding:2px 10px;font-size:.8rem}
 .kpick .kbreak{flex-basis:100%;font-size:.84rem;color:var(--muted)}
 .kcap{font-size:.82rem;color:var(--muted);min-height:1.2em}
+.gloss{font-size:.84rem;margin:2px 0 6px;color:var(--muted)}.gloss summary{cursor:pointer;color:var(--accent)}.gloss p{margin:4px 0 0}
+.khelp{font-size:.9rem;margin:2px 0 6px}
+.kdemo{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:6px 10px;font-size:.84rem}
+.kdemo[hidden]{display:none}
+@keyframes kpulse{0%,100%{opacity:1}50%{opacity:.45}}
+.kelev.demo [data-i="0"][data-z="low"]{animation:kpulse 1.2s ease-in-out infinite}
 .kcap.warn{color:var(--warn-fg);background:var(--warn-bg);border-radius:6px;padding:4px 8px}
 .kgroups{display:flex;flex-direction:column;gap:14px}
 .kgrp{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:16px}
@@ -279,8 +285,6 @@ dl.answers dd{white-space:pre-line}
 .opt small.cnt{color:var(--accent);font-weight:600;font-size:.82rem}
 .nav .grow{flex:1}
 #nav{flex-wrap:wrap}
-#saveexit{white-space:nowrap}
-@media (max-width:560px){#saveexit{order:5;flex-basis:100%}}
 .modal{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal[hidden]{display:none}
 .mbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:440px;width:100%;max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px}
@@ -320,7 +324,7 @@ dl.answers dd{white-space:pre-line}
     <section class="step" data-step="0">
       <h1 tabindex="-1">Konyha igényfelmérő</h1>
       <div class="intro">
-        <p class="big">15 perc, amikor Önnek kényelmes, felmérés nélkül.</p>
+        <p class="big">15–30 perc, amikor Önnek kényelmes, felmérés nélkül.</p>
         <p class="it">Amit megspórol:</p>
         <ul class="save">
           <li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg><span>egy szabadnapot a helyszíni felmérésre</span></li>
@@ -328,25 +332,27 @@ dl.answers dd{white-space:pre-line}
           <li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3a2 2 0 0 1-2-2z"/><path d="M19 9.5h.5a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1-1.5 1.5H19v2.5L16 17h-4"/></svg><span>az oda-vissza üzengetést, hogy mit is szeretne pontosan</span></li>
           <li><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7.5 3v3.5L12 12l-4.5 5.5V21M16.5 3v3.5L12 12l4.5 5.5V21"/><path d="M9.5 19.5h5l-2.5-2.5z" style="fill:var(--accent);stroke:none"/></svg><span>a napokig tartó várakozást az első árra</span></li>
         </ul>
-        <p>Kitölti a kanapéról, és a végén azonnal látja a tájékoztató árat.</p>
-        <p class="itime"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M10 2.5h4"/></svg><span>Nagyjából 15 perc, ha már tudja, milyen konyhát szeretne. Ha még most ismerkedik a lehetőségekkel, és szívesen kipróbálja a rajzon, mi hogyan mutatna, szánjon rá inkább fél órát.</span></p>
+        <p>Akár a kanapéról is kitöltheti, és a végén azonnal látja a tájékoztató árat.</p>
+        <p class="itime"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M10 2.5h4"/></svg><span>15–30 perc: ki gyorsabb, ki lassabb. Ha már tudja, milyen konyhát szeretne, hamarabb végez. Ha még ismerkedik a lehetőségekkel, és kipróbálná a rajzon, mi hogyan mutatna, szánjon rá több időt.</span></p>
       </div>
       <p class="sub">A kitöltés semmire nem kötelez, és regisztrálni sem kell. A tájékoztató ár nem árajánlat: a pontos árajánlat a tervezés után készül.</p>
       <div class="intro">
         <p class="it">Így halad a lap</p>
         <ol class="toc">
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="8" width="24" height="16" rx="2"/><path class="s" d="M4.5 9l11.5 9 11.5-9"/></svg><span>1. Kapcsolat</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s" d="M5 9h22M5 16h22M5 23h22"/><circle class="s" cx="12" cy="9" r="2.6" style="fill:var(--card)"/><circle class="s" cx="21" cy="16" r="2.6" style="fill:var(--card)"/><circle class="s" cx="10" cy="23" r="2.6" style="fill:var(--card)"/></svg><span>2. A konyha főbb jellemzői</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s" d="M5 15L16 5l11 10M8 13v14h16V13"/><rect class="s" x="13.5" y="19" width="5" height="8"/></svg><span>3. Helyszín</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="4" width="18" height="7" rx="2"/><path class="s" d="M23 7.5h3v6H15v4"/><rect class="s" x="13" y="17.5" width="4" height="10" rx="1"/></svg><span>4. A helyszín készültsége</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="4" width="24" height="24" rx="1.5" stroke-opacity=".45"/><path class="s" d="M5 5h22v6H11v16H5z" style="fill:var(--sel)"/></svg><span>5. Konfigurátor: a konyha rajza és részei</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="2.5" y="10.5" width="27" height="11" rx="1.5"/><path class="s" d="M7 10.5v4.5M11.5 10.5v3M16 10.5v4.5M20.5 10.5v3M25 10.5v4.5"/></svg><span>6. Méretek</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s" d="M9 4h4l2 6-3 2c1.5 3.5 4.5 6.5 8 8l2-3 6 2v4c0 1.5-1 2.5-2.5 2.5C14 25 7 18 6.5 6.5 6.5 5 7.5 4 9 4z"/></svg><span>7. Az Ön adatai</span></li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="4" width="22" height="24" rx="2"/><path class="s" d="M10 11h12M10 16h12M10 21h7"/><circle class="s" cx="23" cy="23" r="5" style="fill:var(--card)"/><path class="s" d="M21 23h4M23 21v4"/></svg><span>8. Tájékoztató ársáv</span></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="8" width="24" height="16" rx="2"/><path class="s" d="M4.5 9l11.5 9 11.5-9"/></svg><span>1. Kapcsolat</span></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="4" width="24" height="24" rx="1.5" stroke-opacity=".45"/><path class="s" d="M5 5h22v6H11v16H5z" style="fill:var(--sel)"/></svg><span>2. A konyha kérdései és rajza</span></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="4" width="22" height="24" rx="2"/><path class="s" d="M10 11h12M10 16h12M10 21h7"/><circle class="s" cx="23" cy="23" r="5" style="fill:var(--card)"/><path class="s" d="M21 23h4M23 21v4"/></svg><span>3. Tájékoztató ársáv</span></li>
         </ol>
       </div>
       <p class="sub">A „kötelező” jelölésű kérdésekre kérünk választ. A többit hagyja üresen, ha még nem tudja, azt később együtt tisztázzuk.</p>
-      <p class="note" id="resumenote" hidden aria-live="polite"></p>
+            <fieldset class="q" data-q="reszletesseg"><legend class="qt">Mennyire részletesen adná meg? <span class="sub">Közben bármikor válthat.</span></legend>
+        <div class="choice">
+          <label class="opt"><input type="radio" name="reszletesseg" value="Gyorsan, nagyságrendileg"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M8 9l4-2 3 3 3 1M12 7l-2 6 4 3-1 5M10 13l-3 2-3-1"/></svg><span><strong>Gyorsan</strong><small>Csak a fő kérdések. Ezen az úton nincs rajz, a részleteket a tervezéskor beszéljük meg.</small><small class="cnt" data-cnt="q"></small></span></label>
+          <label class="opt"><input type="radio" name="reszletesseg" value="Pontosan, rajzon"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M15.5 5h3.5v3.5"/></svg><span><strong>Pontosan</strong><small>Minden kérdés, és a rajzon szekrényenként beállíthatja, mi hova kerüljön és merre nyíljon.</small><small class="cnt" data-cnt="p"></small></span></label>
+          <label class="opt"><input type="radio" name="reszletesseg" value="Még nem tudom"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.5c-2.5-1.3-4-3.8-4-6.5a7 7 0 0 1 14 0c0 1.2-.3 2.2-.8 3.1l1.3 2.4-2 .5v2a1 1 0 0 1-1 1H15v1"/><path d="M10.5 9.2a1.8 1.8 0 1 1 2.4 1.7c-.6.2-.9.6-.9 1.2M12 14.3v.2"/></svg><span><strong>Még nem tudom</strong><small>Próbálja ki a rajzon: koppintson a szekrényekre, nézze meg, mi hogyan mutat. Ha sok, bármikor átválthat gyorsra.</small><small class="cnt" data-cnt="n"></small></span></label>
+        </div>
+        <p class="sub" id="krestart" hidden>Ha az alakot, a falhosszt, a tornyot vagy az alsó szekrényeket módosítja, a kiosztás ezekből a válaszokból újraindul, és a rajzon tett módosítások elvesznek.</p>
+      </fieldset>
       <p class="sub">Már beküldte? <button type="button" class="linkbtn" id="toportal">Itt megnézheti a beküldött igényfelmérőjét.</button></p>
     </section>
 
@@ -363,7 +369,22 @@ dl.answers dd{white-space:pre-line}
         <div class="chips" id="telepchoice" hidden></div>
         <p class="sub" id="irszmsg" aria-live="polite"></p>
       </div>
-      <p class="sub">Ennyi kell most. A teljes nevet, a telefonszámot és a számlázási adatokat csak a legvégén kérjük, és csak akkor, ha tovább szeretne lépni.</p>
+      <p class="sub">Ennyi kell most. A teljes nevet, a telefonszámot és a számlázási adatokat csak akkor kérjük, ha a tájékoztató ár után tovább szeretne lépni.</p>
+      <details class="note">
+        <summary><strong>Adatkezelési tájékoztató</strong></summary>
+        <p><strong>Adatkezelő:</strong> Kávai Bútor Kft., 1156 Budapest, Nyírpalota út 16. 1. em. 6., cégjegyzékszám: 01-09-452385, e-mail: ajanlat@kavaibutor.hu.</p>
+        <p><strong>Kezelt adatok:</strong> név és megszólítás, telefonszám, e-mail cím, irányítószám és település, cégnév (ha cégként rendelne), az igényfelmérő válaszai, a kitöltés időtartama és a feltöltött fotók.</p>
+        <p><strong>Kitöltés közben:</strong> a válaszokat szakaszonként, név nélkül mentjük, hogy lássuk, hol akad el a kitöltés. Személyes adatot és fotót csak a beküldéskor kapunk. Az e-mail-címet az első lépésben arra is használjuk, hogy ellenőrizzük, érkezett-e már róla igényfelmérő; ekkor nem tároljuk. A félbehagyott kitöltéseket 12 hónap után töröljük.</p>
+        <p><strong>Cél és jogalap:</strong> a tájékoztató ár elkészítése, kapcsolatfelvétel és a szerződéskötés előkészítése az Ön kérésére (GDPR 6. cikk (1) bekezdés b) pont). Az adatok megadása önkéntes, de nélkülük nem tudunk tájékoztató árat adni, és nem tudjuk felvenni Önnel a kapcsolatot.</p>
+        <p><strong>Címzettek:</strong> az adatokat marketing célra nem használjuk. A kivitelezésben és a kapcsolódó szakmunkákban közreműködő partnereinknek (pl. szerelő, villanyszerelő) csak a szükséges mértékben adjuk át.</p>
+        <p><strong>Igénybe vett szolgáltatások:</strong> a levelezéshez és az adatok tárolásához a Google (Google Workspace), a beérkezett igények rendszerezéséhez az Anthropic (Claude) szolgáltatását használjuk. Mindkettő amerikai vállalat, ezért az adatok az Európai Unión kívül is tárolódhatnak; a szolgáltatók a saját adatvédelmi feltételeik szerint kezelik őket.</p>
+        <p><strong>Beküldött igényfelmérő megtekintése:</strong> a beküldött igényfelmérőjét az e-mail-címére küldött, 10 percig érvényes belépőkóddal megnézheti. Jelszót nem kérünk.</p>
+        <p><strong>Automatizált döntéshozatal:</strong> nincs. Az oldalon megjelenő ársáv csak tájékoztató jellegű, nem árajánlat.</p>
+        <p><strong>Megőrzés:</strong> ha nem jön létre szerződés, az adatokat és a fotókat legfeljebb 12 hónap után töröljük. Szerződés esetén a szerződésből eredő igények elévüléséig (5 év), a számviteli bizonylatokat pedig a számviteli törvény szerint 8 évig őrizzük meg.</p>
+        <p><strong>Az Ön jogai:</strong> kérheti a hozzáférést, helyesbítést, törlést, az adatkezelés korlátozását, tiltakozhat az adatkezelés ellen, és kérheti az adatai hordozhatóságát. Kérését a fenti e-mail címen jelezheti, legkésőbb egy hónapon belül válaszolunk. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz fordulhat (NAIH, 1055 Budapest, Falk Miksa utca 9–11., postacím: 1363 Budapest, Pf. 9., telefon: +36 1 391 1400, e-mail: ugyfelszolgalat@naih.hu, naih.hu). Bírósághoz is fordulhat: a pert a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindíthatja.</p>
+      </details>
+      <div class="checks q" data-q="gdpr"><label><input type="checkbox" name="gdpr"><span>Elolvastam és tudomásul veszem az adatkezelési tájékoztatót.</span></label></div>
+      <div class="hp" aria-hidden="true"><label>Weboldal <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="note" id="already" hidden>
         <p><strong>Erről az e-mail-címről már érkezett hozzánk igényfelmérő.</strong> Ha újat szeretne kitölteni, írja meg, mi az oka. Átnézzük, és ha kell, újranyitjuk Önnek a lehetőséget.</p>
         <label class="q"><span class="qt">Miért szeretne újat kitölteni?</span><textarea id="reopen_ok" rows="3" maxlength="1000"></textarea></label>
@@ -389,37 +410,12 @@ dl.answers dd{white-space:pre-line}
         </div>
       </fieldset>
       <label class="q" data-q="zavar_egyeb"><span class="qt">Mi más zavarja?</span><input name="zavar_egyeb" maxlength="300"></label>
-      <p class="sep">A fenti kérdés a mostani konyhájára vonatkozott. Innentől az új konyháról kérdezünk.</p>
-      <fieldset class="q" data-q="szint"><legend class="qt">Milyen kivitelben gondolkodik? <span class="sub">a végén mindhárom szint ársávját megmutatjuk</span></legend>
-        <div class="vchoice tiers">
-          <label class="vopt"><input type="radio" name="szint" value="Alap"><b class="tier">$</b>Alap<small>egyszerű, praktikus: alul fiók + ajtó, legfelső sor csak ha kéri</small></label>
-          <label class="vopt"><input type="radio" name="szint" value="Komfort"><b class="tier">$$</b>Komfort<small>fiókos alsók, jobb fiókvasalat, felnyíló legfelső sor, 1 sor LED, takaróoldal</small></label>
-          <label class="vopt"><input type="radio" name="szint" value="Prémium"><b class="tier">$$$</b>Prémium<small>prémium fiókvasalat, legfelső sor, torony, 3 sor LED, takaróoldal, beépített szemetes</small></label>
-          <label class="vopt"><input type="radio" name="szint" value="Nem tudom"><b class="tier">?</b>Nem tudom<small>segítünk választani</small></label>
-        </div>
-        <p class="sub">A választott szint szerint a következő kérdéseknél megjelöljük, mit ajánlunk. Ez csak kiindulópont: bárhol választhat mást. A végén megmutatjuk, hogy a válaszai alapján a konyhája melyik szintnek felel meg, és mellette a másik két szint ársávját is.</p>
-      </fieldset>
-      <label class="q" data-q="prio_fo"><span class="qt">Mi a legfontosabb az új konyhánál?</span>
+            <label class="q" data-q="prio_fo"><span class="qt">Mi a legfontosabb az új konyhánál?</span>
         <select name="prio_fo"><option value="">Válasszon…</option><option>Gyorsan meglegyen</option><option>Olcsó legyen</option><option>Szép legyen</option><option>Funkcionális legyen</option><option>Tartós, strapabíró legyen</option><option>Különleges, egyedi megoldások legyenek</option></select>
       </label>
-      <label class="q" data-q="prio_nem"><span class="qt">És mi az, ami egyáltalán nem számít?</span>
+      <label class="q" data-q="prio_nem"><span class="qt">Mi számít a legkevésbé?</span>
         <select name="prio_nem"><option value="">Válasszon…</option><option>A gyorsaság</option><option>Az ár</option><option>A külső</option><option>A funkció</option><option>A tartósság</option><option>Az egyediség</option><option>Mindegyik számít</option></select>
       </label>
-      <fieldset class="q" data-q="hasznalat"><legend class="qt">Hogyan használják a konyhát? <span class="sub">Több is jelölhető.</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="hasznalat" value="Sokat főzünk"><span>Sokat főzünk</span></label>
-          <label class="chip"><input type="checkbox" name="hasznalat" value="Gyakran sütünk"><span>Gyakran sütünk (sütemény, kenyér)</span></label>
-          <label class="chip"><input type="checkbox" name="hasznalat" value="Főleg gyors ételek"><span>Főleg gyors, egyszerű ételek</span></label>
-          <label class="chip"><input type="checkbox" name="hasznalat" value="Gyakran fogadunk vendégeket"><span>Gyakran fogadunk vendégeket</span></label>
-          <label class="chip"><input type="checkbox" name="hasznalat" value="Gyerekek is használják"><span>Gyerekek is használják</span></label>
-          <label class="chip"><input type="checkbox" name="hasznalat" value="Ritkán használjuk"><span>Ritkán használjuk</span></label>
-        </div>
-      </fieldset>
-      <div class="row">
-        <label class="q" data-q="haztartas"><span class="qt">Hányan használják?</span>
-          <select name="haztartas"><option value="">Válasszon…</option><option>1 fő</option><option>2 fő</option><option>3–4 fő</option><option>5 vagy több fő</option></select>
-        </label>
-      </div>
       <fieldset class="q" data-q="mikor"><legend class="qt">Melyik hónapra szeretné, hogy kész legyen az új konyha?</legend>
         <p class="yr">2027</p>
         <div class="chips months"><label class="chip"><input type="radio" name="mikor" value="2027. január"><span>Január</span></label><label class="chip"><input type="radio" name="mikor" value="2027. február"><span>Február</span></label><label class="chip"><input type="radio" name="mikor" value="2027. március"><span>Március</span></label><label class="chip"><input type="radio" name="mikor" value="2027. április"><span>Április</span></label><label class="chip"><input type="radio" name="mikor" value="2027. május"><span>Május</span></label><label class="chip"><input type="radio" name="mikor" value="2027. június"><span>Június</span></label><label class="chip"><input type="radio" name="mikor" value="2027. július"><span>Július</span></label><label class="chip"><input type="radio" name="mikor" value="2027. augusztus"><span>Augusztus</span></label><label class="chip"><input type="radio" name="mikor" value="2027. szeptember"><span>Szeptember</span></label><label class="chip"><input type="radio" name="mikor" value="2027. október"><span>Október</span></label><label class="chip"><input type="radio" name="mikor" value="2027. november"><span>November</span></label><label class="chip"><input type="radio" name="mikor" value="2027. december"><span>December</span></label></div>
@@ -507,8 +503,17 @@ dl.answers dd{white-space:pre-line}
 
     <!-- 5. Konfigurátor -->
     <section class="step" data-step="5" hidden>
-      <div class="shead"><h2 tabindex="-1">Konfigurátor</h2></div>
-      <p class="sub">Először a konyha alakja, a falak hossza és a sziget. Ezekből készül a konyha rajza, amelyet lent, a kérdések fölött végig lát.</p>
+      <div class="shead"><h2 tabindex="-1">A konyha</h2></div>
+      <p class="sub" id="k_intro">Először a konyha alakja, a hossza és a sziget. Ezekből készül a konyha rajza, amelyet lent, a kérdések fölött végig lát.</p>
+      <fieldset class="q" data-q="szint"><legend class="qt">Milyen kivitelben gondolkodik? <span class="sub">az ár közel azonos, a fiókok kivitele számít</span></legend>
+        <div class="vchoice tiers">
+          <label class="vopt"><input type="radio" name="szint" value="Alap"><b class="tier">$</b>Alap<small>egyszerűbb fiókok</small></label>
+          <label class="vopt"><input type="radio" name="szint" value="Komfort"><b class="tier">$$</b>Komfort<small>jobb fiókvasalat</small></label>
+          <label class="vopt"><input type="radio" name="szint" value="Prémium"><b class="tier">$$$</b>Prémium<small>prémium fiókvasalat</small></label>
+          <label class="vopt"><input type="radio" name="szint" value="Nem tudom"><b class="tier">?</b>Nem tudom<small>segítünk választani</small></label>
+        </div>
+      </fieldset>
+
       <fieldset class="q" data-q="alak"><legend class="qt">Elrendezés <span class="sub">felülnézetben</span></legend>
         <div class="vchoice">
           <label class="vopt"><input type="radio" name="alak" value="Egyenes"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="room" x="6" y="6" width="52" height="52"/><line class="wall" x1="6" y1="6" x2="58" y2="6"/><rect class="cab" x="6" y="7" width="52" height="12"/></svg>Egyenes</label>
@@ -535,10 +540,9 @@ dl.answers dd{white-space:pre-line}
         <figcaption id="wallcap"></figcaption>
       </figure>
       <div class="row">
-        <label class="q" data-q="fal_a"><span class="qt" data-lbl="fal_a">„A” fal (cm)</span><input name="fal_a" inputmode="numeric" maxlength="6" placeholder="pl. 320"></label>
-        <label class="q" data-q="fal_b"><span class="qt">„B” fal (cm)</span><input name="fal_b" inputmode="numeric" maxlength="6" placeholder="pl. 180"></label>
-        <label class="q" data-q="fal_c"><span class="qt">„C” fal (cm)</span><input name="fal_c" inputmode="numeric" maxlength="6" placeholder="pl. 180"></label>
-        <label class="q" data-q="mag"><span class="qt">Belmagasság (cm) <span class="sub">a padlótól a mennyezetig</span></span><input name="mag" inputmode="numeric" maxlength="6" placeholder="pl. 265"></label>
+        <label class="q" data-q="hossz_a"><span class="qt" data-lbl="hossz_a">A oldal (cm) <span class="sub">a leendő konyha hossza, nem a fal hossza</span></span><input name="hossz_a" inputmode="numeric" maxlength="6" placeholder="pl. 320"></label>
+        <label class="q" data-q="hossz_b"><span class="qt">B oldal (cm)</span><input name="hossz_b" inputmode="numeric" maxlength="6" placeholder="pl. 180"></label>
+        <label class="q" data-q="hossz_c"><span class="qt">C oldal (cm)</span><input name="hossz_c" inputmode="numeric" maxlength="6" placeholder="pl. 180"></label>
       </div>
       <label class="q" data-q="ablak"><span class="qt">Van ablak a munkalap fölött?</span>
         <select name="ablak"><option value="">Válasszon…</option><option>Van</option><option>Nincs</option></select>
@@ -575,7 +579,6 @@ dl.answers dd{white-space:pre-line}
         <select name="sziget_ules"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
       </label>
       <div class="row" data-show="szules">
-        <label class="q" data-q="sziget_fo"><span class="qt">Hány fő?</span><input name="sziget_fo" inputmode="numeric" maxlength="2" placeholder="pl. 3"></label>
         <label class="q" data-q="sziget_oldal"><span class="qt">Hány oldalon ülnek?</span>
           <select name="sziget_oldal"><option value="">Válasszon…</option><option>1 oldalon</option><option>2 oldalon</option><option>3 oldalon</option><option>Körben</option></select>
         </label>
@@ -584,11 +587,14 @@ dl.answers dd{white-space:pre-line}
         <select name="sziget_fozes"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option><option>Nem tudom</option></select>
       </label>
       <h3 class="ksec">A konyha rajza és részei</h3>
+      <p class="khelp" id="khelp"><b>Koppintson egy szekrényre a rajzon, és cserélje ki arra, amire szüksége van.</b> A felső sorban a mikrós felső és a nyitásirány is itt állítható. Minden gép (sütő, főzőlap, mosogató, hűtő) csak egyszer szerepelhet.</p>
       <div class="kstage" id="kstage">
         <div class="kview"><div class="kelev" id="kelev"></div><div class="kplan"><div id="kplan" style="width:100%"></div><span>felülnézet</span></div></div>
         <div class="kbar"><div class="chips" id="ktabs"></div><span class="ksp"></span><button type="button" class="kchip" id="krem" aria-label="Egy szekrénnyel kevesebb ezen a falon" hidden>− elem</button><button type="button" class="kchip" id="kadd" aria-label="Egy szekrénnyel több ezen a falon" hidden>+ elem</button></div>
         <div class="kpick" id="kpick" hidden><p id="kpickt"></p><div class="chips" id="kpickc"></div></div>
+        <div class="kdemo" id="kdemo" hidden><span>Koppintson ide, és válassza például a sütőt. Így bármelyik szekrényt kicserélheti.</span> <button type="button" class="kchip" id="kdemox">Értem</button></div>
         <p class="kcap" id="kcap" aria-live="polite"></p>
+        <div class="kcap warn" id="kmiss" hidden><span id="kmisst"></span> <label class="chip" style="display:inline-flex"><input type="checkbox" id="kmissok"><span>Tudom, szándékosan nincs</span></label></div>
       </div>
       <div class="note site">
         <p class="qt">Helyszín: mi van a falon?</p>
@@ -597,19 +603,11 @@ dl.answers dd{white-space:pre-line}
         <ul class="sitelist" id="sitelist"></ul>
         <ul class="sitewarn" id="sitewarn"></ul>
       </div>
-      <fieldset class="q" data-q="reszletesseg"><legend class="qt">Mennyire részletesen adná meg? <span class="sub">Közben bármikor válthat.</span></legend>
-        <div class="choice">
-          <label class="opt"><input type="radio" name="reszletesseg" value="Gyorsan, nagyságrendileg"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M8 9l4-2 3 3 3 1M12 7l-2 6 4 3-1 5M10 13l-3 2-3-1"/></svg><span><strong>Gyorsan</strong><small>Csak a fő kérdések, a rajz magától elkészül a válaszaiból. A részleteket a tervezéskor beszéljük meg.</small><small class="cnt" data-cnt="q"></small></span></label>
-          <label class="opt"><input type="radio" name="reszletesseg" value="Pontosan, rajzon"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M15.5 5h3.5v3.5"/></svg><span><strong>Pontosan</strong><small>Minden kérdés, és a rajzon szekrényenként beállíthatja, mi hova kerüljön és merre nyíljon.</small><small class="cnt" data-cnt="p"></small></span></label>
-          <label class="opt"><input type="radio" name="reszletesseg" value="Még nem tudom"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.5c-2.5-1.3-4-3.8-4-6.5a7 7 0 0 1 14 0c0 1.2-.3 2.2-.8 3.1l1.3 2.4-2 .5v2a1 1 0 0 1-1 1H15v1"/><path d="M10.5 9.2a1.8 1.8 0 1 1 2.4 1.7c-.6.2-.9.6-.9 1.2M12 14.3v.2"/></svg><span><strong>Még nem tudom</strong><small>Próbálja ki a rajzon: koppintson a szekrényekre, nézze meg, mi hogyan mutat. Ha sok, bármikor átválthat gyorsra.</small><small class="cnt" data-cnt="n"></small></span></label>
-        </div>
-        <p class="sub" id="krestart" hidden>Ha az alakot, a falhosszt, a tornyot vagy az alsó szekrényeket módosítja, a kiosztás ezekből a válaszokból újraindul, és a rajzon tett módosítások elvesznek.</p>
-      </fieldset>
       <div class="kgroups" id="kgroups" hidden>
 
       <div class="kgrp" data-grp="also"><button type="button" class="kgh" aria-expanded="false"><span>Alsó szekrények</span><span class="kgs"></span></button><div class="kgb">
         <fieldset class="q" data-q="also"><legend class="qt">Alsó szekrények <span class="sub">fiókos vagy ajtós</span></legend>
-          <div class="chips"><label class="chip"><input type="radio" name="also" value="Főleg fiókos"><span>Főleg fiókos</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="also" value="Főleg ajtós"><span>Főleg ajtós</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="also" value="Vegyes"><span>Vegyes</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="also" value="Tanácsot kérek"><span>Tanácsot kérek</span><b class="rec" hidden>Ajánlott</b></label></div>
+          <div class="chips"><label class="chip"><input type="radio" name="also" value="Főleg fiókos"><span>Főleg fiókos</span></label><label class="chip"><input type="radio" name="also" value="Főleg ajtós"><span>Főleg ajtós</span></label><label class="chip"><input type="radio" name="also" value="Vegyes"><span>Vegyes</span></label><label class="chip"><input type="radio" name="also" value="Tanácsot kérek"><span>Tanácsot kérek</span></label></div>
         </fieldset>
       <label class="q" data-q="sokfiok"><span class="qt">Szeretne egy sok fiókos (5 fiókos) szekrényt az alsó sorba?</span>
         <select name="sokfiok"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option><option>Nem tudom</option></select>
@@ -675,50 +673,35 @@ dl.answers dd{white-space:pre-line}
 
       <div class="kgrp" data-grp="felso"><button type="button" class="kgh" aria-expanded="false"><span>Felső szekrények</span><span class="kgs"></span></button><div class="kgb">
         <fieldset class="q" data-q="felso"><legend class="qt">Felső szekrénysor</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="felso" value="Kell"><span>Kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="felso" value="Nem kell"><span>Nem kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="felso" value="Nem tudom"><span>Nem tudom</span><b class="rec" hidden>Ajánlott</b></label></div>
+          <div class="chips"><label class="chip"><input type="radio" name="felso" value="Kell"><span>Kell</span></label><label class="chip"><input type="radio" name="felso" value="Nem kell"><span>Nem kell</span></label><label class="chip"><input type="radio" name="felso" value="Nem tudom"><span>Nem tudom</span></label></div>
         </fieldset>
         <label class="q" data-q="felso_mag"><span class="qt">A felső szekrények magassága <span class="sub">A 76 cm az általános. Szeretne ennél magasabbat vagy alacsonyabbat?</span></span>
           <select name="felso_mag"><option value="">Válasszon…</option><option>76 cm (általános)</option><option>Magasabbat</option><option>Alacsonyabbat</option><option>Nem tudom</option></select>
         </label>
         <label class="q" data-q="felso_cm"><span class="qt">Milyen magas legyen? (cm)</span><input name="felso_cm" inputmode="numeric" maxlength="5" placeholder="pl. 90"></label>
-      <fieldset class="q" data-q="felso_nyitas"><legend class="qt">A felső szekrények ajtaja <span class="sub">elölnézetben</span></legend>
+      <fieldset class="q" data-q="felso_nyitas"><legend class="qt">A felső szekrények ajtaja <span class="sub">elölnézetben</span></legend><details class="gloss"><summary>Mit jelent?</summary><p><b>Felnyíló</b>: a szekrény ajtaja felfelé nyílik, nem oldalra.</p></details>
         <div class="vchoice">
           <label class="vopt"><input type="radio" name="felso_nyitas" value="Oldalra nyíló"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="14" y="10" width="30" height="44" rx="2"/><path class="arr" d="M46 32 H60 M55 27 L60 32 L55 37"/></svg>Oldalra nyíló</label>
           <label class="vopt"><input type="radio" name="felso_nyitas" value="Felnyíló"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="14" y="14" width="36" height="20" rx="2"/><rect class="door" x="14" y="36" width="36" height="20" rx="2"/><path class="arr" d="M32 12 V2 M27 7 L32 2 L37 7"/></svg>Felnyíló<small>két 38 cm-es ajtó</small></label>
           <label class="vopt"><input type="radio" name="felso_nyitas" value="Nem tudom"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="16" y="8" width="32" height="48" rx="2"/><text class="q" x="32" y="42" text-anchor="middle">?</text></svg>Nem tudom</label>
         </div>
       </fieldset>
-      <label class="q" data-q="felso_nyitas_megj"><span class="qt">Megjegyzés a felső ajtókhoz <span class="sub">pl. ha keverné a kettőt, vagy valahol kivételt szeretne</span></span><input name="felso_nyitas_megj" maxlength="300"></label>
-        <fieldset class="q" data-q="legfelso"><legend class="qt">Legfelső szekrénysor <span class="sub">a felső sor fölött, a plafon felé; a torony fölött is végigfut</span></legend>
-          <div class="chips"><label class="chip"><input type="radio" name="legfelso" value="Kell"><span>Kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="legfelso" value="Nem kell"><span>Nem kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="legfelso" value="Nem tudom"><span>Nem tudom</span><b class="rec" hidden>Ajánlott</b></label></div>
+      <fieldset class="q" data-q="legfelso"><legend class="qt">Legfelső szekrénysor <span class="sub">a felső sor fölött, a plafon felé; a torony fölött is végigfut</span></legend>
+          <div class="chips"><label class="chip"><input type="radio" name="legfelso" value="Kell"><span>Kell</span></label><label class="chip"><input type="radio" name="legfelso" value="Nem kell"><span>Nem kell</span></label><label class="chip"><input type="radio" name="legfelso" value="Nem tudom"><span>Nem tudom</span></label></div>
         </fieldset>
-      <fieldset class="q" data-q="legfelso_nyitas"><legend class="qt">A legfelső szekrények ajtaja <span class="sub">A felnyíló kényelmesebb, ha gyakran használja; ritkán használt szekrényhez az oldalra nyíló is jó.</span></legend>
+      <fieldset class="q" data-q="legfelso_nyitas"><legend class="qt">A legfelső szekrények ajtaja <span class="sub">A felnyíló kényelmesebb, ha gyakran használja; ritkán használt szekrényhez az oldalra nyíló is jó.</span></legend><details class="gloss"><summary>Mit jelent?</summary><p><b>Felnyíló</b>: a szekrény ajtaja felfelé nyílik, nem oldalra.</p></details>
         <div class="vchoice">
-          <label class="vopt"><input type="radio" name="legfelso_nyitas" value="Felnyíló"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="10" y="22" width="44" height="22" rx="2"/><path class="arr" d="M32 20 V8 M27 13 L32 8 L37 13"/></svg>Felnyíló<b class="rec" hidden>Ajánlott</b></label>
-          <label class="vopt"><input type="radio" name="legfelso_nyitas" value="Oldalra nyíló"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="8" y="22" width="40" height="22" rx="2"/><path class="arr" d="M50 33 H62 M57 28 L62 33 L57 38"/></svg>Oldalra nyíló<b class="rec" hidden>Ajánlott</b></label>
-          <label class="vopt"><input type="radio" name="legfelso_nyitas" value="Nem tudom"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="10" y="22" width="44" height="22" rx="2"/><text class="q" x="32" y="39" text-anchor="middle" style="font-size:16px">?</text></svg>Nem tudom<b class="rec" hidden>Ajánlott</b></label>
+          <label class="vopt"><input type="radio" name="legfelso_nyitas" value="Felnyíló"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="10" y="22" width="44" height="22" rx="2"/><path class="arr" d="M32 20 V8 M27 13 L32 8 L37 13"/></svg>Felnyíló</label>
+          <label class="vopt"><input type="radio" name="legfelso_nyitas" value="Oldalra nyíló"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="8" y="22" width="40" height="22" rx="2"/><path class="arr" d="M50 33 H62 M57 28 L62 33 L57 38"/></svg>Oldalra nyíló</label>
+          <label class="vopt"><input type="radio" name="legfelso_nyitas" value="Nem tudom"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="10" y="22" width="44" height="22" rx="2"/><text class="q" x="32" y="39" text-anchor="middle" style="font-size:16px">?</text></svg>Nem tudom</label>
         </div>
       </fieldset>
       </div></div>
 
       <div class="kgrp" data-grp="torony"><button type="button" class="kgh" aria-expanded="false"><span>Torony</span><span class="kgs"></span></button><div class="kgb">
-        <p class="ksub">Előbb a gépekről</p>
-      <div class="row">
-        <label class="q" data-q="gepek_van"><span class="qt">Vannak már kinézett gépek?</span>
-          <select name="gepek_van"><option value="">Válasszon…</option><option>Vannak</option><option>Nincsenek</option></select>
-        </label>
-        <label class="q" data-q="gepek_tanacs"><span class="qt">Kér tanácsot a gépekhez?</span>
-          <select name="gepek_tanacs"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
-        </label>
-      </div>
-      <label class="q" data-q="gepek"><span class="qt">Melyek a kinézett gépek? <span class="sub">típus vagy link</span></span><textarea name="gepek" rows="2" maxlength="1000"></textarea></label>
-      <label class="q" data-q="gep_megtart"><span class="qt">Megtart valamelyik meglévő gépet?</span>
-        <select name="gep_megtart"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
-      </label>
-      <label class="q" data-q="gep_megtart_mi"><span class="qt">Melyiket, és mekkora? <span class="sub">szélesség × magasság × mélység, cm-ben, ha tudja</span></span><input name="gep_megtart_mi" maxlength="300" placeholder="pl. hűtő, 60 × 185 × 65"></label>
         <p class="ksub">A torony</p>
         <fieldset class="q" data-q="torony"><legend class="qt">Torony <span class="sub">magas szekrény, pl. sütőnek, hűtőnek, kamrának</span></legend>
-          <div class="chips"><label class="chip"><input type="radio" name="torony" value="Kell"><span>Kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="torony" value="Nem kell"><span>Nem kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="torony" value="Nem tudom"><span>Nem tudom</span><b class="rec" hidden>Ajánlott</b></label></div>
+          <div class="chips"><label class="chip"><input type="radio" name="torony" value="Kell"><span>Kell</span></label><label class="chip"><input type="radio" name="torony" value="Nem kell"><span>Nem kell</span></label><label class="chip"><input type="radio" name="torony" value="Nem tudom"><span>Nem tudom</span></label></div>
         </fieldset>
         <p class="sub" id="tnote" hidden>3 méternél rövidebb konyhához nem javasoljuk, mert túl sok munkalapot vesz el.</p>
       <fieldset class="q" data-q="torony_hely"><legend class="qt">Hová kerüljön a torony? <span class="sub">elölnézetben</span></legend>
@@ -732,31 +715,16 @@ dl.answers dd{white-space:pre-line}
         <fieldset class="q" data-q="torony_gep"><legend class="qt">Lesz benne gép?</legend>
           <div class="chips"><label class="chip"><input type="radio" name="torony_gep" value="Sütő"><span>Sütő</span></label><label class="chip"><input type="radio" name="torony_gep" value="Mikró"><span>Mikró</span></label><label class="chip"><input type="radio" name="torony_gep" value="Mindkettő"><span>Mindkettő</span></label><label class="chip"><input type="radio" name="torony_gep" value="Csak hűtő"><span>Csak hűtő</span></label><label class="chip"><input type="radio" name="torony_gep" value="Nem lesz benne gép"><span>Nem lesz benne gép</span></label></div>
         </fieldset>
-        <fieldset class="q" data-q="torony_alja"><legend class="qt">A torony alja fiókos legyen vagy ajtós?</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="torony_alja" value="Fiókos"><span>Fiókos</span></label><label class="chip"><input type="radio" name="torony_alja" value="Ajtós"><span>Ajtós</span></label></div>
-        </fieldset>
-        <label class="q" data-q="torony_megj"><span class="qt">Megjegyzés a toronyhoz</span><textarea name="torony_megj" rows="2" maxlength="600" placeholder="pl. kamrának is jó lenne, vagy beépített kávéfőzőt szeretnék"></textarea></label>
       </div></div>
 
       <div class="kgrp" data-grp="mosogato"><button type="button" class="kgh" aria-expanded="false"><span>Mosogatórész</span><span class="kgs"></span></button><div class="kgb">
         <label class="q" data-q="mosogato_szel"><span class="qt">A mosogató mérete</span>
           <select name="mosogato_szel"><option value="">Válasszon…</option><option>60 cm-es szekrénybe (általános)</option><option>Szélesebb (80–90 cm)</option><option>Nem tudom</option></select>
         </label>
-      <div class="row">
-        <label class="q" data-q="mosogato_anyag"><span class="qt">Mosogató anyaga</span>
-          <select name="mosogato_anyag"><option value="">Válasszon…</option><option>Gránit (kvarc kompozit)</option><option>Rozsdamentes acél</option><option>Porcelán</option><option>Nem tudom</option></select>
-        </label>
-        <label class="q" data-q="mosogato_medence"><span class="qt">Medencék</span>
-          <select name="mosogato_medence"><option value="">Válasszon…</option><option>Egymedencés</option><option>Másfél medencés</option><option>Kétmedencés</option><option>Nem tudom</option></select>
-        </label>
-      </div>
-      <label class="q" data-q="csaptelep_hely"><span class="qt">Hová kerüljön a csaptelep?</span>
-        <select name="csaptelep_hely"><option value="">Válasszon…</option><option>A munkalapba</option><option>A mosogató szélére</option><option>Nem tudom</option></select>
-      </label>
         <label class="q" data-q="g_mosogato" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="5" y="3" width="22" height="26" rx="2"/><line class="s" x1="5" y1="9" x2="27" y2="9"/><circle class="f" cx="9" cy="6" r="1.2"/><line class="s" x1="12" y1="12.5" x2="20" y2="12.5"/><path class="s" d="M16 15.5c-2.2 3.2-3.4 5-3.4 6.6a3.4 3.4 0 0 0 6.8 0c0-1.6-1.2-3.4-3.4-6.6z"/></svg>Mosogatógép</span><select name="g_mosogato"><option value="">Válasszon…</option><option>Teljesen beépített</option><option>Félig beépített (a kezelőpanel látszik)</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
         <label class="q" data-q="g_mosogato_szel"><span class="qt">A mosogatógép szélessége</span><select name="g_mosogato_szel"><option value="">Válasszon…</option><option>45 cm (keskeny)</option><option>60 cm</option><option>Nem tudom</option></select></label>
         <fieldset class="q" data-q="szemetes"><legend class="qt">Milyen szemetes legyen?</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="szemetes" value="Fiókba épített"><span>Fiókba épített</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="szemetes" value="Ajtó mögötti"><span>Ajtó mögötti</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="szemetes" value="Nem kell"><span>Nem kell</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="szemetes" value="Nem tudom"><span>Nem tudom</span><b class="rec" hidden>Ajánlott</b></label></div>
+          <div class="chips"><label class="chip"><input type="radio" name="szemetes" value="Fiókba épített"><span>Fiókba épített</span></label><label class="chip"><input type="radio" name="szemetes" value="Ajtó mögötti"><span>Ajtó mögötti</span></label><label class="chip"><input type="radio" name="szemetes" value="Nem kell"><span>Nem kell</span></label><label class="chip"><input type="radio" name="szemetes" value="Nem tudom"><span>Nem tudom</span></label></div>
         </fieldset>
         <label class="q" data-q="szemetes_hely"><span class="qt">Hová kerüljön?</span>
           <select name="szemetes_hely"><option value="">Válasszon…</option><option>A mosogató alá</option><option>Nem a mosogató alá</option><option>Nem tudom</option></select>
@@ -771,8 +739,8 @@ dl.answers dd{white-space:pre-line}
         <label class="q" data-q="g_suto" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="4" y="4" width="24" height="24" rx="2"/><line class="s" x1="4" y1="10" x2="28" y2="10"/><circle class="f" cx="9" cy="7" r="1.3"/><circle class="f" cx="14" cy="7" r="1.3"/><line class="s" x1="11" y1="13" x2="21" y2="13"/><rect class="s" x="8" y="15.5" width="16" height="9" rx="1.5"/></svg>Sütő</span><select name="g_suto"><option value="">Válasszon…</option><option>Beépített</option><option>Beépített, mikrós (egyben)</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
         <label class="q" data-q="g_fozolap" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="3" y="5" width="26" height="22" rx="2"/><circle class="s" cx="10.5" cy="12" r="4"/><circle class="s" cx="21.5" cy="12" r="3"/><circle class="s" cx="10.5" cy="21" r="3"/><circle class="s" cx="21.5" cy="20.5" r="4"/></svg>Főzőlap</span><select name="g_fozolap"><option value="">Válasszon…</option><option>Indukciós</option><option>Gáz</option><option>Kerámia</option><option>Szabadon álló tűzhely</option><option>Nem kell</option><option>Nem tudom</option></select></label>
         <label class="q" data-q="g_miko" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="2" y="7" width="28" height="18" rx="2"/><rect class="s" x="5" y="10" width="16" height="12" rx="1"/><line class="s" x1="24" y1="10" x2="24" y2="22"/><circle class="f" cx="27" cy="12" r="1.1"/><circle class="f" cx="27" cy="16" r="1.1"/></svg>Mikrohullámú sütő</span><select name="g_miko"><option value="">Válasszon…</option><option>Beépített</option><option>Szabadon álló</option><option>Nem kell</option><option>Nem tudom</option></select></label>
-        <label class="q" data-q="g_elszivo_tipus" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="13" y="2" width="6" height="11"/><path class="s" d="M4 24 L11 13 H21 L28 24 Z"/><rect class="s" x="4" y="24" width="24" height="3"/></svg>Milyen páraelszívó legyen?</span><select name="g_elszivo_tipus"><option value="">Válasszon…</option><option>Felső szekrénybe épített</option><option>Kürtős (fali)</option><option>Pultba süllyesztett</option><option>Nem tudom</option><option>Nem kell</option></select></label>
-        <label class="q" data-q="g_elszivo"><span class="qt">Ki lehet vezetni a levegőt?</span><select name="g_elszivo"><option value="">Válasszon…</option><option>Kivezetett</option><option>Recirkulációs (belső keringetésű, szűrős)</option><option>Nem tudom</option></select></label>
+        <label class="q" data-q="g_elszivo_tipus" data-notag><span class="qt gq"><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="13" y="2" width="6" height="11"/><path class="s" d="M4 24 L11 13 H21 L28 24 Z"/><rect class="s" x="4" y="24" width="24" height="3"/></svg>Milyen páraelszívó legyen?</span><details class="gloss"><summary>Mit jelent?</summary><p><b>Kürtős (fali)</b>: a falra szerelt, kéményszerű elszívó; fölötte nincs felső szekrény. <b>Felső szekrénybe épített</b>: a főzőlap feletti felső szekrény aljába rejtett. <b>Pultba süllyesztett</b>: a főzőlap mellett, a munkalapból szívja el a párát.</p></details><select name="g_elszivo_tipus"><option value="">Válasszon…</option><option>Felső szekrénybe épített</option><option>Kürtős (fali)</option><option>Pultba süllyesztett</option><option>Nem tudom</option><option>Nem kell</option></select></label>
+        <label class="q" data-q="g_elszivo"><span class="qt">Ki lehet vezetni a levegőt?</span><details class="gloss"><summary>Mit jelent?</summary><p><b>Kivezetett</b>: a párát cső viszi a szabadba vagy a kéménybe. <b>Recirkulációs</b>: szűrőn át visszakerül a szobába.</p></details><select name="g_elszivo"><option value="">Válasszon…</option><option>Kivezetett</option><option>Recirkulációs (belső keringetésű, szűrős)</option><option>Nem tudom</option></select></label>
         <fieldset class="q" data-q="kivezetes_oldal"><legend class="qt">Melyik oldalon van a kivezetés? <span class="sub">a konyha felől a falra nézve</span></legend>
           <div class="chips"><label class="chip"><input type="radio" name="kivezetes_oldal" value="A bal oldalon"><span>A bal oldalon</span></label><label class="chip"><input type="radio" name="kivezetes_oldal" value="A jobb oldalon"><span>A jobb oldalon</span></label><label class="chip"><input type="radio" name="kivezetes_oldal" value="Felfelé (a tető felé)"><span>Felfelé (a tető felé)</span></label><label class="chip"><input type="radio" name="kivezetes_oldal" value="Nem tudom"><span>Nem tudom</span></label></div>
         </fieldset>
@@ -804,14 +772,6 @@ dl.answers dd{white-space:pre-line}
         </div>
       </fieldset>
       <div class="q subq" data-q="front_szin"><p class="qt" data-lbl="front_szin">Milyen legyen?</p><div class="vchoice swatch" data-sw="front_szin"></div><label class="q"><span class="sub">Vagy írja le</span><input name="front_szin" maxlength="200" placeholder="pl. matt fehér"></label></div>
-      <label class="q" data-q="korpusz"><span class="qt">A korpusz színe <span class="sub">a szekrények váza, belül és a látható oldalakon</span></span>
-        <select name="korpusz"><option value="">Válasszon…</option><option>Fehér</option><option>Fekete</option><option>Világosszürke</option><option>Sötétszürke</option><option>A fronttal egyező</option><option>A fronthoz hasonló, de világosabb</option><option>A fronthoz hasonló, de sötétebb</option><option>Nem tudom</option></select>
-      </label>
-        <fieldset class="q" data-q="takaro"><legend class="qt">Kér takaróoldalt a látszó szekrényvégekre? <span class="sub">a front anyagából készült oldallap a sor szabad végén</span></legend>
-          <div class="chips"><label class="chip"><input type="radio" name="takaro" value="Igen"><span>Igen</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="takaro" value="Nem"><span>Nem</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="takaro" value="Nem tudom"><span>Nem tudom</span><b class="rec" hidden>Ajánlott</b></label></div>
-        </fieldset>
-      <label class="q" data-q="szinek"><span class="qt">Egyéb a színekhez, dekorokhoz <span class="sub">pl. dekorkód, márka, bármi, ami fontos</span></span><textarea name="szinek" rows="2" maxlength="500"></textarea></label>
-      </div></div>
       <fieldset class="q" data-q="front_up"><legend class="qt">Felső front</legend>
         <div class="vchoice">
           <label class="vopt"><input type="radio" name="front_up" value="Egyszínű"><svg class="ic sw" viewBox="0 0 64 64" aria-hidden="true"><rect class="solidb" x="10" y="8" width="44" height="48" rx="4"/><rect class="frame" x="10" y="8" width="44" height="48" rx="4"/></svg>Egyszínű</label>
@@ -821,17 +781,16 @@ dl.answers dd{white-space:pre-line}
         </div>
       </fieldset>
       <div class="q subq" data-q="front_up_szin"><p class="qt" data-lbl="front_up_szin">Milyen legyen?</p><div class="vchoice swatch" data-sw="front_up_szin"></div><label class="q"><span class="sub">Vagy írja le</span><input name="front_up_szin" maxlength="200" placeholder="pl. matt fehér"></label></div>
-      <label class="q" data-q="korpusz"><span class="qt">A korpusz színe <span class="sub">a szekrények váza, belül és a látható oldalakon</span></span>
+      <label class="q" data-q="korpusz"><span class="qt">A korpusz színe <span class="sub">a szekrények váza, belül és a látható oldalakon</span></span><span class="sub">A valóságban a korpusz színe sokkal kevésbé hangsúlyos, mint a rajzon: csukott ajtóknál alig látszik. A rajz csak a szemléltetés miatt mutatja erősebben.</span>
         <select name="korpusz"><option value="">Válasszon…</option><option>Fehér</option><option>Fekete</option><option>Világosszürke</option><option>Sötétszürke</option><option>A fronttal egyező</option><option>A fronthoz hasonló, de világosabb</option><option>A fronthoz hasonló, de sötétebb</option><option>Nem tudom</option></select>
       </label>
-        <fieldset class="q" data-q="takaro"><legend class="qt">Kér takaróoldalt a látszó szekrényvégekre? <span class="sub">a front anyagából készült oldallap a sor szabad végén</span></legend>
-          <div class="chips"><label class="chip"><input type="radio" name="takaro" value="Igen"><span>Igen</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="takaro" value="Nem"><span>Nem</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="takaro" value="Nem tudom"><span>Nem tudom</span><b class="rec" hidden>Ajánlott</b></label></div>
+        <fieldset class="q" data-q="takaro"><legend class="qt">Kér takaróoldalt a látszó szekrényvégekre? <span class="sub">a front anyagából készült oldallap a sor szabad végén</span></legend><details class="gloss"><summary>Mit jelent?</summary><p>A takaró 18 mm vastag, a front színében készül. A sor szabad végén és a magas szekrények oldalán a korpusz oldalát fedi, a felső és legfelső sor tetején pedig a korona léc (18 mm × 100 mm) zárja le. Az „Igen” és a „Nem tudom” teljes takarót jelent, a „Nem” nem kér semmit. <b>Korona léc</b>: díszléc a szekrények tetején, lezárja a sort.</p></details>
+          <div class="chips"><label class="chip"><input type="radio" name="takaro" value="Igen"><span>Igen</span></label><label class="chip"><input type="radio" name="takaro" value="Nem"><span>Nem</span></label><label class="chip"><input type="radio" name="takaro" value="Nem tudom"><span>Nem tudom</span></label></div>
         </fieldset>
-      <label class="q" data-q="szinek"><span class="qt">Egyéb a színekhez, dekorokhoz <span class="sub">pl. dekorkód, márka, bármi, ami fontos</span></span><textarea name="szinek" rows="2" maxlength="500"></textarea></label>
       </div></div>
 
       <div class="kgrp" data-grp="nyitas"><button type="button" class="kgh" aria-expanded="false"><span>Nyitás és fogantyú</span><span class="kgs"></span></button><div class="kgb">
-      <fieldset class="q" data-q="nyitas"><legend class="qt">Nyitás <span class="sub">elölnézetben</span></legend>
+      <fieldset class="q" data-q="nyitas"><legend class="qt">Nyitás <span class="sub">elölnézetben</span></legend><details class="gloss"><summary>Mit jelent?</summary><p><b>Benyomós (Tip-On)</b>: nincs fogantyú, az ajtót és a fiókot egy enyhe nyomás nyitja.</p></details>
         <div class="vchoice">
           <label class="vopt"><input type="radio" name="nyitas" value="Fogantyús"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="16" y="8" width="32" height="48" rx="2"/><line class="hnd" x1="24" y1="16" x2="40" y2="16"/></svg>Fogantyús</label>
           <label class="vopt"><input type="radio" name="nyitas" value="Benyomós (tip-on / push-to-open)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="10" y="8" width="32" height="48" rx="2"/><path class="arr" d="M60 32 H46 M51 27 L46 32 L51 37"/></svg><span class="nl"><span>Benyomós</span><span>Tip-On</span><span>Push-to-open</span></span></label>
@@ -847,7 +806,7 @@ dl.answers dd{white-space:pre-line}
           <select name="nyitas_felso"><option value="">Válasszon…</option><option>Fogantyús</option><option>Benyomós</option></select>
         </label>
       </div>
-      <fieldset class="q" data-q="fogantyu_tipus"><legend class="qt">Milyen fogantyú legyen?</legend>
+      <fieldset class="q" data-q="fogantyu_tipus"><legend class="qt">Milyen fogantyú legyen?</legend><details class="gloss"><summary>Mit jelent?</summary><p><b>TT fogantyú</b>: két lábon álló, egyenes rúd. <b>U alakú</b>: ívelt, két végén rögzített fogantyú. <b>Gomb</b>: egy pontban rögzített kerek fogantyú.</p></details>
         <div class="vchoice">
           <label class="vopt"><input type="radio" name="fogantyu_tipus" value="Gomb"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="16" y="8" width="32" height="48" rx="2"/><circle class="knob" cx="40" cy="17" r="3.4"/></svg>Gomb</label>
           <label class="vopt"><input type="radio" name="fogantyu_tipus" value="U alakú"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="door" x="16" y="8" width="32" height="48" rx="2"/><path class="hnd2" d="M23 13v4h18v-4"/></svg>U alakú</label>
@@ -862,7 +821,7 @@ dl.answers dd{white-space:pre-line}
 
       <div class="kgrp" data-grp="vilagitas"><button type="button" class="kgh" aria-expanded="false"><span>Világítás</span><span class="kgs"></span></button><div class="kgb">
         <fieldset class="q" data-q="led"><legend class="qt">Kér LED-világítást?</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="led" value="Igen"><span>Igen</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="led" value="Nem"><span>Nem</span><b class="rec" hidden>Ajánlott</b></label><label class="chip"><input type="radio" name="led" value="Tanácsot kérek"><span>Tanácsot kérek</span><b class="rec" hidden>Ajánlott</b></label></div>
+          <div class="chips"><label class="chip"><input type="radio" name="led" value="Igen"><span>Igen</span></label><label class="chip"><input type="radio" name="led" value="Nem"><span>Nem</span></label><label class="chip"><input type="radio" name="led" value="Tanácsot kérek"><span>Tanácsot kérek</span></label></div>
         </fieldset>
       <fieldset class="q" data-q="ledhely"><legend class="qt">Hová kerüljön a LED? <span class="sub">Több is jelölhető. Minden LED-sor külön tétel.</span></legend>
         <figure>
@@ -892,33 +851,12 @@ dl.answers dd{white-space:pre-line}
         </figure>
         <div class="checks">
           <label><input type="checkbox" name="ledhely" value="munkalap fölé"> 1 – Munkalap fölé: a felső szekrények aljában, lefelé világít</label>
-          <label><input type="checkbox" name="ledhely" value="legfelső sor aljába"> 2 – A legfelső szekrénysor aljába, lefelé világít</label>
+          <label data-ledtop><input type="checkbox" name="ledhely" value="legfelső sor aljába"> 2 – A legfelső szekrénysor aljába, lefelé világít</label>
           <label><input type="checkbox" name="ledhely" value="szekrények tetejére (dísz)"> 3 – A szekrények tetejére, díszvilágításnak (felfelé világít)</label>
         </div>
       </fieldset>
-        <p class="sub" id="ledrec" hidden></p>
       </div></div>
 
-      <div class="kgrp" data-grp="egyedi"><button type="button" class="kgh" aria-expanded="false"><span>Egyedi kérések</span><span class="kgs"></span></button><div class="kgb">
-      <label class="q" data-q="egyedi"><span class="qt">Szeretne valahova valami teljesen egyedi dolgot? <span class="sub">pl. különleges polc, beépített ülőpad, egyedi tároló</span></span>
-        <select name="egyedi"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
-      </label>
-      <label class="q" data-q="egyedi_leiras"><span class="qt">Írja le, mit szeretne <span class="sub">Leírás vagy kép, vagy mindkettő.</span></span><textarea name="egyedi_leiras" rows="3" maxlength="1500"></textarea></label>
-      <div class="q" data-q="egyedifoto">
-        <p class="qt">Kép az egyedi elemhez</p>
-        <p class="sub">Inspirációs kép vagy saját rajz. Legfeljebb 5 kép.</p>
-        <label class="upbtn"><input type="file" accept="image/*" multiple data-kind="egyedi">Képek kiválasztása</label>
-        <div class="thumbs" data-thumbs="egyedi"></div>
-        <p class="sub" data-msg="egyedi" hidden></p>
-      </div>
-      <div class="q" data-q="insp">
-        <p class="qt">Van képe, ami tetszik?</p>
-        <p class="sub">Például Pinterestről, Instagramról vagy egy ismerős konyhájáról. Legfeljebb 5 kép.</p>
-        <label class="upbtn"><input type="file" accept="image/*" multiple data-kind="inspiracio">Képek kiválasztása</label>
-        <div class="thumbs" data-thumbs="inspiracio"></div>
-        <p class="sub" data-msg="inspiracio" hidden></p>
-      </div>
-      </div></div>
 
       <details class="note kout"><summary><strong>Így érkezik meg hozzánk</strong></summary><ul id="kout"></ul></details>
       </div>
@@ -927,20 +865,19 @@ dl.answers dd{white-space:pre-line}
     <!-- 6. Méretek -->
     <section class="step" data-step="6" hidden>
       <div class="shead"><h2 tabindex="-1">Méretek</h2></div>
-      <p class="note"><span><strong>Megrendelés esetén gyártás előtt kötelező helyszíni felmérés következik, előre egyeztetett időpontban; ez a terv ellenőrzését is tartalmazza.</strong> A most megadott méretek a tájékoztató árhoz és a tervhez kellenek.</span></p>
+      <p class="note"><span><strong>Ha ezeket pontosan megadja, és vállalja értük a felelősséget, nincs helyszíni felmérés és nincs felmérési díj.</strong> Megrendelés esetén egyébként gyártás előtt helyszíni felmérés következik, előre egyeztetett időpontban; ez a terv ellenőrzését is tartalmazza.</span></p>
       <details class="help">
         <summary><svg class="gi" viewBox="0 0 32 32" aria-hidden="true"><rect class="s" x="2.5" y="10.5" width="27" height="11" rx="1.5"/><path class="s" d="M7 10.5v4.5M11.5 10.5v3M16 10.5v4.5M20.5 10.5v3M25 10.5v4.5"/></svg>Mérési segédlet: mit mérjen meg?</summary>
         <div class="hb">
           <figure>
-            <svg class="fig" viewBox="0 0 360 236" role="img" aria-label="Elölnézet: 1 a fal hossza, 2 a belmagasság, 3 a konnektor vízszintesen a kiinduló faltól, 4 a konnektor magassága a padlótól, 5 a víz- és lefolyókiállás vízszintesen, 6 a víz- és lefolyókiállás magassága"><line class="dash" x1="30" y1="14" x2="340" y2="14"/><line class="ln" x1="18" y1="214" x2="352" y2="214"/><rect class="wallv" x="18" y="14" width="12" height="200"/><rect class="wallv" x="340" y="14" width="12" height="200"/><text class="mt" x="36" y="48">kiinduló fal</text><text class="mt" x="336" y="10" text-anchor="end">mennyezet</text><text class="mt" x="336" y="230" text-anchor="end">padló</text><line class="dim" x1="30" y1="30" x2="340" y2="30"/><line class="dim" x1="30" y1="25" x2="30" y2="35"/><line class="dim" x1="340" y1="25" x2="340" y2="35"/><circle class="badge" cx="185" cy="30" r="9"/><text class="bt" x="185" y="34" text-anchor="middle">1</text><line class="dim" x1="318" y1="14" x2="318" y2="214"/><line class="dim" x1="313" y1="14" x2="323" y2="14"/><line class="dim" x1="313" y1="214" x2="323" y2="214"/><circle class="badge" cx="318" cy="114" r="9"/><text class="bt" x="318" y="118" text-anchor="middle">2</text><line class="ext" x1="230" y1="90" x2="230" y2="103"/><line class="ext" x1="239" y1="110" x2="256" y2="110"/><rect class="outlet" x="221" y="103" width="18" height="14" rx="2"/><circle class="pin" cx="226.5" cy="110" r="1.6"/><circle class="pin" cx="233.5" cy="110" r="1.6"/><text class="mt" x="214" y="114" text-anchor="end">konnektor</text><line class="dim" x1="30" y1="88" x2="230" y2="88"/><line class="dim" x1="30" y1="83" x2="30" y2="93"/><line class="dim" x1="230" y1="83" x2="230" y2="93"/><circle class="badge" cx="130" cy="88" r="9"/><text class="bt" x="130" y="92" text-anchor="middle">3</text><line class="dim" x1="256" y1="110" x2="256" y2="214"/><line class="dim" x1="251" y1="110" x2="261" y2="110"/><line class="dim" x1="251" y1="214" x2="261" y2="214"/><circle class="badge" cx="256" cy="162" r="9"/><text class="bt" x="256" y="166" text-anchor="middle">4</text><line class="ext" x1="120" y1="166" x2="120" y2="176"/><line class="ext" x1="133" y1="182" x2="146" y2="182"/><circle class="water" cx="112" cy="182" r="4.5"/><circle class="water" cx="128" cy="182" r="4.5"/><circle class="water" cx="120" cy="200" r="6"/><text class="mt" x="102" y="204" text-anchor="end">víz, lefolyó</text><line class="dim" x1="30" y1="164" x2="120" y2="164"/><line class="dim" x1="30" y1="159" x2="30" y2="169"/><line class="dim" x1="120" y1="159" x2="120" y2="169"/><circle class="badge" cx="75" cy="164" r="9"/><text class="bt" x="75" y="168" text-anchor="middle">5</text><line class="dim" x1="146" y1="182" x2="146" y2="214"/><line class="dim" x1="141" y1="182" x2="151" y2="182"/><line class="dim" x1="141" y1="214" x2="151" y2="214"/><circle class="badge" cx="146" cy="199" r="9"/><text class="bt" x="146" y="203" text-anchor="middle">6</text></svg>
+            <svg class="fig" viewBox="0 0 360 236" role="img" aria-label="Elölnézet: 2 a belmagasság, 3 a konnektor vízszintesen a kiinduló faltól, 4 a konnektor magassága a padlótól, 5 a víz- és lefolyókiállás vízszintesen, 6 a víz- és lefolyókiállás magassága"><line class="dash" x1="30" y1="14" x2="340" y2="14"/><line class="ln" x1="18" y1="214" x2="352" y2="214"/><rect class="wallv" x="18" y="14" width="12" height="200"/><rect class="wallv" x="340" y="14" width="12" height="200"/><text class="mt" x="36" y="48">kiinduló fal</text><text class="mt" x="336" y="10" text-anchor="end">mennyezet</text><text class="mt" x="336" y="230" text-anchor="end">padló</text><line class="dim" x1="318" y1="14" x2="318" y2="214"/><line class="dim" x1="313" y1="14" x2="323" y2="14"/><line class="dim" x1="313" y1="214" x2="323" y2="214"/><circle class="badge" cx="318" cy="114" r="9"/><text class="bt" x="318" y="118" text-anchor="middle">2</text><line class="ext" x1="230" y1="90" x2="230" y2="103"/><line class="ext" x1="239" y1="110" x2="256" y2="110"/><rect class="outlet" x="221" y="103" width="18" height="14" rx="2"/><circle class="pin" cx="226.5" cy="110" r="1.6"/><circle class="pin" cx="233.5" cy="110" r="1.6"/><text class="mt" x="214" y="114" text-anchor="end">konnektor</text><line class="dim" x1="30" y1="88" x2="230" y2="88"/><line class="dim" x1="30" y1="83" x2="30" y2="93"/><line class="dim" x1="230" y1="83" x2="230" y2="93"/><circle class="badge" cx="130" cy="88" r="9"/><text class="bt" x="130" y="92" text-anchor="middle">3</text><line class="dim" x1="256" y1="110" x2="256" y2="214"/><line class="dim" x1="251" y1="110" x2="261" y2="110"/><line class="dim" x1="251" y1="214" x2="261" y2="214"/><circle class="badge" cx="256" cy="162" r="9"/><text class="bt" x="256" y="166" text-anchor="middle">4</text><line class="ext" x1="120" y1="166" x2="120" y2="176"/><line class="ext" x1="133" y1="182" x2="146" y2="182"/><circle class="water" cx="112" cy="182" r="4.5"/><circle class="water" cx="128" cy="182" r="4.5"/><circle class="water" cx="120" cy="200" r="6"/><text class="mt" x="102" y="204" text-anchor="end">víz, lefolyó</text><line class="dim" x1="30" y1="164" x2="120" y2="164"/><line class="dim" x1="30" y1="159" x2="30" y2="169"/><line class="dim" x1="120" y1="159" x2="120" y2="169"/><circle class="badge" cx="75" cy="164" r="9"/><text class="bt" x="75" y="168" text-anchor="middle">5</text><line class="dim" x1="146" y1="182" x2="146" y2="214"/><line class="dim" x1="141" y1="182" x2="151" y2="182"/><line class="dim" x1="141" y1="214" x2="151" y2="214"/><circle class="badge" cx="146" cy="199" r="9"/><text class="bt" x="146" y="203" text-anchor="middle">6</text></svg>
             <figcaption>Elölnézet. A vízszintes méreteket mindig ugyanattól a faltól mérje, a függőlegeseket a padlótól.</figcaption>
           </figure>
           <figure>
             <svg class="fig" viewBox="0 0 360 252" role="img" aria-label="Elölnézet: 7 az ablak bal széle, 8 az ablak jobb széle a kiinduló faltól, 9 az ablak alja, 10 az ablak teteje a padlótól, 11 az ajtó bal széle, 12 az ajtó jobb széle a kiinduló faltól, 13 az ajtó magassága"><line class="dash" x1="30" y1="14" x2="340" y2="14"/><line class="ln" x1="18" y1="214" x2="352" y2="214"/><rect class="wallv" x="18" y="14" width="12" height="200"/><rect class="wallv" x="340" y="14" width="12" height="200"/><text class="mt" x="36" y="206">kiinduló fal</text><text class="mt" x="336" y="10" text-anchor="end">mennyezet</text><text class="mt" x="336" y="230" text-anchor="end">padló</text><rect class="win" x="70" y="72" width="100" height="78"/><rect class="glass" x="77" y="79" width="86" height="64"/><text x="120" y="116" text-anchor="middle">ablak</text><line class="ext" x1="70" y1="70" x2="70" y2="45"/><line class="ext" x1="170" y1="70" x2="170" y2="31"/><line class="ext" x1="172" y1="150" x2="189" y2="150"/><line class="ext" x1="172" y1="72" x2="203" y2="72"/><line class="dim" x1="30" y1="50" x2="70" y2="50"/><line class="dim" x1="30" y1="45" x2="30" y2="55"/><line class="dim" x1="70" y1="45" x2="70" y2="55"/><circle class="badge" cx="50" cy="50" r="9"/><text class="bt" x="50" y="54" text-anchor="middle">7</text><line class="dim" x1="30" y1="36" x2="170" y2="36"/><line class="dim" x1="30" y1="31" x2="30" y2="41"/><line class="dim" x1="170" y1="31" x2="170" y2="41"/><circle class="badge" cx="120" cy="36" r="9"/><text class="bt" x="120" y="40" text-anchor="middle">8</text><line class="dim" x1="184" y1="150" x2="184" y2="214"/><line class="dim" x1="179" y1="150" x2="189" y2="150"/><line class="dim" x1="179" y1="214" x2="189" y2="214"/><circle class="badge" cx="184" cy="182" r="9"/><text class="bt" x="184" y="186" text-anchor="middle">9</text><line class="dim" x1="198" y1="72" x2="198" y2="214"/><line class="dim" x1="193" y1="72" x2="203" y2="72"/><line class="dim" x1="193" y1="214" x2="203" y2="214"/><circle class="badge" cx="198" cy="110" r="9"/><text class="bt" x="198" y="114" text-anchor="middle">10</text><rect class="win" x="228" y="62" width="60" height="152"/><rect class="glass" x="235" y="69" width="46" height="145"/><circle class="pin" cx="273" cy="142" r="2.4"/><text x="258" y="122" text-anchor="middle">ajtó</text><line class="ext" x1="228" y1="216" x2="228" y2="233"/><line class="ext" x1="288" y1="216" x2="288" y2="247"/><line class="ext" x1="290" y1="62" x2="309" y2="62"/><line class="dim" x1="30" y1="228" x2="228" y2="228"/><line class="dim" x1="30" y1="223" x2="30" y2="233"/><line class="dim" x1="228" y1="223" x2="228" y2="233"/><circle class="badge" cx="129" cy="228" r="9"/><text class="bt" x="129" y="232" text-anchor="middle">11</text><line class="dim" x1="30" y1="242" x2="288" y2="242"/><line class="dim" x1="30" y1="237" x2="30" y2="247"/><line class="dim" x1="288" y1="237" x2="288" y2="247"/><circle class="badge" cx="159" cy="242" r="9"/><text class="bt" x="159" y="246" text-anchor="middle">12</text><line class="dim" x1="304" y1="62" x2="304" y2="214"/><line class="dim" x1="299" y1="62" x2="309" y2="62"/><line class="dim" x1="299" y1="214" x2="309" y2="214"/><circle class="badge" cx="304" cy="138" r="9"/><text class="bt" x="304" y="142" text-anchor="middle">13</text></svg>
             <figcaption>Elölnézet: ablak és ajtó. Ugyanattól a faltól és a padlótól mérve.</figcaption>
           </figure>
-          <ol>
-            <li><strong>A fal hossza</strong>, ahová a konyha kerül: saroktól sarokig.</li>
+          <ol start="2">
             <li><strong>Belmagasság</strong>: a padlótól a mennyezetig.</li>
             <li><strong>Konnektor, vízszintesen</strong>: a kiinduló faltól a konnektor közepéig.</li>
             <li><strong>Konnektor, magasság</strong>: a padlótól a konnektor közepéig.</li>
@@ -961,7 +898,7 @@ dl.answers dd{white-space:pre-line}
       </details>
       <p class="qt" style="margin-bottom:0">Méretek a segédlet szerint <span class="sub">cm-ben. Sokat segít.</span></p>
       <div class="mrow">
-        <label class="q" data-q="m1"><span class="qt"><b>1</b>Fal hossza</span><input name="m1" inputmode="decimal" maxlength="40" placeholder="cm"></label>
+        <label class="q" data-q="mag"><span class="qt">Belmagasság (cm) <span class="sub">a padlótól a mennyezetig, nem kötelező</span></span><input name="mag" inputmode="numeric" maxlength="6" placeholder="pl. 265"></label>
         <label class="q" data-q="m2"><span class="qt"><b>2</b>Belmagasság</span><input name="m2" inputmode="decimal" maxlength="40" placeholder="cm"></label>
         <label class="q" data-q="m3"><span class="qt"><b>3</b>Konnektor, vízszintesen</span><input name="m3" inputmode="decimal" maxlength="40" placeholder="cm"></label>
         <label class="q" data-q="m4"><span class="qt"><b>4</b>Konnektor, magasság</span><input name="m4" inputmode="decimal" maxlength="40" placeholder="cm"></label>
@@ -999,7 +936,7 @@ dl.answers dd{white-space:pre-line}
     <!-- 7. Az Ön adatai -->
     <section class="step" data-step="7" hidden>
       <div class="shead"><h2 tabindex="-1">Az Ön adatai</h2></div>
-      <p class="sub">Utolsó lépés. Ezután megmutatjuk az Ön konyháját és a tájékoztató árat.</p>
+      <p class="sub">Utolsó lépés: a számlázáshoz és a kapcsolattartáshoz szükséges adatok.</p>
       <fieldset class="q" data-q="ugyfel"><legend class="qt">Magánszemélyként vagy cégként rendelne?</legend>
         <div class="choice two">
           <label class="opt"><input type="radio" name="ugyfel" value="Magánszemély"><span><strong>Magánszemély</strong><small>Bruttó árakat mutatunk.</small></span></label>
@@ -1023,44 +960,78 @@ dl.answers dd{white-space:pre-line}
       </div>
       <label class="q" data-q="megj"><span class="qt">Egyéb kérések, megjegyzések, fontos tudnivalók <span class="sub">Bármi, amit fontosnak tart.</span></span><textarea name="megj" rows="4" maxlength="3000"></textarea></label>
       <label class="q" data-q="visszajelzes"><span class="qt">Minden érthető volt? <span class="sub">Ha valami nem volt világos, vagy szívesen hozzátenne valamit, írja meg. Ez segít, hogy az igényfelmérőt tovább fejlesszük.</span></span><textarea name="visszajelzes" rows="3" maxlength="2000"></textarea></label>
-      <details class="note">
-        <summary><strong>Adatkezelési tájékoztató</strong></summary>
-        <p><strong>Adatkezelő:</strong> Kávai Bútor Kft., 1156 Budapest, Nyírpalota út 16. 1. em. 6., cégjegyzékszám: 01-09-452385, e-mail: ajanlat@kavaibutor.hu.</p>
-        <p><strong>Kezelt adatok:</strong> név és megszólítás, telefonszám, e-mail cím, irányítószám és település, cégnév (ha cégként rendelne), az igényfelmérő válaszai, a kitöltés időtartama és a feltöltött fotók.</p>
-        <p><strong>Kitöltés közben:</strong> a válaszokat szakaszonként, név nélkül mentjük, hogy lássuk, hol akad el a kitöltés. Személyes adatot és fotót csak a beküldéskor kapunk. Ha a „Mentés és kilépés” gombbal kilép, a megszólítást, az e-mail-címét és az addigi válaszait elmentjük, és e-mailben küldünk egy folytatási linket (30 napig érvényes); ha ott befejezi, az addigi válaszait beküldöttnek tekintjük. Az e-mail-címet az első lépésben csak arra használjuk, hogy ellenőrizzük, érkezett-e már róla igényfelmérő; ekkor nem tároljuk. A félbehagyott kitöltéseket 12 hónap után töröljük.</p>
-        <p><strong>Cél és jogalap:</strong> a tájékoztató ár elkészítése, kapcsolatfelvétel és a szerződéskötés előkészítése az Ön kérésére (GDPR 6. cikk (1) bekezdés b) pont). Az adatok megadása önkéntes, de nélkülük nem tudunk tájékoztató árat adni, és nem tudjuk felvenni Önnel a kapcsolatot.</p>
-        <p><strong>Címzettek:</strong> az adatokat marketing célra nem használjuk. A kivitelezésben és a kapcsolódó szakmunkákban közreműködő partnereinknek (pl. szerelő, villanyszerelő) csak a szükséges mértékben adjuk át.</p>
-        <p><strong>Igénybe vett szolgáltatások:</strong> a levelezéshez és az adatok tárolásához a Google (Google Workspace), a beérkezett igények rendszerezéséhez az Anthropic (Claude) szolgáltatását használjuk. Mindkettő amerikai vállalat, ezért az adatok az Európai Unión kívül is tárolódhatnak; a szolgáltatók a saját adatvédelmi feltételeik szerint kezelik őket.</p>
-        <p><strong>Beküldött igényfelmérő megtekintése:</strong> a beküldött igényfelmérőjét az e-mail-címére küldött, 10 percig érvényes belépőkóddal megnézheti. Jelszót nem kérünk.</p>
-        <p><strong>Automatizált döntéshozatal:</strong> nincs. Az oldalon megjelenő ársáv csak tájékoztató jellegű, nem árajánlat.</p>
-        <p><strong>Megőrzés:</strong> ha nem jön létre szerződés, az adatokat és a fotókat legfeljebb 12 hónap után töröljük. Szerződés esetén a szerződésből eredő igények elévüléséig (5 év), a számviteli bizonylatokat pedig a számviteli törvény szerint 8 évig őrizzük meg.</p>
-        <p><strong>Az Ön jogai:</strong> kérheti a hozzáférést, helyesbítést, törlést, az adatkezelés korlátozását, tiltakozhat az adatkezelés ellen, és kérheti az adatai hordozhatóságát. Kérését a fenti e-mail címen jelezheti, legkésőbb egy hónapon belül válaszolunk. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz fordulhat (NAIH, 1055 Budapest, Falk Miksa utca 9–11., postacím: 1363 Budapest, Pf. 9., telefon: +36 1 391 1400, e-mail: ugyfelszolgalat@naih.hu, naih.hu). Bírósághoz is fordulhat: a pert a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindíthatja.</p>
-      </details>
-      <div class="checks q" data-q="gdpr"><label><input type="checkbox" name="gdpr"><span>Elolvastam és tudomásul veszem az adatkezelési tájékoztatót.</span></label></div>
-      <div class="hp" aria-hidden="true"><label>Weboldal <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+
+    <!-- 8. További részletek (privát) -->
+    <section class="step" data-step="8" hidden>
+      <div class="shead"><h2 tabindex="-1">További részletek</h2></div>
+      <p class="sub">Ezek a konyha kényelmén és a pontos tervezésen segítenek. Ami még nem eldöntött, hagyja üresen.</p>
+      <div class="row">
+        <label class="q" data-q="gepek_van"><span class="qt">Vannak már kinézett gépek?</span>
+          <select name="gepek_van"><option value="">Válasszon…</option><option>Vannak</option><option>Nincsenek</option></select>
+        </label>
+        <label class="q" data-q="gepek_tanacs"><span class="qt">Kér tanácsot a gépekhez?</span>
+          <select name="gepek_tanacs"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
+        </label>
+      </div>
+      <label class="q" data-q="gepek"><span class="qt">Melyek a kinézett gépek? <span class="sub">típus vagy link</span></span><textarea name="gepek" rows="2" maxlength="1000"></textarea></label>
+      <label class="q" data-q="gep_megtart"><span class="qt">Megtart valamelyik meglévő gépet?</span>
+        <select name="gep_megtart"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
+      </label>
+      <label class="q" data-q="gep_megtart_mi"><span class="qt">Melyiket, és mekkora? <span class="sub">szélesség × magasság × mélység, cm-ben, ha tudja</span></span><input name="gep_megtart_mi" maxlength="300" placeholder="pl. hűtő, 60 × 185 × 65"></label>
+
+      <div class="row">
+        <label class="q" data-q="mosogato_anyag"><span class="qt">Mosogató anyaga</span>
+          <select name="mosogato_anyag"><option value="">Válasszon…</option><option>Gránit (kvarc kompozit)</option><option>Rozsdamentes acél</option><option>Porcelán</option><option>Nem tudom</option></select>
+        </label>
+        <label class="q" data-q="mosogato_medence"><span class="qt">Medencék</span>
+          <select name="mosogato_medence"><option value="">Válasszon…</option><option>Egymedencés</option><option>Másfél medencés</option><option>Kétmedencés</option><option>Nem tudom</option></select>
+        </label>
+      </div>
+      <label class="q" data-q="csaptelep_hely"><span class="qt">Hová kerüljön a csaptelep?</span>
+        <select name="csaptelep_hely"><option value="">Válasszon…</option><option>A munkalapba</option><option>A mosogató szélére</option><option>Nem tudom</option></select>
+      </label>
+
+        <label class="q" data-q="sziget_fo"><span class="qt">Hány fő?</span><input name="sziget_fo" inputmode="numeric" maxlength="2" placeholder="pl. 3"></label>
+      <label class="q" data-q="felso_nyitas_megj"><span class="qt">Megjegyzés a felső ajtókhoz <span class="sub">pl. ha keverné a kettőt, vagy valahol kivételt szeretne</span></span><input name="felso_nyitas_megj" maxlength="300"></label>
+        <label class="q" data-q="torony_megj"><span class="qt">Megjegyzés a toronyhoz</span><textarea name="torony_megj" rows="2" maxlength="600" placeholder="pl. kamrának is jó lenne, vagy beépített kávéfőzőt szeretnék"></textarea></label>
+      <label class="q" data-q="szinek"><span class="qt">Egyéb a színekhez, dekorokhoz <span class="sub">pl. dekorkód, márka, bármi, ami fontos</span></span><textarea name="szinek" rows="2" maxlength="500"></textarea></label>
+<label class="q" data-q="egyedi"><span class="qt">Szeretne valahova valami teljesen egyedi dolgot? <span class="sub">pl. különleges polc, beépített ülőpad, egyedi tároló</span></span>
+        <select name="egyedi"><option value="">Válasszon…</option><option>Igen</option><option>Nem</option></select>
+      </label>
+      <label class="q" data-q="egyedi_leiras"><span class="qt">Írja le, mit szeretne <span class="sub">Leírás vagy kép, vagy mindkettő.</span></span><textarea name="egyedi_leiras" rows="3" maxlength="1500"></textarea></label>
+      <div class="q" data-q="egyedifoto">
+        <p class="qt">Kép az egyedi elemhez</p>
+        <p class="sub">Inspirációs kép vagy saját rajz. Legfeljebb 5 kép.</p>
+        <label class="upbtn"><input type="file" accept="image/*" multiple data-kind="egyedi">Képek kiválasztása</label>
+        <div class="thumbs" data-thumbs="egyedi"></div>
+        <p class="sub" data-msg="egyedi" hidden></p>
+      </div>
+      <div class="q" data-q="insp">
+        <p class="qt">Van képe, ami tetszik?</p>
+        <p class="sub">Például Pinterestről, Instagramról vagy egy ismerős konyhájáról. Legfeljebb 5 kép.</p>
+        <label class="upbtn"><input type="file" accept="image/*" multiple data-kind="inspiracio">Képek kiválasztása</label>
+        <div class="thumbs" data-thumbs="inspiracio"></div>
+        <p class="sub" data-msg="inspiracio" hidden></p>
+      </div>
+      
+    </section>
+
+    <!-- 9. Privát oldal: belépés a kóddal -->
+    <section class="step" data-step="9" hidden>
+      <div class="shead"><h2 tabindex="-1">Üdvözöljük újra!</h2></div>
+      <p class="sub">Ez az oldal csak azoknak szól, akik már megkapták a tájékoztató árat. Írja be az e-mailben kapott kódot, és ott folytatja, ahol a konyhája rajzát és árát látta.</p>
+      <label class="q" data-q="pkod"><span class="qt">Az Ön kódja</span><input id="pkod" name="pkod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX"></label>
+      <p class="sub" id="pkodmsg" hidden></p>
     </section>
 
     <p class="err" id="err" role="alert" hidden></p>
     <div class="nav" id="nav">
       <button type="button" class="sec" id="back" hidden>Vissza</button>
-      <button type="button" class="sec" id="saveexit" hidden>Mentés és kilépés</button>
       <span class="grow"></span>
       <button type="button" id="next">Kezdjük</button>
     </div>
   </form>
-
-  <div class="modal" id="semodal" hidden role="dialog" aria-modal="true" aria-labelledby="se_t">
-    <div class="mbox">
-      <h3 id="se_t" tabindex="-1">Elmentettük, amit eddig megadott.</h3>
-      <p>Hogyan szeretné folytatni?</p>
-      <div class="checks"><label><input type="checkbox" id="se_gdpr"><span>Elolvastam és tudomásul veszem az <button type="button" class="linkbtn" id="se_gdprlink">adatkezelési tájékoztatót</button>.</span></label></div>
-      <div class="mgdpr" id="se_gdprtext" hidden></div>
-      <button type="button" class="mopt" id="se_later"><strong>Később folytatom</strong><small>E-mailben küldünk egy linket, azzal ott folytathatja, ahol most abbahagyta.</small></button>
-      <button type="button" class="mopt" id="se_finish"><strong>Itt befejezem</strong><small id="se_finish_sub">Elküldjük, amit eddig megadott, és megkapja a tájékoztató árat. Ahol nem válaszolt, ott szélesebb lesz az ársáv.</small></button>
-      <p class="err" id="se_err" role="alert" hidden></p>
-      <p class="msub"><button type="button" class="linkbtn" id="se_cancel">Mégis folytatom most</button></p>
-    </div>
-  </div>
 
   <section id="result" class="result" hidden tabindex="-1" aria-live="polite">
     <p class="snum">Az Ön konyhája</p>
@@ -1070,9 +1041,26 @@ dl.answers dd{white-space:pre-line}
     <p id="dream2"></p>
     <p class="stat" id="stat"></p>
     <h3 id="pricehead">Tájékoztató árunk</h3>
-    <p class="sub" id="levelline" hidden></p>
     <div class="tablewrap"><table class="res"><tbody id="resrows"></tbody></table></div>
     <p class="sub" id="notes"></p>
+    <div class="nextbox" id="qualbox">
+      <h3>Pár rövid kérdés, hogy jobban megismerjük a helyzetét</h3>
+      <p class="sub">Nem kötelező.</p>
+      <fieldset class="q"><legend class="qt">Van már terve vagy másik ajánlata? <span class="sub">Több is jelölhető.</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="masik_ajanlat" value="Van másik ajánlatom"><span>Van másik ajánlatom</span></label>
+          <label class="chip"><input type="checkbox" name="masik_ajanlat" value="Van tervem vagy rajzom"><span>Van tervem vagy rajzom</span></label>
+          <label class="chip"><input type="checkbox" name="masik_ajanlat" value="Még nincs"><span>Még nincs</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q"><legend class="qt">A saját ingatlanába készül a konyha?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="sajat_ingatlan" value="Igen"><span>Igen</span></label>
+          <label class="chip"><input type="radio" name="sajat_ingatlan" value="Bérelt"><span>Bérelt</span></label>
+          <label class="chip"><input type="radio" name="sajat_ingatlan" value="Most vásárolom"><span>Most vásárolom</span></label>
+        </div>
+      </fieldset>
+    </div>
     <fieldset class="q" id="keretbox"><legend class="qt" id="keretq">Ez az ársáv belefér abba, amit a konyhára szán?</legend>
       <div class="choice" id="keretopts">
         <label class="opt"><input type="radio" name="keret" value="Igen, belefér"><span><strong>Igen, belefér</strong></span></label>
@@ -1091,6 +1079,7 @@ dl.answers dd{white-space:pre-line}
         <label class="opt"><input type="radio" name="kovetkezo" value="Kérek visszahívást"><span><strong>Kérek visszahívást</strong><small>A megadott számon hívjuk, és mindent átbeszélünk.</small></span></label>
         <label class="opt"><input type="radio" name="kovetkezo" value="Csak tájékozódik"><span><strong>Egyelőre csak tájékozódom</strong><small>Rendben. Ha később döntene, keressen minket.</small></span></label>
       </div>
+      <label class="q" id="phonebox" hidden><span class="qt">Melyik számon hívhatjuk?</span><input id="vissza_tel" type="tel" autocomplete="tel" maxlength="40" placeholder="pl. +36 30 123 4567"></label>
       <label class="q" id="whenbox" hidden><span class="qt">Mikor hívhatjuk?</span>
         <select id="vissza_mikor"><option>Bármikor</option><option>Délelőtt</option><option>Délután</option><option>Este</option></select>
       </label>
@@ -1149,13 +1138,17 @@ dl.answers dd{white-space:pre-line}
   // Ha a lap nem az Apps Scriptből fut (pl. Google Sites beágyazási kód vagy külön tárhely),
   // ide kell beírni a webalkalmazás …/exec címét.
   var API_URL='';
-  var RESUME='';   // a „Mentés és kilépés” levelében kapott folytatási kód (a szerver írja be)
+  var PRIVAT=!!window.IGF_PRIVAT, PCODE='';   // a rejtett privát oldal (kavaibutor.hu/folytatas) betöltője állítja be
   var CONTACT={email:'ajanlat@kavaibutor.hu'};
   var FAIL='Most nem sikerült elküldeni. Kérjük, próbálja újra később.';
   var VAT=0.27; // cégnek nettó árat mutatunk
   var MAXPH={inspiracio:5,helyiseg:10,villany:5,egyedi:5};
-  var STEP_NAMES=['Kapcsolat','A konyha főbb jellemzői','Helyszín','A helyszín készültsége','Konfigurátor','Méretek','Az Ön adatai'];
-  var LAST=STEP_NAMES.length;
+  var STEP_NAMES={0:'Bevezető',1:'Kapcsolat',2:'A konyha főbb jellemzői',3:'Helyszín',4:'A helyszín készültsége',5:'A konyha',6:'Méretek',7:'Az Ön adatai',8:'További részletek',9:'Belépés'};
+  // A lépések sorrendje: nyilvános oldal és privát oldal (a szakasz-azonosítók nem változnak)
+  var FLOW=PRIVAT?[9,3,4,2,8,6,7]:[0,1,5];
+  var LAST=FLOW[FLOW.length-1];
+  function fi(s){ return FLOW.indexOf(s); }
+  function reach(s,u){ var i=fi(s); return i>=0&&i<=fi(u); }
 
   function $(id){return document.getElementById(id);}
   var f=$('f'), steps=[].slice.call(f.querySelectorAll('.step')), nextBtn=$('next'), backBtn=$('back'), errBox=$('err');
@@ -1195,21 +1188,21 @@ dl.answers dd{white-space:pre-line}
     szolitas:{s:1,r:1}, email:{s:1,r:1}, irsz:{s:1,r:1}, telepules:{s:1,r:1},
     prio_fo:{s:2,r:1}, prio_nem:{s:2,r:1},
     zavar:{s:2,r:1,m:1}, zavar_egyeb:{s:2,r:1,show:function(d){return has(d.zavar,'Egyéb');}},
-    szint:{s:2,nt:'Nem tudom'}, hasznalat:{s:2,r:1,m:1}, haztartas:{s:2,r:1}, mikor:{s:2,r:1},
+    mikor:{s:2},
     ingatlan:{s:3,r:1}, lift:{s:3,r:1}, emelet:{s:3,r:1,show:function(d){return d.lift==='Emelet, nincs lift';}},
     parkolas:{s:3,nt:'Nem tudom'}, behajtas:{s:3,nt:'Nem tudom'}, fal:{s:3,nt:'Nem tudom'}, vezetek:{s:3,nt:'Nincs ilyen'},
     villanyfoto:{s:3,show:function(d){return d.vezetek==='Igen, feltöltöm a rajzot vagy fotót';}},
     vezanyag:{s:3,nt:'Nem tudom'}, aram:{s:3,nt:'Nem tudom'}, aram_menny:{s:3,show:function(d){return d.aram==='1 fázis'||d.aram==='3 fázis';}}, padlofutes:{s:3,nt:'Nem tudom'},
     allapot:{s:4,r:1}, bontas:{s:4,nt:'Nem tudom',show:function(d){return d.allapot==='Régi konyha még be van építve'||d.allapot==='Felújítás folyamatban';}}, szakember:{s:4,m:1,r:1},
-    alak:{s:5,nt:'Még nem tudom'}, szakaszok:{s:5,r:1,show:function(d){return d.alak==='Különálló szakaszok';}}, egyenes:{s:5,nt:'Nem tudom',show:function(d){return d.alak==='Egyenes';}},
-    fal_a:{s:5,r:1}, mag:{s:5,r:1}, fal_b:{s:5,r:1,show:function(d){return nWalls(d.alak,d.szakaszok)>=2;}}, fal_c:{s:5,r:1,show:function(d){return nWalls(d.alak,d.szakaszok)>=3;}},
+    szint:{s:5,nt:'Nem tudom'}, alak:{s:5,nt:'Még nem tudom'}, szakaszok:{s:5,r:1,show:function(d){return d.alak==='Különálló szakaszok';}}, egyenes:{s:5,nt:'Nem tudom',show:function(d){return d.alak==='Egyenes';}},
+    hossz_a:{s:5,r:1}, mag:{s:6}, hossz_b:{s:5,r:1,show:function(d){return nWalls(d.alak,d.szakaszok)>=2;}}, hossz_c:{s:5,r:1,show:function(d){return nWalls(d.alak,d.szakaszok)>=3;}},
     ablak:{s:5,nt:'Nem tudom'}, ablak_fal:{s:5,m:1,r:1,show:function(d){return d.ablak==='Van';}}, ablak_szel:{s:5,r:1,show:function(d){return d.ablak==='Van';}},
     sziget:{s:5,nt:'Nem tudom'}, sziget_meret:{s:5,r:1,show:isl},
     sziget_sz:{s:5,r:1,show:function(d){return isl(d)&&d.sziget_meret==='Egyéni méret';}}, sziget_m:{s:5,r:1,show:function(d){return isl(d)&&d.sziget_meret==='Egyéni méret';}},
     sziget_ules:{s:5,r:1,show:isl},
-    sziget_fo:{s:5,r:1,show:function(d){return isl(d)&&d.sziget_ules==='Igen';}}, sziget_oldal:{s:5,r:1,show:function(d){return isl(d)&&d.sziget_ules==='Igen';}},
+    sziget_fo:{s:8,show:function(d){return isl(d)&&d.sziget_ules==='Igen';}}, sziget_oldal:{s:5,r:1,show:function(d){return isl(d)&&d.sziget_ules==='Igen';}},
     sziget_fozes:{s:5,nt:'Nem tudom',show:isl},
-    reszletesseg:{s:5,p:1,r:1},
+    reszletesseg:{s:0,r:1},
     also:{s:5,p:1,nt:'Tanácsot kérek'}, sokfiok:{s:5,p:1,nt:'Nem tudom',d:1},
     labazat_kell:{s:5,p:1,nt:'Kell',d:1}, labazat:{s:5,p:1,nt:'10 cm (alap)',d:1,show:function(d){return d.labazat_kell==='Kell';}}, labazat_cm:{s:5,p:1,r:1,d:1,show:function(d){return d.labazat_kell==='Kell'&&d.labazat==='Más magasság';}},
     labak:{s:5,p:1,nt:'Tanácsot kérek',d:1,show:function(d){return d.labazat_kell==='Nem kell';}},
@@ -1220,14 +1213,14 @@ dl.answers dd{white-space:pre-line}
     hatlap:{s:5,p:1,nt:'Nem tudom'}, hatlap_szin:{s:5,p:1,d:1,show:hatlapSub}, hatlap_arny:{s:5,p:1,d:1,show:hatlapSub}, aljzat:{s:5,p:1,nt:'Nem tudom',d:1},
     felso:{s:5,p:1,nt:'Nem tudom'}, felso_mag:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.felso!=='Nem kell';}},
     felso_cm:{s:5,p:1,r:1,d:1,show:function(d){return d.felso!=='Nem kell'&&(d.felso_mag==='Magasabbat'||d.felso_mag==='Alacsonyabbat');}},
-    felso_nyitas:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.felso!=='Nem kell';}}, felso_nyitas_megj:{s:5,p:1,d:1,show:function(d){return d.felso!=='Nem kell';}},
+    felso_nyitas:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.felso!=='Nem kell';}}, felso_nyitas_megj:{s:8,show:function(d){return d.felso!=='Nem kell';}},
     legfelso:{s:5,p:1,nt:'Nem tudom',show:function(d){return d.felso!=='Nem kell';}},
     legfelso_nyitas:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.felso!=='Nem kell'&&d.legfelso!=='Nem kell';}},
-    gepek_van:{s:5,p:1,r:1}, gepek:{s:5,p:1,r:1,show:function(d){return d.gepek_van==='Vannak'||d.gepek_van==='Igen';}}, gepek_tanacs:{s:5,p:1,r:1},
-    gep_megtart:{s:5,p:1,nt:'Nem',d:1}, gep_megtart_mi:{s:5,p:1,r:1,d:1,show:function(d){return d.gep_megtart==='Igen';}},
+    gepek_van:{s:8}, gepek:{s:8,show:function(d){return d.gepek_van==='Vannak'||d.gepek_van==='Igen';}}, gepek_tanacs:{s:8},
+    gep_megtart:{s:8,nt:'Nem'}, gep_megtart_mi:{s:8,r:1,show:function(d){return d.gep_megtart==='Igen';}},
     torony:{s:5,p:1,nt:'Nem tudom'}, torony_hely:{s:5,p:1,nt:'Nem tudom, tanácsot kérek',d:1,show:function(d){return d.torony==='Kell';}},
-    torony_gep:{s:5,p:1,show:function(d){return d.torony==='Kell';}}, torony_alja:{s:5,p:1,d:1,show:function(d){return d.torony==='Kell';}}, torony_megj:{s:5,p:1,d:1,show:function(d){return d.torony==='Kell';}},
-    mosogato_szel:{s:5,p:1,nt:'Nem tudom',d:1}, mosogato_anyag:{s:5,p:1,nt:'Nem tudom',d:1}, mosogato_medence:{s:5,p:1,nt:'Nem tudom',d:1}, csaptelep_hely:{s:5,p:1,nt:'Nem tudom',d:1},
+    torony_gep:{s:5,p:1,show:function(d){return d.torony==='Kell';}}, torony_megj:{s:8,show:function(d){return d.torony==='Kell';}},
+    mosogato_szel:{s:5,p:1,nt:'Nem tudom',d:1}, mosogato_anyag:{s:8,nt:'Nem tudom'}, mosogato_medence:{s:8,nt:'Nem tudom'}, csaptelep_hely:{s:8,nt:'Nem tudom'},
     g_mosogato:{s:5,p:1,nt:'Nem tudom'}, g_mosogato_szel:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return !!d.g_mosogato&&d.g_mosogato!=='Nem kell'&&d.g_mosogato!=='Nem tudom';}},
     szemetes:{s:5,p:1,nt:'Nem tudom',d:1}, szemetes_hely:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.szemetes!=='Nem kell';}}, szemetes_rekesz:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.szemetes!=='Nem kell';}},
     g_mosogep:{s:5,p:1,nt:'Nem tudom',d:1},
@@ -1237,28 +1230,23 @@ dl.answers dd{white-space:pre-line}
     g_huto:{s:5,p:1,nt:'Nem tudom'},
     front_kulon:{s:5,p:1,d:1}, front:{s:5,p:1,nt:'Nem tudom'}, front_szin:{s:5,p:1,d:1,show:frontSub}, front_arny:{s:5,p:1,d:1,show:frontSub},
     front_up:{s:5,p:1,nt:'Nem tudom',d:1,show:function(d){return d.front_kulon==='Nem';}}, front_up_szin:{s:5,p:1,d:1,show:frontUpSub}, front_up_arny:{s:5,p:1,d:1,show:frontUpSub},
-    korpusz:{s:5,p:1,nt:'Nem tudom',d:1}, takaro:{s:5,p:1,nt:'Nem tudom',d:1}, szinek:{s:5,p:1,d:1},
+    korpusz:{s:5,p:1,nt:'Nem tudom',d:1}, takaro:{s:5,p:1,nt:'Nem tudom',d:1}, szinek:{s:8},
     nyitas:{s:5,p:1,nt:'Nem tudom, tanácsot kérek'},
     nyitas_vegyes:{s:5,p:1,show:function(d){return d.nyitas==='Vegyes';}}, nyitas_also:{s:5,p:1,r:1,show:function(d){return d.nyitas==='Vegyes';}}, nyitas_felso:{s:5,p:1,r:1,show:function(d){return d.nyitas==='Vegyes';}},
     fogantyu_tipus:{s:5,p:1,nt:'Tanácsot kérek',d:1,show:hasHandle}, fogantyu_szin:{s:5,p:1,nt:'Tanácsot kérek',d:1,show:hasHandle},
     led:{s:5,p:1,nt:'Tanácsot kérek'}, ledhely:{s:5,p:1,m:1,d:1,r:function(d){return d.led==='Igen';},show:function(d){return d.led==='Igen'||d.led==='Tanácsot kérek';}},
-    egyedi:{s:5,p:1,nt:'Nem'}, egyedi_leiras:{s:5,p:1,show:function(d){return d.egyedi==='Igen';}}, egyedifoto:{s:5,p:1,show:function(d){return d.egyedi==='Igen';}},
-    akadaly:{s:6,m:1,r:1}, m1:{s:7}, m2:{s:7}, m3:{s:7}, m4:{s:7}, m5:{s:7}, m6:{s:7}, m7:{s:6,show:function(d){return d.ablak==='Van';}}, m8:{s:6,show:function(d){return d.ablak==='Van';}}, m9:{s:6,show:function(d){return d.ablak==='Van';}}, m10:{s:6,show:function(d){return d.ablak==='Van';}}, m11:{s:7}, m12:{s:7}, m13:{s:7},
+    egyedi:{s:8,nt:'Nem'}, egyedi_leiras:{s:8,show:function(d){return d.egyedi==='Igen';}}, egyedifoto:{s:8,show:function(d){return d.egyedi==='Igen';}},
+    akadaly:{s:6,m:1,r:1}, m2:{s:7}, m3:{s:7}, m4:{s:7}, m5:{s:7}, m6:{s:7}, m7:{s:6,show:function(d){return d.ablak==='Van';}}, m8:{s:6,show:function(d){return d.ablak==='Van';}}, m9:{s:6,show:function(d){return d.ablak==='Van';}}, m10:{s:6,show:function(d){return d.ablak==='Van';}}, m11:{s:7}, m12:{s:7}, m13:{s:7},
  kiallasok:{s:7}, tudomas:{s:6,c:1,r:1},
     ugyfel:{s:7,r:1}, cegnev:{s:7,show:function(d){return d.ugyfel==='Cég';}}, adoszam:{s:7,r:1,show:function(d){return d.ugyfel==='Cég';}}, szekhely:{s:7,show:function(d){return d.ugyfel==='Cég';}},
-    nev:{s:7,r:1}, tel:{s:7,r:1}, nyelv:{s:7,r:1}, forras:{s:7,r:1}, forras_info:{s:8}, megj:{s:8}, visszajelzes:{s:8}, gdpr:{s:7,c:1,r:1}
+    nev:{s:7,r:1}, tel:{s:7,r:1}, nyelv:{s:7,r:1}, forras:{s:7,r:1}, forras_info:{s:7}, megj:{s:7}, visszajelzes:{s:7}, gdpr:{s:1,c:1,r:1}, pkod:{s:9,r:1}
   };
 
   // Ezek nem mennek külön mezőként (jelölőnégyzetek, fotófeltöltők, összevont alkérdések)
-  var NOSAVE={nyitas_vegyes:1,gdpr:1,tudomas:1,villanyfoto:1,egyedifoto:1,front_arny:1,pult_arny:1,hatlap_arny:1,front_up_arny:1};
+  var NOSAVE={pkod:1,nyitas_vegyes:1,gdpr:1,tudomas:1,villanyfoto:1,egyedifoto:1,front_arny:1,pult_arny:1,hatlap_arny:1,front_up_arny:1};
   // Személyes adat: csak a beküldéskor megy el (kitöltés közben név nélkül mentünk)
   var PERSONAL={szolitas:1,nev:1,email:1,tel:1,cegnev:1,adoszam:1,szekhely:1,megj:1,visszajelzes:1};
 
-  var REC={felso:{'Alap':'Kell','Komfort':'Kell','Prémium':'Kell'}, legfelso:{'Alap':'Nem kell','Prémium':'Kell'}, legfelso_nyitas:{'Alap':'Oldalra nyíló','Komfort':'Felnyíló','Prémium':'Felnyíló'},
-    torony:{'Alap':'Nem kell','Prémium':'Kell'}, led:{'Alap':'Nem','Komfort':'Igen','Prémium':'Igen'}, takaro:{'Alap':'Nem','Komfort':'Igen','Prémium':'Igen'},
-    szemetes:{'Alap':'Nem kell','Prémium':'Fiókba épített'}, also:{'Alap':'Főleg ajtós','Komfort':'Főleg fiókos','Prémium':'Főleg fiókos'}};
-  function tierOf(v){ v=String(v||''); return v==='Modern'?'Komfort':(v==='Alap'||v==='Komfort'||v==='Prémium'?v:''); }
-  function art(t){ return t==='Alap'?'az':'a'; }
   var PRIO={'Gyorsan meglegyen':'A gyorsaság','Olcsó legyen':'Az ár','Szép legyen':'A külső','Funkcionális legyen':'A funkció','Tartós, strapabíró legyen':'A tartósság','Különleges, egyedi megoldások legyenek':'Az egyediség'};
 
   function hasHandle(d){ return d.nyitas==='Fogantyús'||(d.nyitas==='Vegyes'&&(d.nyitas_also==='Fogantyús'||d.nyitas_felso==='Fogantyús')); }
@@ -1277,7 +1265,7 @@ dl.answers dd{white-space:pre-line}
   function qCount(quick){ var lo=0, hi=0; for(var k in Q){ var q=Q[k]; if(q.s<5||(q.s===5&&!q.p)||NOCOUNT.test(k)||NOSAVE[k]) continue; if(quick&&q.d) continue; hi++; if(!q.show) lo++; } return lo+'–'+hi+' kérdés'; }
   (function(){ var qq=qCount(true), pp=qCount(false);
     [].forEach.call(f.querySelectorAll('[data-cnt]'),function(el){ var c=el.getAttribute('data-cnt'); el.textContent=c==='q'?qq:c==='p'?pp+', és a rajzon szekrényenként is állíthat':pp+', de bármikor válthat'; }); })();
-  function isShown(k,d){ var q=Q[k]; if(q.p&&k!=='reszletesseg'&&!d.reszletesseg) return false; if(q.d&&!isPrecise(d)&&isEmpty(d[k])) return false; return !q.show||!!q.show(d); }
+  function isShown(k,d){ var q=Q[k]; if(PRIVAT) return !q.show||!!q.show(d); if(q.p&&k!=='reszletesseg'&&!d.reszletesseg) return false; if(q.d&&!isPrecise(d)&&isEmpty(d[k])) return false; return !q.show||!!q.show(d); }
   function isReq(k,d){ var q=Q[k]; return typeof q.r==='function'?!!q.r(d):!!q.r; }
   function isEmpty(v){ return Array.isArray(v)?v.length===0:!v; }
   function num(s){ var v=parseFloat(String(s||'').replace(',','.').replace(/[^0-9.]/g,'')); return v>0?v:0; }
@@ -1361,6 +1349,10 @@ dl.answers dd{white-space:pre-line}
     box.hidden=!opts.length;
   }
   function sync(){
+    // a legfelső sor aljára tett LED csak akkor választható, ha van legfelső sor; különben a jelölés törlődik
+    (function(){ var lt=f.querySelector('[data-ledtop]'), fl=f.querySelector('input[name="legfelso"]:checked'), on=!!fl&&fl.value==='Kell'&&!(f.querySelector('input[name="felso"]:checked')||{}).value!=='Nem kell';
+      var fe=f.querySelector('input[name="felso"]:checked'); on=!!fl&&fl.value==='Kell'&&!(fe&&fe.value==='Nem kell');
+      if(lt){ lt.hidden=!on; if(!on){ var c=lt.querySelector('input'); if(c.checked) c.checked=false; } } })();
     var d=readAll();
     for(var k in Q){ var w=f.querySelector('[data-q="'+k+'"]'); if(w) w.hidden=!isShown(k,d); }
     var cond={gaz:d.g_fozolap==='Gáz',felso:d.felso!=='Nem kell',
@@ -1385,16 +1377,12 @@ dl.answers dd{white-space:pre-line}
     [].forEach.call(f.querySelectorAll('[data-lbl="szigetnev2"]'),function(e){ e.textContent=fel?'félszigetnél':'szigetnél'; });
     setSub('front_szin',d.front); setSub('front_up_szin',d.front_up);
     var fh=f.querySelector('[data-lbl="fronthead"]'); if(fh) fh.textContent=d.front_kulon==='Nem'&&isPrecise(d)?'Alsó front':'Frontok';
-    var sumL=num(d.fal_a)+(nWalls(d.alak,d.szakaszok)>=2?num(d.fal_b):0)+(nWalls(d.alak,d.szakaszok)>=3?num(d.fal_c):0); $('tnote').hidden=!(sumL>0&&sumL<300);
+    var sumL=num(d.hossz_a)+(nWalls(d.alak,d.szakaszok)>=2?num(d.hossz_b):0)+(nWalls(d.alak,d.szakaszok)>=3?num(d.hossz_c):0); $('tnote').hidden=!(sumL>0&&sumL<300);
     setSub('pult_szin',d.pultanyag==='Tömör fa munkalap'?'Tömör fa munkalap':d.pult); setSub('hatlap_szin',d.hatlap);
-    var la=f.querySelector('[data-lbl="fal_a"]');
-    if(la){ var tg2=la.querySelector('.tag'); la.textContent=nWalls(d.alak,d.szakaszok)>1?'„A” fal (cm)':'A fal hossza, ahol szekrény lesz (cm)'; if(tg2) la.appendChild(tg2); }
+    var la=f.querySelector('[data-lbl="hossz_a"]');
+    if(la){ var tg2=la.querySelector('.tag'); la.textContent=nWalls(d.alak,d.szakaszok)>1?'A oldal (cm)':'A konyha hossza (cm)'; if(tg2) la.appendChild(tg2); }
     [].forEach.call(f.querySelectorAll('[data-lbl="szigetnev3"]'),function(e){ e.textContent=fel?'félszigeten':'szigeten'; });
     [].forEach.call(f.querySelectorAll('[data-lbl="szigetnev4"]'),function(e){ e.textContent=fel?'félszigetre':'szigetre'; });
-    // „Ajánlott” címke a választott szint ajánlott válaszán (előre nem jelöljük ki)
-    var sel=tierOf(d.szint);
-    Object.keys(REC).forEach(function(rk){ var rv=sel?REC[rk][sel]:''; [].forEach.call(f.querySelectorAll('input[name="'+rk+'"]'),function(i){ var b=i.parentNode.querySelector('.rec'); if(b) b.hidden=!(rv&&i.value===rv); }); });
-    var lr=$('ledrec'), ln=sel==='Komfort'?1:sel==='Prémium'?3:0; lr.hidden=!(ln&&d.led==='Igen'); lr.textContent=ln?'A'+(sel==='Alap'?'z ':' ')+sel+' szinthez '+ln+' sor LED-et ajánlunk.':'';
     // a konyha részei: gyors úton minden csoport nyitva, pontos úton összecsukhatók
     var kg=$('kgroups'), precise=isPrecise(d);
     kg.hidden=!d.reszletesseg; kg.classList.toggle('quick',!precise);
@@ -1477,16 +1465,16 @@ dl.answers dd{white-space:pre-line}
     if(s===2&&d.prio_fo&&d.prio_nem&&PRIO[d.prio_fo]===d.prio_nem) e.push(['prio_nem','Ez nem lehet ugyanaz, mint a legfontosabb szempont.']);
     if(s===5){
       cm('sziget_sz',50,500,'200'); cm('sziget_m',40,200,'90');
-      if(d.sziget_fo&&isShown('sziget_fo',d)&&!(/^\d{1,2}$/.test(d.sziget_fo)&&+d.sziget_fo>=1)) e.push(['sziget_fo','Számmal adja meg, például 3.']);
-      cm('ablak_szel',30,800,'120'); cm('fal_a',30,1500,'320'); cm('fal_b',30,1500,'180'); cm('fal_c',30,1500,'180');
+      cm('ablak_szel',30,800,'120'); cm('hossz_a',30,1500,'320'); cm('hossz_b',30,1500,'180'); cm('hossz_c',30,1500,'180');
     }
+    if(s===8&&d.sziget_fo&&isShown('sziget_fo',d)&&!(/^\d{1,2}$/.test(d.sziget_fo)&&+d.sziget_fo>=1)) e.push(['sziget_fo','Számmal adja meg, például 3.']);
     if(s===3&&d.emelet&&isShown('emelet',d)&&!(/^\d{1,2}$/.test(d.emelet)&&+d.emelet>=1&&+d.emelet<=40)) e.push(['emelet','Számmal adja meg, például 3.']);
     if(s===5&&d.munkalap_cm&&isShown('munkalap_cm',d)){ var mc=num(d.munkalap_cm); if(!(mc>=75&&mc<=110)) e.push(['munkalap_cm','Centiméterben adja meg, 75 és 110 között, például 95.']); else if(d.munkalap_mag==='Magasabbat'&&mc<=90||d.munkalap_mag==='Alacsonyabbat'&&mc>=90) e.push(['munkalap_cm','Ez nem '+(d.munkalap_mag==='Magasabbat'?'magasabb':'alacsonyabb')+' a 90 cm-nél.']); }
     if(s===5&&d.labazat_cm&&isShown('labazat_cm',d)&&!(num(d.labazat_cm)>=3&&num(d.labazat_cm)<=30)) e.push(['labazat_cm','Centiméterben adja meg, például 12.']);
-    if(s===5&&d.egyedi==='Igen'&&!d.egyedi_leiras&&!PHOTOS.egyedi.length) e.push(['egyedi_leiras','Írja le röviden, vagy töltsön fel hozzá képet.']);
+    if(s===8&&d.egyedi==='Igen'&&!d.egyedi_leiras&&!PHOTOS.egyedi.length) e.push(['egyedi_leiras','Írja le röviden, vagy töltsön fel hozzá képet.']);
     if(s===5) ['front','front_up','pult','hatlap'].forEach(function(p){ var k=p+'_szin', box=f.querySelector('[data-sw="'+k+'"]'); if(isShown(k,d)&&box&&!box.hidden&&!d[p+'_arny']&&!d[k]) e.push([k,'Válasszon egyet, vagy írja le (vagy: Nem tudom).']); });
     if(s===6&&d.ablak==='Van'&&!PHOTOS.helyiseg.length) e.push(['helyisegfoto','Ablak esetén kérjük, töltsön fel legalább egy fotót a falról, amelyen az ablak látszik.']);
-    if(s===5) cm('mag',150,600,'265');
+    if(s===6) cm('mag',150,600,'265');
     if(s===5&&d.felso_cm&&isShown('felso_cm',d)){ var fc=num(d.felso_cm); if(!(fc>=30&&fc<=150)) e.push(['felso_cm','Centiméterben adja meg, 30 és 150 között, például 90.']); else if(d.felso_mag==='Magasabbat'&&fc<=76||d.felso_mag==='Alacsonyabbat'&&fc>=76) e.push(['felso_cm','Ez nem '+(d.felso_mag==='Magasabbat'?'magasabb':'alacsonyabb')+' a 76 cm-nél.']); }
     if(s===7&&d.tel&&d.tel.replace(/\D/g,'').length<9) e.push(['tel','Kérjük, ellenőrizze a telefonszámot.']);
     if(s===7&&d.adoszam&&isShown('adoszam',d)&&!taxOk(d.adoszam)) e.push(['adoszam','Az adószám formátuma: 12345678-1-12 (11 számjegy; a középső szám 1 és 5 között).']);
@@ -1497,9 +1485,9 @@ dl.answers dd{white-space:pre-line}
 
   // ===== Mentendő válaszok (az üresen hagyott, „nem tudom”-os kérdés = „nem tudom”) =====
   function collect(upTo,d,personal){
-    var a={},auto=[], full=upTo>=LAST||!!personal;
+    var a={},auto=[], full=upTo===LAST||!!personal;
     for(var k in Q){
-      var q=Q[k]; if(q.s>upTo||NOSAVE[k]) continue;
+      var q=Q[k]; if(!reach(q.s,upTo)||NOSAVE[k]) continue;
       if(!full&&PERSONAL[k]) continue;
       if(!isShown(k,d)) continue;
       var v=d[k];
@@ -1510,10 +1498,10 @@ dl.answers dd{white-space:pre-line}
     delete a.zavar_egyeb;
     if(a.sziget_meret==='Egyéni méret') a.sziget_meret='Egyéni: '+Math.round(num(d.sziget_sz))+' × '+Math.round(num(d.sziget_m))+' cm';
     delete a.sziget_sz; delete a.sziget_m;
-    if(a.sziget_ules==='Igen') a.sziget_ules='Igen, '+(+d.sziget_fo||'')+' fő, '+(d.sziget_oldal||'').toLowerCase();
+    if(a.sziget_ules==='Igen') a.sziget_ules='Igen, '+(+d.sziget_fo?(+d.sziget_fo)+' fő, ':'')+(d.sziget_oldal||'').toLowerCase();
     delete a.sziget_fo; delete a.sziget_oldal;
     if(a.emelet) a.emelet=(+a.emelet)+'. emelet';
-    if(upTo>=5&&d.felso==='Nem kell') a.legfelso='Nem kell';
+    if(reach(5,upTo)&&d.felso==='Nem kell') a.legfelso='Nem kell';
     if(a.labazat_kell==='Nem kell') a.labazat='Nincs lábazat, láb: '+String(a.labak||'tanácsot kér').replace('Tanácsot kérek','tanácsot kér').toLowerCase();
     else if(a.labazat==='Más magasság') a.labazat=Math.round(num(d.labazat_cm))+' cm';
     else if(a.labazat==='Nem tudom') a.labazat='10 cm (alap, nem tudta)';
@@ -1539,18 +1527,18 @@ dl.answers dd{white-space:pre-line}
     delete a.gep_megtart_mi;
     ['front','front_up','pult','hatlap'].forEach(function(p){
       var key=p+'_szin';
-      if(!isShown(key,d)||upTo<5){ delete a[key]; return; }
+      if(!isShown(key,d)||!reach(5,upTo)){ delete a[key]; return; }
       var v=[d[p+'_arny'],d[key]].filter(Boolean).join(', ');
       if(v) a[key]=v; else delete a[key];
     });
-    ['fal_a','fal_b','fal_c','mag'].forEach(function(k){ if(a[k]) a[k]=String(Math.round(num(a[k]))); });
+    ['hossz_a','hossz_b','hossz_c','mag'].forEach(function(k){ if(a[k]) a[k]=String(Math.round(num(a[k]))); });
     for(var mi=1;mi<=13;mi++){ var mk='m'+mi; if(a[mk]) a[mk]=mList(a[mk]).join(', '); }
-    if(upTo>=5&&d.reszletesseg){ cfgSync(d); var kt=cfgText(KS.S); if(kt) a.kiosztas=kt; var lj=cfgLayoutFull(); if(lj) a.elrendezes=lj; var st0=siteText(); if(st0) a.helyszin=st0; var sw0=siteWarnings(); if(sw0.length) a.utkozes=sw0.join(' '); }
-    if(upTo>=5&&LASTGRP) a.utolso_csoport=LASTGRP;
-    if(upTo>=4){
+    if(reach(5,upTo)&&d.reszletesseg){ cfgSync(d); var kt=cfgText(KS.S); if(kt) a.kiosztas=kt; var lj=cfgLayoutFull(); if(lj) a.elrendezes=lj; var st0=siteText(); if(st0) a.helyszin=st0; var sw0=siteWarnings(); if(sw0.length) a.utkozes=sw0.join(' '); }
+    if(reach(5,upTo)&&LASTGRP) a.utolso_csoport=LASTGRP;
+    if(reach(4,upTo)){
       var st=[].slice.call(f.querySelectorAll('input[name="ny"]')).filter(function(i){
         var s=+i.closest('.step').getAttribute('data-step');
-        if(s>upTo) return false;
+        if(!reach(s,upTo)) return false;
         var ds=i.closest('[data-show]'); if(ds&&ds.hidden) return false;
         var fs=i.closest('fieldset[data-show]'); if(fs&&fs.hidden) return false;
         return true;
@@ -1622,11 +1610,6 @@ dl.answers dd{white-space:pre-line}
     zl.forEach(function(x){ if(/^Egyéb: /.test(x)) pains.push('„'+clip(x.slice(7),120)+'”'); });
     if(pains.length) extra.push('Amin változtatni szeretne: '+andJoin(pains)+'.');
     else if(zl.indexOf('Még nincs konyha')>=0) extra.push('Új konyha készül oda, ahol eddig nem volt.');
-    var one=a.haztartas==='1 fő';
-    var U1={'Sokat főzünk':'sokat főz','Gyakran sütünk':'gyakran süt','Főleg gyors ételek':'főleg gyors ételeket készít','Gyakran fogadunk vendégeket':'gyakran fogad vendégeket','Gyerekek is használják':'a gyerekek is használják','Ritkán használjuk':'ritkán használja'};
-    var U2={'Sokat főzünk':'sokat főznek','Gyakran sütünk':'gyakran sütnek','Főleg gyors ételek':'főleg gyors ételeket készítenek','Gyakran fogadunk vendégeket':'gyakran fogadnak vendégeket','Gyerekek is használják':'a gyerekek is használják','Ritkán használjuk':'ritkán használják'};
-    var us=list(a.hasznalat).map(function(x){return (one?U1:U2)[x];}).filter(Boolean);
-    if(a.haztartas) extra.push('A konyhát '+a.haztartas+' használja'+(us.length?': '+andJoin(us):'')+'.');
     var MON={'január':'januárjára','február':'februárjára','március':'márciusára','április':'áprilisára','május':'májusára','június':'júniusára','július':'júliusára','augusztus':'augusztusára','szeptember':'szeptemberére','október':'októberére','november':'novemberére','december':'decemberére'};
     var mm=/^2027\. (\S+)$/.exec(a.mikor||'');
     if(mm&&MON[mm[1]]) extra.push('2027 '+MON[mm[1]]+' szeretné.');
@@ -1656,6 +1639,24 @@ dl.answers dd{white-space:pre-line}
   function cm2y(c){ return c<=90?244-c*86/90:c<=150?158-(c-90):c<=226?98-(c-150)*68/76:30-(c-226)*22/30; }
   function y2cm(y){ return y>=158?(244-y)*90/86:y>=98?90+(158-y):y>=30?150+(98-y)*76/68:226+(30-y)*30/22; }
   var KN=0;   // a rajzok mintáinak egyedi azonosító-előtagja (egy oldalon több rajz is lehet)
+  // Takaró: 18 mm-es, front színű lap. Vastagsága a sor szélességében benne van; a gépet vagy mosogatót tartalmazó korpusz a takaró miatt sem lehet 60 cm-nél keskenyebb.
+  var TK=1.8, MACH={'mosogató':1,'mosogatógép':1,'sütő':1,'főzőlap':1,'hűtő':1,'torony':1};
+  function kurOn(S,t){ return !!HOB[t]&&S.etip==='Kürtős (fali)'&&S.elszivo!=='Nem kell'; }
+  // takaró a sor végein: alsó (nem mosogatógép, nem sarok, nem magas), felső és legfelső (nem sarok, nem magas, nem kürtős elszívó alatti)
+  function tkEnds(w,S){ var m=w.mods; if(!m.length||S.takaro==='Nem') return {L:null,R:null};
+    function q(x){ return {low:x.t!=='sarok'&&x.t!=='mosogatógép'&&!TALL[x.t], up:x.t!=='sarok'&&!TALL[x.t]&&!kurOn(S,x.t), top:x.t!=='sarok'&&!TALL[x.t]&&!kurOn(S,x.t)}; }
+    return {L:w.left!=='zone'?q(m[0]):null, R:w.right!=='zone'?q(m[m.length-1]):null}; }
+  function lowSides(w,i,S){ var m=w.mods[i]; if(!m||S.takaro==='Nem') return [0,0]; if(TALL[m.t]) return [1,1]; var E=tkEnds(w,S); return [i===0&&E.L&&E.L.low?1:0, i===w.mods.length-1&&E.R&&E.R.low?1:0]; }
+  function upSides(w,i,S){ var m=w.mods[i]; if(!m||S.takaro==='Nem') return [0,0]; if(TALL[m.t]) return [1,1]; var E=tkEnds(w,S); return [i===0&&E.L&&E.L.up?1:0, i===w.mods.length-1&&E.R&&E.R.up?1:0]; }
+  // Tényleges szélességek: a gépes korpusz 60 cm + a rá eső takaró; a különbséget a legközelebbi gép nélküli korpusz (vagy maradékelem) veszi fel,
+  // ha nincs ilyen, a sor hosszabb lesz (grow).
+  function cfgEff(w,S){
+    var m=w.mods, n=m.length, cm=m.map(function(x){ return x.cm; }), sd=m.map(function(x,i){ return lowSides(w,i,S); }), grow=0;
+    function cand(i,ex){ var b=-1,bd=99; for(var j=0;j<n;j++){ var t=m[j].t; if(j===i||MACH[t]||t==='sarok') continue; if(cm[j]-ex<10) continue; var dd=Math.abs(j-i)+(cm[j]<60?-.5:0); if(dd<bd){ bd=dd; b=j; } } return b; }
+    for(var i=0;i<n;i++){ if(!MACH[m[i].t]) continue; var need=60+TK*(sd[i][0]+sd[i][1]), ex=need-cm[i]; if(ex<=0.001) continue;
+      var j=cand(i,ex); cm[i]=need; if(j>=0) cm[j]=Math.round((cm[j]-ex)*10)/10; else grow+=ex; }
+    return {cm:cm.map(function(v){ return Math.round(v*10)/10; }), sd:sd, grow:Math.round(grow*10)/10};
+  }
 
   function wallCm(v){ var n=num(v); return n>=60&&n<=1500?n:0; }
   function arrOf(v){ return Array.isArray(v)?v:list(v); }
@@ -1664,11 +1665,11 @@ dl.answers dd{white-space:pre-line}
     var tf=d.pultanyag==='Tömör fa munkalap';
     return { alak:d.alak, szak:d.szakaszok, sziget:d.sziget, fozes:d.sziget_fozes, mode:d.reszletesseg,
       felso:d.felso, felso_nyitas:d.felso_nyitas, legfelso:d.legfelso, legfelso_nyitas:d.legfelso_nyitas,
-      torony:d.torony, torony_hely:d.torony_hely, torony_gep:d.torony_gep||'', torony_alja:d.torony_alja||'', also:d.also,
+      torony:d.torony, torony_hely:d.torony_hely, torony_gep:d.torony_gep||'', takaro:d.takaro||'', also:d.also,
       mag:d.munkalap_mag, mag_cm:d.munkalap_cm, fmag:d.felso_mag, fmag_cm:d.felso_cm,
       nyitas:d.nyitas, ny_also:d.nyitas_also, ny_felso:d.nyitas_felso, ftip:d.fogantyu_tipus, fszin:d.fogantyu_szin,
       elszivo:d.g_elszivo, etip:d.g_elszivo_tipus, kiv:d.kivezetes_oldal, aljzat:d.aljzat, led:d.led, ledhely:arrOf(d.ledhely),
-      len:{A:wallCm(d.fal_a),B:wallCm(d.fal_b),C:wallCm(d.fal_c)},
+      len:{A:wallCm(d.hossz_a),B:wallCm(d.hossz_b),C:wallCm(d.hossz_c)},
       front:{p:d.front||'',a:d.front_arny||''}, front_up:{p:d.front_up||'',a:d.front_up_arny||''}, fkulon:d.front_kulon||'', belm:(num(d.mag)>=150&&num(d.mag)<=600)?num(d.mag):0, pult:{p:tf?'Tömör fa':(d.pult||''),a:d.pult_arny||''}, hatlap:{p:d.hatlap||'',a:d.hatlap_arny||''}, korpusz:d.korpusz,
       labazat:d.labazat_kell, labak:d.labak, suto:d.g_suto, fozolap:d.g_fozolap, mosgep:d.g_mosogato, huto:d.g_huto };
   }
@@ -1693,7 +1694,7 @@ dl.answers dd{white-space:pre-line}
       var m=[];
       if(w.left==='sarok') m.push({t:'sarok',cm:90,side:'left'});
       for(var k=0;k<k60;k++){
-        var t=S.also==='Főleg fiókos'?'fiókos':S.also==='Főleg ajtós'?(k===1?'fiókos':'ajtós'):(k%2?'ajtós':'fiókos');
+        var t=S.also==='Főleg ajtós'?(k===1?'fiókos':'ajtós'):S.also==='Vegyes'?(k%2?'ajtós':'fiókos'):'fiókos';   // alapból az alsó sor fiókos
         m.push({t:t,cm:60});
       }
       if(w.right==='sarok') m.push({t:'sarok',cm:90,side:'right'});
@@ -1798,7 +1799,8 @@ dl.answers dd{white-space:pre-line}
       return '<rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+h+'" fill="'+f+'" '+OUT+'/>'+(ww>14?tri(x,y,ww,h,dir):'')+hV(hx,atBottom?y+h-len/2-4:y+len/2+4,len,row||'low'); }
     function lowDir(m){ return (m&&m.low)||'Balra nyíló'; }
     // oldalra nyíló felső ajtók alapból páronként ellentétesen (két szomszédos ajtó egyszerre nyitható)
-    function dirOf(m,row,idx){ var own=m&&m[row]; if(own) return own; var gg=row==='top'?S.legfelso_nyitas:S.felso_nyitas; return gg==='Oldalra nyíló'?((idx||0)%2?'Jobbra nyíló':'Balra nyíló'):gg==='Felnyíló'?'Felnyíló':''; }
+    function dirOf(m,row,idx){ var own=m&&m[row]; if(own) return own; var gg=row==='top'?S.legfelso_nyitas:S.felso_nyitas; if(!gg||gg==='Nem tudom') gg=row==='top'?'Felnyíló':'Oldalra nyíló';   // alapból a felső ajtós, a legfelső felnyíló
+      return gg==='Oldalra nyíló'?((idx||0)%2?'Jobbra nyíló':'Balra nyíló'):gg==='Felnyíló'?'Felnyíló':''; }
     function upDoor(x,y,ww,h,f,how){
       var s='<rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+h+'" fill="'+f+'" '+OUT+'/>', len=Math.min(16,h*.3);
       if(how==='Felnyíló') s+=tri(x,y,ww,h,how)+hH(x+ww/2,y+h-6,Math.min(16,ww/1.5),'up');
@@ -1812,7 +1814,7 @@ dl.answers dd{white-space:pre-line}
     function chev(x,y,up){ return '<path d="'+(up?'M'+x+' '+(y+2)+'l3.5-4l3.5 4':'M'+x+' '+(y-2)+'l3.5 4l3.5-4')+'" stroke="#8a5a2b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
 
     var U=50/60, g=2.2, XL=56, XR=12, OY=16, FLOOR=244, H=OY+290;
-    var it=[]; if(w.left==='zone') it.push({i:-1,t:'zone',cm:60}); w.mods.forEach(function(m,i){ it.push({i:i,t:m.t,cm:m.cm}); }); if(w.right==='zone') it.push({i:-1,t:'zone',cm:60});
+    var EF=cfgEff(w,S), it=[]; if(w.left==='zone') it.push({i:-1,t:'zone',cm:60}); w.mods.forEach(function(m,i){ it.push({i:i,t:m.t,cm:EF.cm[i],sd:EF.sd[i]}); }); if(w.right==='zone') it.push({i:-1,t:'zone',cm:60});
     var total=it.reduce(function(s,x){return s+x.cm;},0), W=XL+total*U+XR;
     var hasUp=S.felso!=='Nem kell', upU=S.felso==='Nem tudom';
     var hasTop=hasUp&&(S.legfelso==='Kell'||S.legfelso==='Nem tudom'), topU=hasTop&&(S.legfelso==='Nem tudom'||upU);
@@ -1821,7 +1823,7 @@ dl.answers dd{white-space:pre-line}
     function isKur(t){ return HOB[t]&&kurtos; }
     function upIdx(i){ var n=0; for(var j=0;j<i;j++){ var tt=w.mods[j].t; if(!TALL[tt]&&tt!=='takaro'&&!isKur(tt)) n++; } return n; }
     function hz(x,y,ww,h){ return '<rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+h+'" fill="'+ko.fill+'" '+OUT+'/><rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+h+'" fill="url(#'+P+'hatch)"/>'; }
-    var s='<svg viewBox="0 0 '+W.toFixed(1)+' '+H+'" role="img" aria-label="A '+w.id+' fal elölnézetben, méretekkel"><defs>'+
+    var s='<svg viewBox="0 0 '+W.toFixed(1)+' '+H+'" role="img" aria-label="A '+w.id+' oldal elölnézetben, méretekkel"><defs>'+
       '<pattern id="'+P+'neutral" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E7E3DC"/><path d="M0 8L8 0" stroke="#D3CDC3" stroke-width="1"/></pattern>'+
       '<linearGradient id="'+P+'ledDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd24d" stop-opacity=".6"/><stop offset="1" stop-color="#ffd24d" stop-opacity="0"/></linearGradient>'+
       '<linearGradient id="'+P+'ledUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd24d" stop-opacity=".6"/><stop offset="1" stop-color="#ffd24d" stop-opacity="0"/></linearGradient>'+
@@ -1830,8 +1832,10 @@ dl.answers dd{white-space:pre-line}
     var NEU='url(#'+P+'neutral)', LDN='url(#'+P+'ledDn)', LUP='url(#'+P+'ledUp)';
     s+='<rect width="'+W.toFixed(1)+'" height="'+H+'" fill="#F1ECE4"/><g transform="translate(0 '+OY+')">';
     s+='<rect x="0" y="'+FLOOR+'" width="'+W.toFixed(1)+'" height="14" fill="#D9D1C4"/>';
-    s+='<text x="4" y="-4" font-size="10" font-weight="700" fill="#3b3631" opacity=".55">'+w.id+' fal</text>';
-    var lab='', hit='', wt='', top='', dims='', x=XL;
+    s+='<text x="4" y="-4" font-size="10" font-weight="700" fill="#3b3631" opacity=".55">'+w.id+' oldal</text>';
+    var lab='', hit='', wt='', top='', dims='', x=XL, pos=[];
+    function oven(x,y,M){ return '<rect x="'+(x+2.2)+'" y="'+(y+1)+'" width="'+(M-4.4)+'" height="58" fill="#2E2C2A"/><rect x="'+(x+7)+'" y="'+(y+15)+'" width="'+(M-14)+'" height="36" rx="2" fill="#4a4744"/><rect x="'+(x+12)+'" y="'+(y+6)+'" width="'+(M-24)+'" height="2" rx="1" fill="#b9b4ad"/>'; }
+    function micro(x,y,M){ return '<rect x="'+(x+2.2)+'" y="'+(y+1)+'" width="'+(M-4.4)+'" height="36" fill="#2E2C2A"/><rect x="'+(x+6)+'" y="'+(y+8)+'" width="'+(M-22)+'" height="22" rx="1.5" fill="#4a4744"/><circle cx="'+(x+M-10)+'" cy="'+(y+19)+'" r="2" fill="#b9b4ad"/>'; }
     // konnektorok: falanként legfeljebb 3, soha nem mosogató, főzőlap (sütő) vagy torony fölé
     var okS=it.map(function(o){ return o.i>=0&&!TALL[o.t]&&o.t!=='mosogató'&&!HOB[o.t]&&o.t!=='takaro'&&o.t!=='sarok'&&o.cm>=40; });
     var sockIdx=[], last=-9; okS.forEach(function(ok,k){ if(ok&&k-last>=2&&sockIdx.length<3){ sockIdx.push(k); last=k; } });
@@ -1846,16 +1850,23 @@ dl.answers dd{white-space:pre-line}
         lab+='<text x="'+(x+M/2)+'" y="254" text-anchor="middle" font-size="7" fill="#6d645a">sarok</text>';
       }
       else if(TALL[t]){
-        var h=233-tallTop, mid=tallTop+Math.round(h*(t==='hűtő'?.35:.45)), tg=S.torony_gep, ta=S.torony_alja;
+        var h=233-tallTop, mid=tallTop+Math.round(h*.35), tg=S.torony_gep||'', ta=(m&&m.alja)||'Fiókos', dl=lowDir(m);
         s+='<rect x="'+x+'" y="'+tallTop+'" width="'+M+'" height="'+h+'" fill="'+ko.fill+'"/>';
-        if(t==='torony'&&S.torony==='Kell'&&(tg||ta)){
-          var yb=233-66;   // az alsó rész a munkalap aljáig (86 cm): a sütő alja egy síkban van vele
-          if(ta==='Fiókos'){ var hs2=[18,22,26], yy2=167; for(var d2=0;d2<3;d2++){ s+=door(x+g,yy2+g,M-2*g,hs2[d2]-g,fr.fill,yy2+g+4,'low'); yy2+=hs2[d2]; } }
-          else s+=lowDoor(x+g,167+g,M-2*g,66-2*g,fr.fill,lowDir(m),false,'low');
-          if(/Mindkettő|Sütő/.test(tg)){ s+='<rect x="'+(x+g)+'" y="'+(yb-36)+'" width="'+(M-2*g)+'" height="34" fill="#2E2C2A"/><rect x="'+(x+7)+'" y="'+(yb-28)+'" width="'+(M-14)+'" height="20" rx="2" fill="#4a4744"/><rect x="'+(x+12)+'" y="'+(yb-33)+'" width="'+(M-24)+'" height="2" rx="1" fill="#b9b4ad"/>'; yb-=36; }
-          if(/Mindkettő|Mikró/.test(tg)){ s+='<rect x="'+(x+g)+'" y="'+(yb-22)+'" width="'+(M-2*g)+'" height="20" fill="#2E2C2A"/><rect x="'+(x+6)+'" y="'+(yb-18)+'" width="'+(M-22)+'" height="12" rx="1.5" fill="#4a4744"/><circle cx="'+(x+M-10)+'" cy="'+(yb-12)+'" r="2" fill="#b9b4ad"/>'; yb-=22; }
-          s+=lowDoor(x+g,tallTop+g,M-2*g,yb-tallTop-2*g,fr.fill,lowDir(m),true,'up');
-        } else s+=lowDoor(x+g,tallTop+g,M-2*g,mid-tallTop-g,fr.fill,lowDir(m),true,'up')+lowDoor(x+g,mid+g,M-2*g,233-mid-2*g,fr.fill,lowDir(m),false,'up');
+        if(t==='torony'){
+          // alja: alapból fiókos, a munkalap aljáig (86 cm); a toronyra koppintva ajtósra cserélhető
+          if(ta==='Ajtós') s+=lowDoor(x+g,167+g,M-2*g,66-2*g,fr.fill,dl,false,'low');
+          else { var hs2=[18,22,26], yy2=167; for(var d2=0;d2<3;d2++){ s+=door(x+g,yy2+g,M-2*g,hs2[d2]-g,fr.fill,yy2+g+4,'low'); yy2+=hs2[d2]; } }
+          // gépek valós arányban: sütő 60 cm, mikró 38 cm, a sütő alja egy síkban a munkalap aljával
+          var yb=167, gep=false;
+          if(/Mindkettő|Sütő/.test(tg)){ s+=oven(x,yb-60,M); yb-=60; gep=true; }
+          if(/Mindkettő|Mikró/.test(tg)){ s+=micro(x,yb-38,M); yb-=38; gep=true; }
+          // fölötte (vagy gép nélkül végig) a felső és a legfelső sor osztása; a legfelső ajtó felnyíló
+          var cuts=[]; if(hasTop) cuts.push(30); if(!gep) cuts.push(98);
+          var bd=[tallTop].concat(cuts.filter(function(c){return c>tallTop+6&&c<yb-6;})).concat([yb]);
+          for(var sg=0;sg<bd.length-1;sg++){ var y1=bd[sg], y2=bd[sg+1], hh=y2-y1;
+            if(sg===0&&hasTop){ if(hh>40){ var hf=hh/2; s+=upDoor(x+g,y1+g,M-2*g,hf-g,fr.fill,'Felnyíló')+upDoor(x+g,y1+hf+g/2,M-2*g,hf-1.5*g,fr.fill,'Felnyíló'); } else s+=upDoor(x+g,y1+g,M-2*g,hh-2*g,fr.fill,'Felnyíló'); }
+            else s+=lowDoor(x+g,y1+g,M-2*g,hh-2*g,fr.fill,dl,true,'up'); }
+        } else s+=lowDoor(x+g,tallTop+g,M-2*g,mid-tallTop-g,fr.fill,dl,true,'up')+lowDoor(x+g,mid+g,M-2*g,233-mid-2*g,fr.fill,dl,false,'up');   // a hűtős torony két ajtós
         if(leds.indexOf(LEDV.deco)>=0) top+='<rect x="'+x+'" y="'+(tallTop-12)+'" width="'+M+'" height="12" fill="'+LUP+'"/><rect x="'+x+'" y="'+(tallTop-1.5)+'" width="'+M+'" height="1.5" fill="#e0a100"/>';
       }
       else if(t==='sarok'){
@@ -1881,6 +1892,7 @@ dl.answers dd{white-space:pre-line}
         if(hasUp&&!hk){
           if(upU) s+=unsure(x,30,M,68,k===it.length>>1);
           else if(t==='takaro') s+='<rect x="'+x+'" y="30" width="'+M+'" height="68" fill="'+fu.fill+'" '+OUT+'/>';
+          else if(m&&m.upT==='mikró'&&M>=36) s+='<rect x="'+x+'" y="30" width="'+M+'" height="68" fill="'+ko.fill+'"/>'+upDoor(x+g,30+g,M-2*g,24-g,fu.fill,'Felnyíló')+micro(x,56,M);
           else s+='<rect x="'+x+'" y="30" width="'+M+'" height="68" fill="'+ko.fill+'"/>'+upDoor(x+g,30+g,M-2*g,68-2*g,fu.fill,dirOf(m,'up',upIdx(o.i)));
           if(!upU&&leds.indexOf(LEDV.under)>=0) top+='<rect x="'+x+'" y="98" width="'+M+'" height="24" fill="'+LDN+'"/><rect x="'+x+'" y="97" width="'+M+'" height="1.5" fill="#e0a100"/>';
         }
@@ -1931,17 +1943,38 @@ dl.answers dd{white-space:pre-line}
         if(opt.hit&&o.i===opt.selI&&o.i>=0){ var sy=opt.selZ==='top'?8:opt.selZ==='up'?30:(TALL[t]?tallTop:167), sh=opt.selZ==='top'?22:opt.selZ==='up'?68:233-sy;
           hit+='<rect x="'+(x+1)+'" y="'+(sy-1)+'" width="'+(M-2)+'" height="'+(sh+2)+'" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 3" pointer-events="none"/>'; }
       }
-      // korpuszszélesség
+      // korpuszszélesség: a takaró vastagsága külön látszik, a korpusz a takaró nélkül mért
       dims+='<path d="M'+x+' 262v8M'+(x+M)+' 262v8M'+x+' 266H'+(x+M)+'" stroke="#6d645a" stroke-width=".7"/>';
-      if(M>=12) dims+='<text x="'+(x+M/2)+'" y="263" text-anchor="middle" font-size="7.5" fill="#3b3631">'+fmt(o.cm)+'</text>';
+      var lsd=o.i>=0?lowSides(w,o.i,S):[0,0], TU=TK*U, shw=o.cm-TK*(lsd[0]+lsd[1]);
+      if(lsd[0]) dims+='<path d="M'+(x+TU)+' 262v8" stroke="#6d645a" stroke-width=".7"/><text x="'+(x+TU/2)+'" y="276" text-anchor="middle" font-size="5" fill="#6d645a">'+fmt(TK)+'</text>';
+      if(lsd[1]) dims+='<path d="M'+(x+M-TU)+' 262v8" stroke="#6d645a" stroke-width=".7"/><text x="'+(x+M-TU/2)+'" y="276" text-anchor="middle" font-size="5" fill="#6d645a">'+fmt(TK)+'</text>';
+      if(M>=12) dims+='<text x="'+(x+M/2)+'" y="263" text-anchor="middle" font-size="7.5" fill="#3b3631">'+fmt(shw)+'</text>';
+      pos.push({x:x,M:M,t:t,i:o.i});
       x+=M;
     });
-    s+=wt+'<path d="M'+XL+' 158.4H'+(W-XR)+'M'+XL+' 166.5H'+(W-XR)+'" stroke="#00000038"/>';
+    // futások: összefüggő, nem magas elemek (a munkalap, a lábazat fölötti takaró, a felső sor ezek mentén megy)
+    function runs(ok){ var r=[], c=null; pos.forEach(function(q){ if(ok(q)){ if(!c){ c={a:q.x,b:q.x+q.M}; r.push(c); } else c.b=q.x+q.M; } else c=null; }); return r; }
+    var lowRuns=runs(function(q){return !TALL[q.t];}), upRuns=runs(function(q){return !TALL[q.t]&&!kurOn(S,q.t);});
+    s+=wt+lowRuns.map(function(r){ return '<path d="M'+r.a+' 158.4H'+r.b+'M'+r.a+' 166.5H'+r.b+'" stroke="#00000038"/>'; }).join('');
     // lábazat, vagy ha nem kér, a lábak (szekrényenként kettő)
     if(!legs) s+='<rect x="'+(XL+3)+'" y="233" width="'+(W-XL-XR-6)+'" height="11" fill="#3B3631"/>';
     else { var LC={'Fekete fém':'#1e1e1f','Szálcsiszolt fém':'#b8b5ae','Fa':'#a8743f'}[S.labak]||'#6d645a', lx=XL;
       it.forEach(function(o){ var M=o.cm*U; if(o.cm>=20) s+='<rect x="'+(lx+4)+'" y="233" width="4" height="11" rx="1" fill="'+LC+'"/><rect x="'+(lx+M-8)+'" y="233" width="4" height="11" rx="1" fill="'+LC+'"/>'; lx+=M; }); }
-    s+=top+lab;
+    // takaró lapok (18 mm, front színű): oldalak a sorvégeken és a magas szekrényeken, az alsó sor alja, a felső sor alja,
+    // a torony teteje és a korona léc (a felső/legfelső sor tetején); egybefüggő csíkok, mind ugyanolyan vastag
+    var tk='', TU2=TK*U, TV=1.6, KSK='stroke="#3b3631" stroke-width=".45"';
+    function bar(x1,y1,ww,hh,f){ return '<rect x="'+x1+'" y="'+y1+'" width="'+ww+'" height="'+hh+'" fill="'+f+'" '+KSK+'/>'; }
+    var upOn=hasUp&&!upU, topOn=hasTop&&!topU;
+    if(S.takaro!=='Nem'){
+      lowRuns.forEach(function(r){ tk+=bar(r.a,233-TV,r.b-r.a,TV,fr.fill); });
+      if(upOn){ var ky=topOn?8:30; upRuns.forEach(function(r){ tk+=bar(r.a,98-TV,r.b-r.a,TV,fu.fill)+bar(r.a,ky-TV,r.b-r.a,TV,fu.fill); }); }
+      pos.forEach(function(q){ if(q.t==='zone') return;
+        if(TALL[q.t]){ tk+=bar(q.x,tallTop-TV,q.M,TV,fr.fill)+bar(q.x,tallTop,TU2,244-tallTop,fr.fill)+bar(q.x+q.M-TU2,tallTop,TU2,244-tallTop,fr.fill); return; }
+        var ls=lowSides(w,q.i,S), us=upSides(w,q.i,S);
+        if(ls[0]) tk+=bar(q.x,167,TU2,77,fr.fill); if(ls[1]) tk+=bar(q.x+q.M-TU2,167,TU2,77,fr.fill);
+        if(upOn){ var yT=topOn?8:30; if(us[0]) tk+=bar(q.x,yT,TU2,98-yT,fu.fill); if(us[1]) tk+=bar(q.x+q.M-TU2,yT,TU2,98-yT,fu.fill); } });
+    }
+    s+=tk+top+lab;
     if(opt.hit){   // a rajz többi része: koppintásra a hozzá tartozó kérdéscsoport nyílik meg
       var y0=hasUp&&!upU?98:(hasTop?30:6);
       hit='<rect data-g="hatlap" x="'+XL+'" y="'+y0+'" width="'+(W-XL-XR)+'" height="'+(150-y0)+'" fill="transparent"/><rect data-g="munkalap" x="'+XL+'" y="150" width="'+(W-XL-XR)+'" height="22" fill="transparent"/><rect data-g="also" x="'+XL+'" y="233" width="'+(W-XL-XR)+'" height="12" fill="transparent"/>'+hit;
@@ -1949,7 +1982,7 @@ dl.answers dd{white-space:pre-line}
     // falhossz
     var y2=284;
     dims+='<path d="M'+XL+' '+(y2-5)+'v9M'+(W-XR)+' '+(y2-5)+'v9M'+XL+' '+y2+'H'+(W-XR)+'" stroke="#3b3631" stroke-width=".9"/>';
-    dims+='<rect x="'+((XL+W-XR)/2-48)+'" y="'+(y2-6)+'" width="96" height="11" fill="#F1ECE4"/><text x="'+((XL+W-XR)/2)+'" y="'+(y2+3)+'" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3b3631">'+(w.len?w.id+' fal: '+fmt(w.len)+' cm':w.id+' fal: hossz nincs megadva')+'</text>';
+    dims+='<rect x="'+((XL+W-XR)/2-48)+'" y="'+(y2-6)+'" width="96" height="11" fill="#F1ECE4"/><text x="'+((XL+W-XR)/2)+'" y="'+(y2+3)+'" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3b3631">'+(w.len?w.id+' oldal: '+fmt(w.len)+' cm':w.id+' oldal: hossz nincs megadva')+'</text>';
     // magasságok: munkalap teteje, 60 cm köz, felső szekrény
     var vx=XL-10, mup=S.mag==='Magasabbat', mdn=S.mag==='Alacsonyabbat', mcm=parseInt(S.mag_cm,10);
     function vdim(ya,yb,txt){ return '<path d="M'+(vx-3)+' '+ya+'h6M'+(vx-3)+' '+yb+'h6M'+vx+' '+ya+'V'+yb+'" stroke="#6d645a" stroke-width=".8"/><text x="'+(vx-5)+'" y="'+((ya+yb)/2+3)+'" text-anchor="end" font-size="8.5" fill="#3b3631">'+txt+'</text>'; }
@@ -1991,10 +2024,12 @@ dl.answers dd{white-space:pre-line}
     var L=[], up=S.felso!=='Nem kell', top=up&&S.legfelso==='Kell';
     L.push(S.precise?(KS.edited?'A rajzon módosított kiosztás.':'Kezdő kiosztás a válaszokból (a rajzon nem módosította).'):'Gyors út: kezdő kiosztás a válaszokból.');
     W.forEach(function(w){
-      L.push(w.id+' fal'+(w.len?' ('+fmt(w.len)+' cm)':' (hossz nincs megadva)')+': '+(w.left==='zone'?'sarok 60 · ':'')+w.mods.map(function(m){
-        var ex=[]; if(m.low&&DOORT[m.t]) ex.push(m.low.toLowerCase()); if(m.up) ex.push('felső: '+m.up.toLowerCase()); if(m.top) ex.push('legfelső: '+m.top.toLowerCase());
-        return (m.t==='takaro'?'takaróléc':m.t)+' '+fmt(m.cm)+(ex.length?' ('+ex.join(', ')+')':'');
-      }).join(' · ')+(w.right==='zone'?' · sarok 60':''));
+      var EF=cfgEff(w,S);
+      L.push(w.id+' oldal'+(w.len?' ('+fmt(w.len)+' cm)':' (hossz nincs megadva)')+': '+(w.left==='zone'?'sarok 60 · ':'')+w.mods.map(function(m,mi){
+        var ex=[]; if(m.low&&DOORT[m.t]) ex.push(m.low.toLowerCase()); if(m.up) ex.push('felső: '+m.up.toLowerCase()); if(m.top) ex.push('legfelső: '+m.top.toLowerCase()); if(m.t==='torony'&&m.alja==='Ajtós') ex.push('alja ajtós');
+        var sd=EF.sd[mi], shown=EF.cm[mi]-TK*(sd[0]+sd[1]);
+        return (sd[0]?'takaró '+fmt(TK)+' · ':'')+(m.t==='takaro'?'takaróléc':m.t)+' '+fmt(shown)+(ex.length?' ('+ex.join(', ')+')':'')+(sd[1]?' · takaró '+fmt(TK):'');
+      }).join(' · ')+(w.right==='zone'?' · sarok 60':'')+(EF.grow>0?' · a sor '+fmt(EF.grow)+' cm-rel hosszabb, takaróval együtt':''));
     });
     var c={fiok:0,ajto:0,felso:0,legf:0,magas:0,polc:0};
     W.forEach(function(w){ w.mods.forEach(function(m){ var t=m.t; if(t==='takaro') return;
@@ -2003,15 +2038,22 @@ dl.answers dd{white-space:pre-line}
       if(!TALL[t]&&!kur){ if(up) c.felso+=1; if(top) c.legf+=1; }
     }); });
     L.push('Darabszám: alsó fiók '+c.fiok+' · alsó ajtó '+c.ajto+(up?' · felső szekrény '+c.felso:'')+(top?' · legfelső szekrény '+c.legf:'')+(c.magas?' · magas szekrény '+c.magas:'')+(c.polc?' · nyitott polc '+c.polc:''));
-    if(S.torony==='Kell'&&(S.torony_gep||S.torony_alja)) L.push('Torony: '+[S.torony_gep?'gép: '+S.torony_gep.toLowerCase():'',S.torony_alja?'alja '+S.torony_alja.toLowerCase():''].filter(String).join(', '));
+    if(S.torony==='Kell'&&S.torony_gep) L.push('Torony: gép: '+S.torony_gep.toLowerCase());
+    var tkc=cfgTk(S); if(S.takaro!=='Nem'&&(tkc.also||tkc.magas||tkc.felso||tkc.legf)) L.push('Takaró (18 mm): alsó sor végén '+tkc.also+' db'+(tkc.magas?', torony és hűtő oldalán '+tkc.magas+' db':'')+(tkc.felso?', felső sor végén '+tkc.felso+' db':'')+(tkc.legf?', legfelső sor végén '+tkc.legf+' db':'')+'; a lapok hosszát a tervezéskor számoljuk');
     if(S.belm) L.push('Belmagasság: '+fmt(S.belm)+' cm');
     return L.join('\n');
   }
+  // takaró darabszámok és hosszak (tájékoztató; az árat a szerver a kiosztásból számolja)
+  function cfgTk(S){ var up=S.felso!=='Nem kell', top=up&&S.legfelso==='Kell', c={also:0,magas:0,felso:0,legf:0,kf:0,kl:0,aa:0,fa:0};
+    KS.walls.forEach(function(w){ var E=tkEnds(w,S), EF=cfgEff(w,S); [E.L,E.R].forEach(function(e){ if(!e) return; if(e.low) c.also++; if(up&&e.up) c.felso++; if(top&&e.top) c.legf++; });
+      w.mods.forEach(function(m,i){ if(TALL[m.t]){ c.magas+=2; } else { c.aa+=EF.cm[i]; if(!kurOn(S,m.t)){ if(up){ c.kf+=EF.cm[i]; c.fa+=EF.cm[i]; } if(top) c.kl+=EF.cm[i]; } } }); });
+    if(S.sziget==='Sziget') c.also+=2; else if(S.sziget==='Félsziget') c.also+=1;
+    return c; }
   // A kiosztás gépi formában (az árazás a pontos úton ebből számol): falanként [típus, cm, alsó, felső, legfelső nyílás]
   function cfgLayoutFull(){ var j=cfgLayout(); if(!j) return ''; var o=JSON.parse(j); o.e=KS.edited?1:0; var any=Object.keys(KS.site).some(function(k){return KS.site[k].length;}); if(any) o.s=KS.site; return JSON.stringify(o); }
   function cfgLayout(){
     if(!KS.walls.length) return '';
-    return JSON.stringify({v:1,w:KS.walls.map(function(w){ return {id:w.id,len:w.len||0,l:w.left||'',r:w.right||'',m:w.mods.map(function(m){ return [m.t,Math.round(m.cm*10)/10,m.low||'',m.up||'',m.top||'']; })}; })});
+    return JSON.stringify({v:1,w:KS.walls.map(function(w){ return {id:w.id,len:w.len||0,l:w.left||'',r:w.right||'',m:(function(EF){ return w.mods.map(function(m,mi){ return [m.t,Math.round(EF.cm[mi]*10)/10,m.low||'',m.up||'',m.top||'']; }); })(cfgEff(w,KS.S))}; })});
   }
   // Helyszín a falon: szövegként és az ütközések
   function siteText(){
@@ -2080,7 +2122,7 @@ dl.answers dd{white-space:pre-line}
     // csak a változást írjuk ki: ha a rajz nem változott, nem cseréljük le (különben egy mező elhagyása utáni koppintás elveszne)
     setHtml('kelev',cElev(w,S,'k-',{hit:true,selI:KS.precise?KS.selI:-1,selZ:KS.selZ}));
     setHtml('kplan',cPlan(S,w.id));
-    setHtml('ktabs',KS.walls.length>1?KS.walls.map(function(x,i){ return '<button type="button" class="kchip'+(i===KS.cur?' on':'')+'" data-w="'+i+'">'+x.id+' fal</button>'; }).join(''):'');
+    setHtml('ktabs',KS.walls.length>1?KS.walls.map(function(x,i){ return '<button type="button" class="kchip'+(i===KS.cur?' on':'')+'" data-w="'+i+'">'+x.id+' oldal</button>'; }).join(''):'');
     var ed=w.mods.filter(function(m){return m.t!=='sarok'&&m.t!=='takaro';}).length;
     $('krem').hidden=$('kadd').hidden=!KS.precise||!!w.len;
     $('krem').disabled=ed<=1; $('kadd').disabled=w.mods.length>=8;
@@ -2088,22 +2130,32 @@ dl.answers dd{white-space:pre-line}
     if(m){
       pk.hidden=false;
       if(KS.selZ!=='low'){ var row=KS.selZ, own=m[row], gen=row==='top'?S.legfelso_nyitas:S.felso_nyitas, cd=own||(gen==='Oldalra nyíló'?'Balra nyíló':gen==='Felnyíló'?'Felnyíló':'');
-        $('kpickt').textContent=w.id+' fal, '+(KS.selI+1)+'. '+(row==='top'?'legfelső':'felső')+' szekrény: merre nyíljon?';
-        setHtml('kpickc',DIRS.map(function(x){ return '<button type="button" class="kchip'+(x===cd?' on':'')+'" data-d="'+x+'">'+x+'</button>'; }).join('')+'<button type="button" class="kchip" data-t="">Kész</button>'); }
+        $('kpickt').textContent=w.id+' oldal, '+(KS.selI+1)+'. '+(row==='top'?'legfelső':'felső')+' szekrény: merre nyíljon?';
+        setHtml('kpickc',DIRS.map(function(x){ return '<button type="button" class="kchip'+(x===cd?' on':'')+'" data-d="'+x+'">'+x+'</button>'; }).join('')+(row==='up'&&!TALL[m.t]&&m.t!=='sarok'&&!kurOn(S,m.t)?'<span class="kbreak">Mikró ide?</span><button type="button" class="kchip'+(m.upT==='mikró'?' on':'')+'" data-u="1">Mikrós felső</button>':'')+'<button type="button" class="kchip" data-t="">Kész</button>'); }
       else if(m.t==='sarok'){ $('kpickt').textContent='Ez a sarokszekrény helye, a két fal találkozásánál. Ezt a tervezéskor oldjuk meg.'; setHtml('kpickc','<button type="button" class="kchip" data-t="">Rendben</button>'); }
       else { var ld=m.low||'Balra nyíló';
-        $('kpickt').textContent=w.id+' fal, '+(KS.selI+1)+'. szekrény ('+fmt(m.cm)+' cm): mi legyen itt?';
+        $('kpickt').textContent=w.id+' oldal, '+(KS.selI+1)+'. szekrény ('+fmt(cfgEff(w,S).cm[KS.selI]-TK*(lowSides(w,KS.selI,S)[0]+lowSides(w,KS.selI,S)[1]))+' cm): mi legyen itt?';
         setHtml('kpickc',CTYPES.map(function(x){ return '<button type="button" class="kchip'+(x[0]===m.t?' on':'')+'" data-t="'+x[0]+'">'+x[0]+'</button>'; }).join('')+
           (DOORT[m.t]?'<span class="kbreak">Merre nyíljon?</span>'+['Balra nyíló','Jobbra nyíló'].map(function(dd){ return '<button type="button" class="kchip'+(dd===ld?' on':'')+'" data-d="'+dd+'">'+dd+'</button>'; }).join(''):'')+
           '<button type="button" class="kchip" data-t="">Kész</button>'); }
     } else { pk.hidden=true; KS.selI=-1; }
     var cap=$('kcap');
     cap.classList.toggle('warn',!!KS.notice); cap.hidden=!pk.hidden&&!KS.notice;
-    cap.textContent=KS.notice||(KS.place?'Koppintson a rajzon arra a helyre, ahol a(z) '+ST[KS.place][0].toLowerCase()+' van.':!S.mode?'Lent válassza ki, hogyan adja meg a részeket.':KS.precise?'Koppintson egy szekrényre a módosításhoz.':'A rajz a válaszaiból készül.');
+    cap.textContent=KS.notice||(KS.place?'Koppintson a rajzon arra a helyre, ahol a(z) '+ST[KS.place][0].toLowerCase()+' van.':!S.mode?'Lent válassza ki, hogyan adja meg a részeket.':KS.precise?'Vázlat, a tervet mi készítjük.':'A rajz a válaszaiból készül.');
+    (function(){ var have={}; KS.walls.forEach(function(x){ x.mods.forEach(function(y){ have[y.t]=1; }); });
+      var tg=S.torony_gep||''; if(S.torony==='Kell'&&have.torony&&/Sütő|Mindkettő/.test(tg)) have['sütő']=1; if(S.torony==='Kell'&&have.torony&&/hűtő/i.test(tg)) have['hűtő']=1;
+      have['főzőlap']=have['főzőlap']||have['sütő'];   // a sütős szekrény a főzőlapot is hordozza
+      var miss=KS.precise&&KS.walls.length?['mosogató','főzőlap','sütő','hűtő'].filter(function(t){ return !have[t]; }):[];
+      var box=$('kmiss'); box.hidden=!miss.length||$('kmissok').checked; if(miss.length) $('kmisst').textContent='A rajzon nincs: '+miss.join(', ')+'.'; if(!miss.length) $('kmissok').checked=false; })();
+    // gyors úton nincs rajz; pontos úton egyszeri bemutató az első koppintáshoz
+    [].forEach.call(f.querySelectorAll('.ksec,.khelp,.kstage,.note.site,#k_intro'),function(el){ el.hidden=!KS.precise; });
+    var demo=KS.precise&&KS.walls.length&&!KDEMO.done&&KS.selI<0; $('kdemo').hidden=!demo; $('kelev').classList.toggle('demo',!!demo);
+    if(KS.selI>=0) KDEMO.done=true;
     siteUI();
     $('krestart').hidden=!KS.precise;
     setHtml('kout',cfgText(S).split('\n').map(function(l){ return '<li>'+esc(l)+'</li>'; }).join(''));
   }
+  var KDEMO={done:false};
   var LASTHTML={};
   function setHtml(id,h){ if(LASTHTML[id]===h) return; LASTHTML[id]=h; $(id).innerHTML=h; }
   // A kérdéscsoport megnyitása (a rajzról vagy hibánál); a rögzített rajz alá görget
@@ -2134,11 +2186,15 @@ dl.answers dd{white-space:pre-line}
   $('ktabs').addEventListener('click',function(e){ var b=e.target.closest('[data-w]'); if(!b) return; KS.cur=+b.getAttribute('data-w'); KS.selI=-1; cfgRender(); });
   $('kpickc').addEventListener('click',function(e){
     var w=KS.walls[KS.cur], m=w&&w.mods[KS.selI]; if(!m) return;
+    var uu=e.target.closest('[data-u]'); if(uu){ if(m.upT==='mikró') m.upT=''; else { KS.walls.forEach(function(x){ x.mods.forEach(function(y){ if(y.upT==='mikró') y.upT=''; }); }); m.upT='mikró'; } KS.edited=true; KS.notice=''; cfgRender(); return; }
     var dd=e.target.closest('[data-d]'); if(dd){ m[KS.selZ]=dd.getAttribute('data-d'); KS.edited=true; KS.notice=''; cfgRender(); return; }
     var b=e.target.closest('[data-t]'); if(!b) return; var t=b.getAttribute('data-t');
-    if(t){ m.t=t; KS.edited=true; KS.notice=''; } else KS.selI=-1;
+    if(t){ if(MACH[t]){ KS.walls.forEach(function(x){ x.mods.forEach(function(y){ if(y!==m&&(y.t===t||(HOB[t]&&HOB[y.t]))){ y.t='fiókos'; KS.notice='A(z) '+(HOB[t]?'sütő/főzőlap':t)+' csak egyszer szerepelhet, a korábbi helye fiókos lett.'; } }); }); }
+      m.t=t; KS.edited=true; if(!KS.notice||KS.notice.indexOf('csak egyszer')<0) KS.notice=''; } else KS.selI=-1;
     cfgRender();
   });
+  $('kmissok').addEventListener('change',cfgRender);
+  $('kdemox').addEventListener('click',function(){ KDEMO.done=true; cfgRender(); });
   $('kadd').addEventListener('click',function(){ var w=KS.walls[KS.cur], el={t:'ajtós',cm:60};
     if(w.right==='sarok') w.mods.splice(w.mods.length-1,0,el); else if(w.left==='sarok') w.mods.push(el); else if(w.right==='zone') w.mods.unshift(el); else w.mods.push(el);
     KS.selI=-1; KS.edited=true; cfgRender(); });
@@ -2260,11 +2316,11 @@ dl.answers dd{white-space:pre-line}
   f.addEventListener('change',function(e){ var g=e.target.closest&&e.target.closest('.kgrp'), st=e.target.closest&&e.target.closest('.step'); if(g){ var h=g.querySelector('.kgh span'); if(h) LASTGRP=h.textContent; } else if(st) LASTGRP=STEP_NAMES[(+st.getAttribute('data-step'))-1]||LASTGRP; });
   function go(n){
     steps.forEach(function(sec){ sec.hidden=(+sec.getAttribute('data-step')!==n); });
-    cur=n;
-    $('prog').hidden=(n===0);
-    if(n>0){ $('progbar').style.width=(n/LAST*100)+'%'; $('progtxt').textContent=n+'/'+LAST; }
-    backBtn.hidden=(n===0); $('saveexit').hidden=!(n>=1&&n<LAST);
-    nextBtn.textContent=n===0?'Kezdjük':(n===LAST?'Beküldöm':'Tovább');
+    cur=n; var i=fi(n), L=FLOW.length-1;
+    $('prog').hidden=(n===0||n===9);
+    if(!$('prog').hidden){ var pi=PRIVAT?i:i; $('progbar').style.width=(pi/L*100)+'%'; $('progtxt').textContent=pi+'/'+L; }
+    backBtn.hidden=(i<=0);
+    nextBtn.textContent=n===0?'Kezdjük':(n===9?'Belépek':(n===LAST?(PRIVAT?'Beküldöm':'Megmutatom az árat'):'Tovább'));
     clearErrs(); sync();
     toTop(steps[n]);
     var h=steps[n].querySelector('h1,h2'); if(h) try{ h.focus({preventScroll:true}); }catch(e){}
@@ -2280,46 +2336,76 @@ dl.answers dd{white-space:pre-line}
     send({action:'start',sid:SID,test:TEST}).catch(noop);
   }
   function saveSection(s,d){
-    var c=collect(s,d);
-    send({action:'section',sid:SID,test:TEST,step:s,answers:c.answers,meta:{perc:minutes(),valaszok:answeredCount(d),auto:c.auto}}).catch(noop);
+    var c=collect(s,d), meta={perc:minutes(),valaszok:answeredCount(d),auto:c.auto};
+    if(PRIVAT) send({action:'priv_save',sid:SID,test:TEST,code:PCODE,step:s,answers:c.answers,meta:meta}).catch(noop);
+    else send({action:'section',sid:SID,test:TEST,step:s,answers:c.answers,meta:meta}).catch(noop);
   }
   function showAlready(on){ $('already').hidden=!on; nextBtn.disabled=!!on; if(on){ errBox.hidden=true; try{ $('already').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} } }
   f.elements.email.addEventListener('input',function(){ if(!$('already').hidden) showAlready(false); });
+  function nextOf(n){ return FLOW[fi(n)+1]; }
+  function privOpen(){
+    var code=String($('pkod').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''), m=$('pkodmsg');
+    code=code.length===10?code.slice(0,5)+'-'+code.slice(5):code;
+    if(code.length!==11){ m.hidden=false; m.textContent='A kód 10 jegyű, például ABCDE-23456.'; return; }
+    nextBtn.disabled=true; m.hidden=true;
+    send({action:'priv_open',sid:uuid(),test:TEST,code:code}).then(function(r){
+      nextBtn.disabled=false; SID=r.sid; PCODE=code; IGID=r.id||''; T.start=T.last=Date.now();
+      restore(r.answers||{}); go(nextOf(9));
+    },function(r){
+      nextBtn.disabled=false; m.hidden=false;
+      m.textContent=r&&r.error==='rate'?'Túl sok próbálkozás. Kérjük, próbálja újra később.':r&&r.error==='expired'?'Ez a kód lejárt. Kérjük, írjon nekünk, és újat küldünk.':r&&r.error==='code'?'Ezt a kódot nem ismerjük fel. Kérjük, ellenőrizze, vagy másolja be az e-mailből.':FAIL;
+    });
+  }
   nextBtn.addEventListener('click',function(){
-    if(cur===0){ start(); go(1); return; }
+    if(cur===9){ privOpen(); return; }
     var d=readAll(); clearErrs();
     var errs=validate(cur,d);
     if(errs.length){ showErrs(errs); return; }
+    if(cur===0){ start(); go(1); return; }
     if(cur===1){
       // egy e-mail-cím = egy igényfelmérő: már az elején megnézzük
       nextBtn.disabled=true;
       send({action:'check',sid:SID,test:TEST,answers:{nev:d.szolitas,email:d.email}}).then(function(r){
         nextBtn.disabled=false;
         if(r&&r.exists){ showAlready(true); return; }
-        showAlready(false); saveSection(1,d); go(2);
-      },function(){ nextBtn.disabled=false; saveSection(1,d); go(2); });
+        showAlready(false); saveSection(1,d); go(nextOf(1));
+      },function(){ nextBtn.disabled=false; saveSection(1,d); go(nextOf(1)); });
       return;
     }
-    if(cur<LAST){ saveSection(cur,d); go(cur+1); return; }
+    if(cur!==LAST){ saveSection(cur,d); go(nextOf(cur)); return; }
     submit(d);
   });
-  backBtn.addEventListener('click',function(){ if(cur>0){ showAlready(false); go(cur-1); } });
+  backBtn.addEventListener('click',function(){ if(fi(cur)>0){ showAlready(false); go(FLOW[fi(cur)-1]); } });
 
   function submit(d,upTo){
-    upTo=upTo||LAST; if(upTo>=5) cfgSync(d);
+    upTo=upTo||LAST; if(reach(5,upTo)) cfgSync(d);
     var c=collect(upTo,d,true), dream=dreamText(c.answers), perc=minutes(), valaszok=answeredCount(d);
-    var answers=Object.assign({},c.answers,{konyha:upTo>=5?dream.text:'',ido:perc+' perc',valaszok:String(valaszok)});
-    if(upTo<LAST) answers.befejezes='Korán befejezte: „'+STEP_NAMES[upTo-1]+'” szakasz után';
+    var answers=Object.assign({},c.answers,{konyha:reach(5,upTo)?dream.text:'',ido:perc+' perc',valaszok:String(valaszok)});
+    if(PRIVAT){ delete answers.konyha; delete answers.ido; delete answers.valaszok; }
     lastD=d;
     var meta={perc:perc,valaszok:valaszok,auto:c.auto,hp:(f.elements.website&&f.elements.website.value)||'',fotok:photoCount()};
     nextBtn.disabled=true; backBtn.disabled=true; nextBtn.textContent='Küldés…';
-    send({action:'submit',sid:SID,test:TEST,step:upTo,answers:answers,meta:meta}).then(function(r){
+    if(PRIVAT){
+      send({action:'priv_submit',sid:SID,test:TEST,code:PCODE,step:7,answers:answers,meta:meta}).then(function(){
+        uploadPhotos(); showPrivDone();
+      },function(r){
+        nextBtn.disabled=false; backBtn.disabled=false; nextBtn.textContent='Beküldöm';
+        errBox.hidden=false; errBox.textContent=r&&r.error==='code'?'A kód érvénytelen vagy lejárt. Kérjük, írjon nekünk.':FAIL;
+      });
+      return;
+    }
+    send({action:'submit',sid:SID,test:TEST,step:7,answers:answers,meta:meta}).then(function(r){
       IGID=(r&&r.id)||''; showResult(c.answers,dream,meta,(r&&r.calc)||null,!!(r&&r.fast)); uploadPhotos();
     },function(r){
-      nextBtn.disabled=false; backBtn.disabled=false; nextBtn.textContent='Beküldöm';
+      nextBtn.disabled=false; backBtn.disabled=false; nextBtn.textContent='Megmutatom az árat';
       if(r&&r.error==='already'){ go(1); showAlready(true); return; }
       errBox.hidden=false; errBox.textContent=FAIL;
     });
+  }
+  function showPrivDone(){
+    f.hidden=true; $('prog').hidden=true;
+    $('donetext').textContent=(IGID?'Azonosító: '+IGID+'. ':'')+'Megkaptuk a részleteket, köszönjük! Átnézzük, és hamarosan jelentkezünk.';
+    var dn=$('done'); dn.hidden=false; toTop(dn); try{ dn.focus({preventScroll:true}); }catch(e){}
   }
 
   function nw(s){ return '<span class="nw">'+s+'</span>'; }
@@ -2333,39 +2419,27 @@ dl.answers dd{white-space:pre-line}
     $('stat').textContent=meta.perc+' perc alatt '+meta.valaszok+' kérdésre válaszolt. Köszönjük, hogy ilyen részletesen leírta!';
     $('idline').textContent=IGID?'Az igényfelmérő azonosítója: '+IGID:''; $('idline').hidden=!IGID;
     var b=calc&&calc.band, net=calc?!!calc.net:a.ugyfel==='Cég', rows='', basis=net?'nettó, + '+Math.round(VAT*100)+'% ÁFA':'bruttó';
-    var demo=a.bontas==='Igen'||a.bontas==='Nem tudom', lvl='';
+    var demo=a.bontas==='Igen'||a.bontas==='Nem tudom';
     if(calc&&!fast){
       if(b){
-        var e=calc.extras||{};
-        rows+='<tr><th>Bútor – az Ön konyhája'+(calc.tier?', '+esc(calc.tier)+' szint':'')+'<small>tájékoztató ársáv, '+basis+'</small></th><td>'+band(calc.furniture)+'</td></tr>';
-        if(calc.tier) lvl='A válaszai alapján a konyhája '+art(calc.tier)+' '+calc.tier+' szintnek felel meg'+(calc.selected&&calc.selected!==calc.tier?' (Ön '+art(calc.selected)+' '+calc.selected+' szintet választotta)':'')+'.';
-        else if(calc.tiers) lvl=calc.selected?'Mivel több kérdésnél nem adott meg választ, a konyháját nem soroltuk szinthez; a három szint ársávját összehasonlításképp mutatjuk.':'Mivel a szintet nem választotta, a konyháját nem soroltuk szinthez; a három szint ársávját összehasonlításképp mutatjuk.';
-        if(calc.tiers&&calc.tiers.length){
-          rows+='<tr class="tier"><th colspan="2">Összehasonlításképp ugyanez a konyha a három szinten (csak a bútor):</th></tr>';
-          calc.tiers.forEach(function(t){ rows+='<tr class="tier'+(t.name===calc.tier?' own':'')+'"><th>'+esc(t.name)+'</th><td>'+band(t)+'</td></tr>'; });
-        }
-        var exl=['szállítás']; if(e.parking>0) exl.push('parkolás (becsült)');
-        rows+='<tr class="apart"><th>Járulékos költségek<small>'+esc(exl.join(', '))+'</small></th><td>'+nw(ft((e.delivery||0)+(e.trip||0)+(e.parking||0)))+'</td></tr>';
-        rows+='<tr class="main apart"><th>Összesen<small>tájékoztató ársáv, '+basis+'</small></th><td>'+band(b)+'</td></tr>';
+        var sh=calc.shipping||{}, exl=['szállítás','helyszíni kiszállás'+(sh.days?' ('+sh.days+' nap)':'')]; if(sh.parking>0) exl.push('parkolás (becsült)');
+        rows+='<tr class="main"><th>Tájékoztató ár<small>'+basis+'</small></th><td>'+band(b)+'</td></tr>';
+        if(sh.total>0) rows+='<tr class="apart"><th>Szállítás és kiszállás<small>külön számoljuk: '+esc(exl.join(', '))+'</small></th><td>'+nw(ft(sh.total))+'</td></tr>';
       } else rows+='<tr class="main"><th>Konyha<small>'+basis+'</small></th><td><small>a tervezés után</small></td></tr>';
-      rows+='<tr class="apart"><th>Tervezési díj<small>'+basis+'</small></th><td>'+nw(ft(calc.design)+'-tól')+'</td></tr>';
-      if(demo) rows+='<tr class="apart"><th>Régi konyha bontása, elszállítása<small>'+basis+', külön tétel, nem része a konyha árának</small></th><td>'+nw(ft(calc.demolition))+(a.bontas==='Nem tudom'?'<small>ha szükséges</small>':'')+'</td></tr>';
+      if(demo&&calc.demolition) rows+='<tr class="apart"><th>Régi konyha bontása, elszállítása<small>'+basis+', külön tétel, nem része a konyha árának</small></th><td>'+nw(ft(calc.demolition))+(a.bontas==='Nem tudom'?'<small>ha szükséges</small>':'')+'</td></tr>';
     }
     $('resrows').innerHTML=rows;
-    $('levelline').textContent=lvl; $('levelline').hidden=!lvl;
-    $('pricehead').hidden=!rows;
+    $('pricehead').hidden=!rows; $('pricehead').textContent='Tájékoztató árunk';
     var notes=[];
     if(fast) notes.push('Köszönjük, megkaptuk! Hamarosan átnézzük a válaszait, és jelentkezünk.');
     else {
-      if(b) notes.push('Ez nem árajánlat, hanem tájékoztató ár: nem számít ajánlattételnek, és a gépek árát nem tartalmazza.');
+      if(b) notes.push('A válaszai alapján ennyibe kerül nagyjából a konyhája. Az alsó érték egyszerűbb megoldásokkal számol, a felső kényelmesebbekkel, például több fiókkal vagy felnyíló ajtókkal. A végleges ár a tervezéskor dől el. A pontos méretek, a kiválasztott anyagok és színek, a gépek és a helyszín mind módosíthatják. Ahhoz viszont jó kiindulópont, hogy eldöntse, belevág-e. A szállítás és a helyszíni kiszállás díját külön számoljuk.');
       if(calc&&calc.advice) notes.push('Az ár a megbeszélendő tételek függvényében változhat.');
-      if(calc&&calc.ntNote) notes.push(calc.ntNote); else if(calc&&calc.unknown&&calc.ntNote===undefined) notes.push('Ahol nem tudta a választ, a drágább megoldással számoltunk; a tervezésnél pontosítjuk.');
       if(a.egyedi==='Igen') notes.push('Az egyedi elem ára a tervezés után derül ki.');
       if(/^Van/.test(a.ablak||'')) notes.push('Az ablak miatt a becslést a tervezéskor felülvizsgáljuk.');
-      if(calc&&calc.extras&&calc.extras.parkNoteExtra) notes.push(calc.extras.parkNoteExtra);
       if(a.parkolas==='Nincs közeli parkolási lehetőség') notes.push('A parkolást külön egyeztetjük.');
-      notes.push(b?'A pontos árajánlat a végső tervezés után készül.':'A konyha árát a tervezés után adjuk meg.');
-      notes.push('Megrendelés esetén a gyártás előtt mindenképpen helyszíni felmérést végzünk, és egyeztetjük Önnel az elkészült terveinket, egy Önnel előre egyeztetett időpontban.');
+      if(!b) notes.push('A konyha árát a tervezés után adjuk meg.');
+      notes.push('Ez nem árajánlat: a pontos árajánlat a tervezés után készül.');
     }
     $('notes').textContent=notes.join(' ');
     $('keretbox').hidden=fast;
@@ -2375,49 +2449,9 @@ dl.answers dd{white-space:pre-line}
     try{ r.focus({preventScroll:true}); }catch(e){}
   }
 
-  // ===== Mentés és kilépés =====
-  var seModal=$('semodal');
-  function seOpen(){
-    var d=readAll(); clearErrs();
-    if(cur===1){ var e1=validate(1,d); if(e1.length){ showErrs(e1); return; } }
-    if(cur>=1) saveSection(cur,d);
-    $('se_err').hidden=true; $('se_gdprtext').hidden=true;
-    $('se_finish_sub').textContent=cur===1?'Rendben, köszönjük az érdeklődését. Ha meggondolja magát, az e-mailben küldött linkkel bármikor folytathatja.':'Elküldjük, amit eddig megadott, és megkapja a tájékoztató árat. Ahol nem válaszolt, ott szélesebb lesz az ársáv.';
-    seModal.hidden=false; try{ $('se_t').focus(); }catch(x){}
-  }
-  function seClose(){ seModal.hidden=true; }
-  function seBusy(on){ $('se_later').disabled=$('se_finish').disabled=!!on; }
-  function seErr(t){ var e=$('se_err'); e.hidden=false; e.textContent=t; }
-  $('saveexit').addEventListener('click',seOpen);
-  $('se_cancel').addEventListener('click',seClose);
-  seModal.addEventListener('click',function(e){ if(e.target===seModal) seClose(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!seModal.hidden) seClose(); });
-  $('se_gdprlink').addEventListener('click',function(){ var t=$('se_gdprtext'), src=f.querySelector('[data-step="7"] details.note'); if(src&&!t.innerHTML) t.innerHTML=[].slice.call(src.querySelectorAll('p')).map(function(p){return p.outerHTML;}).join(''); t.hidden=!t.hidden; });
-  function sendLink(d,done){
-    var c=collect(cur,d,true);
-    seBusy(true);
-    send({action:'resume_link',sid:SID,test:TEST,step:cur,answers:Object.assign({},c.answers,{szolitas:d.szolitas,email:d.email}),meta:{perc:minutes(),valaszok:answeredCount(d),auto:c.auto}}).then(function(){
-      seBusy(false); done();
-    },function(r){ seBusy(false); seErr(r&&r.error==='submitted'?'Ezt az igényfelmérőt már beküldte.':r&&r.error==='rate'?'Már többször kért linket; kérjük, nézze meg a leveleit.':FAIL); });
-  }
-  function showSaved(email,txt){
-    seClose(); f.hidden=true; $('prog').hidden=true; $('result').hidden=true;
-    $('donetext').textContent=MODE==='preview'?'Előnézet: semmi nem mentődött, e-mail sem ment ki.':txt;
-    var dn=$('done'); dn.hidden=false; toTop(dn); try{ dn.focus({preventScroll:true}); }catch(e){}
-  }
-  $('se_later').addEventListener('click',function(){
-    if(!$('se_gdpr').checked){ seErr('Kérjük, jelölje be, hogy tudomásul vette az adatkezelési tájékoztatót.'); return; }
-    var d=readAll();
-    sendLink(d,function(){ showSaved(d.email,'Elküldtük a folytatási linket ide: '+d.email+'. A linkkel 30 napig ott folytathatja, ahol abbahagyta.'); });
-  });
-  $('se_finish').addEventListener('click',function(){
-    if(!$('se_gdpr').checked){ seErr('Kérjük, jelölje be, hogy tudomásul vette az adatkezelési tájékoztatót.'); return; }
-    var d=readAll();
-    if(cur===1){ sendLink(d,function(){ showSaved(d.email,'Rendben, köszönjük az érdeklődését. Ha meggondolja magát, az e-mailben küldött linkkel ('+d.email+') bármikor folytathatja.'); }); return; }
-    seClose(); submit(d,cur);
-  });
   // A folytatási link: a mentett válaszok visszatöltése, és ugrás oda, ahol abbahagyta
   function restore(a){
+    if(PRIVAT&&a) { a=Object.assign({},a); delete a.reszletesseg; }
     function setV(k,v){
       var q=Q[k]; if(!q||v==null||v==='') return;
       if(q.m){ var l=String(v).split(/;\s*/); [].forEach.call(f.querySelectorAll('input[name="'+k+'"]'),function(i){ i.checked=l.indexOf(i.value)>=0; }); return; }
@@ -2434,7 +2468,7 @@ dl.answers dd{white-space:pre-line}
     if((m=/^Egyedi: (\d+)/.exec(x.munkalap_mely||''))){ x.munkalap_mely='Egyedi'; x.munkalap_mely_cm=m[1]; }
     if((m=/^Van: (.*)$/.exec(x.ablak||''))){ x.ablak='Van'; var pr=m[1].split(', '), sz=pr.filter(function(p){return /cm széles$/.test(p);})[0]; x.ablak_szel=sz?String(parseInt(sz,10)):''; x.ablak_fal=pr.filter(function(p){return !/cm széles$/.test(p);}).join('; '); }
     if((m=/^Egyéni: (\d+) × (\d+)/.exec(x.sziget_meret||''))){ x.sziget_meret='Egyéni méret'; x.sziget_sz=m[1]; x.sziget_m=m[2]; }
-    if((m=/^Igen, (\d*) fő, (.*)$/.exec(x.sziget_ules||''))){ x.sziget_ules='Igen'; x.sziget_fo=m[1]; }
+    if((m=/^Igen, (?:(\d+) fő, )?(.*)$/.exec(x.sziget_ules||''))){ x.sziget_ules='Igen'; x.sziget_fo=m[1]||''; x.sziget_oldal=m[2].charAt(0).toUpperCase()+m[2].slice(1); }
     if((m=/^Vegyes: alul (.*), felül (.*)$/.exec(x.nyitas||''))){ x.nyitas='Vegyes'; }
     if((m=/^Nincs lábazat, láb: (.*)$/.exec(x.labazat||''))){ x.labazat_kell='Nem kell'; var lb={'fekete fém':'Fekete fém','szálcsiszolt fém':'Szálcsiszolt fém','fa':'Fa'}[m[1]]; if(lb) x.labak=lb; delete x.labazat; }
     else if(x.labazat){ x.labazat_kell='Kell'; if(/^10 cm/.test(x.labazat)) x.labazat=''; }
@@ -2446,22 +2480,22 @@ dl.answers dd{white-space:pre-line}
     ['front','front_up','pult','hatlap'].forEach(function(p){ var v=x[p+'_szin']; if(!v) return; var first=v.split(', ')[0], r=f.querySelector('input[name="'+p+'_arny"][value="'+first.replace(/"/g,'')+'"]'); if(r){ r.checked=true; v=v.split(', ').slice(1).join(', '); } if(f.elements[p+'_szin']) f.elements[p+'_szin'].value=v; });
     // a rajzon módosított kiosztás és a helyszínjelek
     var lj=null; try{ lj=x.elrendezes?JSON.parse(x.elrendezes):null; }catch(e){ lj=null; }
-    var d=readAll(); if(d.reszletesseg){ cfgSync(d);
+    var d=readAll(); if(!PRIVAT&&d.reszletesseg){ cfgSync(d);
       if(lj&&Array.isArray(lj.w)&&lj.w.length===KS.walls.length){ KS.walls.forEach(function(w,i){ var src=lj.w[i]; if(src&&Array.isArray(src.m)) w.mods=src.m.map(function(mm){ var o={t:mm[0],cm:+mm[1]}; if(mm[2]) o.low=mm[2]; if(mm[3]) o.up=mm[3]; if(mm[4]) o.top=mm[4]; if(mm[0]==='sarok') o.side=i===0&&src.l==='sarok'&&mm===src.m[0]?'left':'right'; return o; }); }); KS.edited=!!lj.e; }
       if(lj&&lj.s) KS.site={A:lj.s.A||[],B:lj.s.B||[],C:lj.s.C||[]}; }
     sync();
   }
-  function resumeStart(){
-    if(!RESUME) return;
-    var n=$('resumenote'); n.hidden=false; n.textContent='A mentett igényfelmérő betöltése…';
-    send({action:'resume',sid:uuid(),test:TEST,token:RESUME}).then(function(r){
-      SID=r.sid; T.start=T.last=Date.now(); restore(r.answers||{});
-      n.hidden=true; go(Math.max(1,Math.min(LAST,r.step||1)));   // oda, ahol abbahagyta
-    },function(r){
-      n.textContent=r&&r.error==='submitted'?'Ezt az igényfelmérőt már beküldte. A beküldött válaszait lent, az ügyfélkapuban nézheti meg.':r&&r.error==='expired'?'A folytatási link lejárt (30 napig érvényes). Kérjük, kezdje újra.':'A folytatási link nem érvényes. Kérjük, kezdje újra.';
-    });
+  function qualAnswers(){
+    var m=[].slice.call(document.querySelectorAll('input[name="masik_ajanlat"]:checked')).map(function(i){return i.value;}).join('; ');
+    var s=document.querySelector('input[name="sajat_ingatlan"]:checked');
+    return {masik_ajanlat:m,sajat_ingatlan:s?s.value:'',keret:selectedKeret(),keret_osszeg:String($('keret_osszeg').value||'').trim().slice(0,40)};
   }
-
+  // a minősítő válaszokat a „Küldöm” nélkül is mentjük (aki itt bezárja a lapot, annak is megvan)
+  var qualTimer=0;
+  $('result').addEventListener('change',function(e){
+    if(!e.target.closest('#qualbox,#keretbox')) return;
+    clearTimeout(qualTimer); qualTimer=setTimeout(function(){ if(SID&&!PRIVAT) send({action:'qualify',sid:SID,test:TEST,answers:qualAnswers()}).catch(noop); },800);
+  });
   function selectedKeret(){ var i=document.querySelector('input[name="keret"]:checked'); return i&&!$('keretopts').hidden?i.value:''; }
   $('reopensend').addEventListener('click',function(){
     var b=$('reopensend'), m=$('reopenmsg'), d=readAll(), why=String($('reopen_ok').value||'').trim();
@@ -2475,16 +2509,17 @@ dl.answers dd{white-space:pre-line}
   function selectedNext(){ var i=document.querySelector('input[name="kovetkezo"]:checked'); return i?i.value:''; }
   $('nextchoices').addEventListener('change',function(){
     var v=selectedNext();
-    $('whenbox').hidden=!(v&&v!=='Csak tájékozódik');
+    $('whenbox').hidden=!(v&&v!=='Csak tájékozódik'); $('phonebox').hidden=(v!=='Kérek visszahívást');
     $('nexterr').hidden=true;
     sync();
   });
   $('nextsend').addEventListener('click',function(){
     var v=selectedNext(), btn=$('nextsend'), er=$('nexterr');
     if(!v){ er.hidden=false; er.textContent='Kérjük, válasszon egyet.'; return; }
-    var when=$('whenbox').hidden?'':$('vissza_mikor').value;
+    var when=$('whenbox').hidden?'':$('vissza_mikor').value, tel=String($('vissza_tel').value||'').trim();
+    if(v==='Kérek visszahívást'&&tel.replace(/\D/g,'').length<9){ er.hidden=false; er.textContent='Kérjük, adja meg a telefonszámot, amelyen hívhatjuk.'; return; }
     btn.disabled=true; btn.textContent='Küldés…';
-    send({action:'next',sid:SID,test:TEST,step:LAST+1,answers:{kovetkezo:v,vissza_mikor:when,keret:selectedKeret(),keret_osszeg:String($('keret_osszeg').value||'').trim().slice(0,40)},meta:{perc:minutes()}}).then(function(){
+    send({action:'next',sid:SID,test:TEST,step:8,answers:Object.assign({kovetkezo:v,vissza_mikor:when,keret:selectedKeret(),keret_osszeg:String($('keret_osszeg').value||'').trim().slice(0,40)},qualAnswers(),v==='Kérek visszahívást'?{tel:tel}:{}),meta:{perc:minutes()}}).then(function(){
       showDone(v);
     },function(){
       btn.disabled=false; btn.textContent='Elküldöm';
@@ -2494,7 +2529,7 @@ dl.answers dd{white-space:pre-line}
   function showDone(v){
     var email=(lastD&&lastD.email)||'';
     var t={'Tervezés':'Hamarosan hívjuk, és egyeztetjük a tervezést.','Kérek visszahívást':'Hamarosan hívjuk a megadott számon.','Csak tájékozódik':'Ha később döntene, keressen minket bátran.'}[v]||'';
-    var txt=(IGID?'Azonosító: '+IGID+'. ':'')+(email?'Visszaigazolást küldtünk ide: '+email+'. ':'')+t;
+    var txt=(IGID?'Azonosító: '+IGID+'. ':'')+'Az összefoglalót elküldtük e-mailben'+(email?' ('+email+')':'')+'. Ott további információkat is talál a konyhájáról. '+t;
     if(MODE==='preview') txt='Előnézet: semmi nem mentődött, e-mail sem ment ki. '+t;
     $('donetext').textContent=txt;
     $('result').hidden=true; var dn=$('done'); dn.hidden=false;
@@ -2605,8 +2640,7 @@ dl.answers dd{white-space:pre-line}
     var rows='';
     if(a.butor) rows+='<tr><th>Bútor</th><td>'+esc(a.butor)+'</td></tr>';
     if(a.jarulekos) rows+='<tr><th>Járulékos költségek</th><td><small>'+esc(a.jarulekos)+'</small></td></tr>';
-    if(a.arsav) rows+='<tr class="main"><th>Összesen<small>tájékoztató ársáv</small></th><td>'+esc(a.arsav)+'</td></tr>';
-    if(a.tervezes) rows+='<tr class="apart"><th>Tervezési díj</th><td>'+esc(a.tervezes)+'</td></tr>';
+    if(a.arsav) rows+='<tr class="main"><th>Tájékoztató ársáv</th><td>'+esc(a.arsav)+'</td></tr>';
     if(a.bontasdij) rows+='<tr class="apart"><th>Bontás (külön tétel)</th><td>'+esc(a.bontasdij)+'</td></tr>';
     $('pt_price').innerHTML=rows;
     var gs={}; (v.groups||[]).forEach(function(g){ gs[g[1]]=g[0]; });
@@ -2614,8 +2648,7 @@ dl.answers dd{white-space:pre-line}
     ptScreen('pt_view');
   }
 
-  go(0);
-  resumeStart();
+  go(PRIVAT?9:0);
 })();
 </script>
 </body>
