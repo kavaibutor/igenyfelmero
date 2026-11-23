@@ -345,11 +345,10 @@ dl.answers dd{white-space:pre-line}
         </ol>
       </div>
       <p class="sub">A „kötelező” jelölésű kérdésekre kérünk választ. A többit hagyja üresen, ha még nem tudja, azt később együtt tisztázzuk.</p>
-            <fieldset class="q" data-q="reszletesseg"><legend class="qt">Mennyire részletesen adná meg? <span class="sub">Közben bármikor válthat.</span></legend>
+            <fieldset class="q" data-q="reszletesseg"><legend class="qt">Mennyire részletesen adná meg?</legend>
         <div class="choice">
           <label class="opt"><input type="radio" name="reszletesseg" value="Gyorsan, nagyságrendileg"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M8 9l4-2 3 3 3 1M12 7l-2 6 4 3-1 5M10 13l-3 2-3-1"/></svg><span><strong>Gyorsan</strong><small>Csak a fő kérdések. Ezen az úton nincs rajz, a részleteket a tervezéskor beszéljük meg.</small><small class="cnt" data-cnt="q"></small></span></label>
           <label class="opt"><input type="radio" name="reszletesseg" value="Pontosan, rajzon"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l7-7M15.5 5h3.5v3.5"/></svg><span><strong>Pontosan</strong><small>Minden kérdés, és a rajzon szekrényenként beállíthatja, mi hova kerüljön és merre nyíljon.</small><small class="cnt" data-cnt="p"></small></span></label>
-          <label class="opt"><input type="radio" name="reszletesseg" value="Még nem tudom"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.5c-2.5-1.3-4-3.8-4-6.5a7 7 0 0 1 14 0c0 1.2-.3 2.2-.8 3.1l1.3 2.4-2 .5v2a1 1 0 0 1-1 1H15v1"/><path d="M10.5 9.2a1.8 1.8 0 1 1 2.4 1.7c-.6.2-.9.6-.9 1.2M12 14.3v.2"/></svg><span><strong>Még nem tudom</strong><small>Próbálja ki a rajzon: koppintson a szekrényekre, nézze meg, mi hogyan mutat. Ha sok, bármikor átválthat gyorsra.</small><small class="cnt" data-cnt="n"></small></span></label>
         </div>
         <p class="sub" id="krestart" hidden>Ha az alakot, a falhosszt, a tornyot vagy az alsó szekrényeket módosítja, a kiosztás ezekből a válaszokból újraindul, és a rajzon tett módosítások elvesznek.</p>
       </fieldset>
@@ -410,12 +409,6 @@ dl.answers dd{white-space:pre-line}
         </div>
       </fieldset>
       <label class="q" data-q="zavar_egyeb"><span class="qt">Mi más zavarja?</span><input name="zavar_egyeb" maxlength="300"></label>
-            <label class="q" data-q="prio_fo"><span class="qt">Mi a legfontosabb az új konyhánál?</span>
-        <select name="prio_fo"><option value="">Válasszon…</option><option>Gyorsan meglegyen</option><option>Olcsó legyen</option><option>Szép legyen</option><option>Funkcionális legyen</option><option>Tartós, strapabíró legyen</option><option>Különleges, egyedi megoldások legyenek</option></select>
-      </label>
-      <label class="q" data-q="prio_nem"><span class="qt">Mi számít a legkevésbé?</span>
-        <select name="prio_nem"><option value="">Válasszon…</option><option>A gyorsaság</option><option>Az ár</option><option>A külső</option><option>A funkció</option><option>A tartósság</option><option>Az egyediség</option><option>Mindegyik számít</option></select>
-      </label>
       <fieldset class="q" data-q="mikor"><legend class="qt">Melyik hónapra szeretné, hogy kész legyen az új konyha?</legend>
         <p class="yr">2027</p>
         <div class="chips months"><label class="chip"><input type="radio" name="mikor" value="2027. január"><span>Január</span></label><label class="chip"><input type="radio" name="mikor" value="2027. február"><span>Február</span></label><label class="chip"><input type="radio" name="mikor" value="2027. március"><span>Március</span></label><label class="chip"><input type="radio" name="mikor" value="2027. április"><span>Április</span></label><label class="chip"><input type="radio" name="mikor" value="2027. május"><span>Május</span></label><label class="chip"><input type="radio" name="mikor" value="2027. június"><span>Június</span></label><label class="chip"><input type="radio" name="mikor" value="2027. július"><span>Július</span></label><label class="chip"><input type="radio" name="mikor" value="2027. augusztus"><span>Augusztus</span></label><label class="chip"><input type="radio" name="mikor" value="2027. szeptember"><span>Szeptember</span></label><label class="chip"><input type="radio" name="mikor" value="2027. október"><span>Október</span></label><label class="chip"><input type="radio" name="mikor" value="2027. november"><span>November</span></label><label class="chip"><input type="radio" name="mikor" value="2027. december"><span>December</span></label></div>
@@ -1186,7 +1179,6 @@ dl.answers dd{white-space:pre-line}
   // d = részletkérdés a 6. szakaszban: gyors úton csak akkor látszik, ha már válaszolt rá
   var Q={
     szolitas:{s:1,r:1}, email:{s:1,r:1}, irsz:{s:1,r:1}, telepules:{s:1,r:1},
-    prio_fo:{s:2,r:1}, prio_nem:{s:2,r:1},
     zavar:{s:2,r:1,m:1}, zavar_egyeb:{s:2,r:1,show:function(d){return has(d.zavar,'Egyéb');}},
     mikor:{s:2},
     ingatlan:{s:3,r:1}, lift:{s:3,r:1}, emelet:{s:3,r:1,show:function(d){return d.lift==='Emelet, nincs lift';}},
@@ -1264,7 +1256,7 @@ dl.answers dd{white-space:pre-line}
   var NOCOUNT=/(_szin|_arny|_cm|_megj|_mi|_egyeb|_leiras|foto)$|^(m([2-9]|1[0-3])|tudomas|gdpr|nyitas_vegyes|forras_info|megj|visszajelzes|kiallasok|reszletesseg)$/;
   function qCount(quick){ var lo=0, hi=0; for(var k in Q){ var q=Q[k]; if(q.s<5||(q.s===5&&!q.p)||NOCOUNT.test(k)||NOSAVE[k]) continue; if(quick&&q.d) continue; hi++; if(!q.show) lo++; } return lo+'–'+hi+' kérdés'; }
   (function(){ var qq=qCount(true), pp=qCount(false);
-    [].forEach.call(f.querySelectorAll('[data-cnt]'),function(el){ var c=el.getAttribute('data-cnt'); el.textContent=c==='q'?qq:c==='p'?pp+', és a rajzon szekrényenként is állíthat':pp+', de bármikor válthat'; }); })();
+    [].forEach.call(f.querySelectorAll('[data-cnt]'),function(el){ var c=el.getAttribute('data-cnt'); el.textContent=c==='q'?qq:pp+', és a rajzon szekrényenként is állíthat'; }); })();
   function isShown(k,d){ var q=Q[k]; if(PRIVAT) return !q.show||!!q.show(d); if(q.p&&k!=='reszletesseg'&&!d.reszletesseg) return false; if(q.d&&!isPrecise(d)&&isEmpty(d[k])) return false; return !q.show||!!q.show(d); }
   function isReq(k,d){ var q=Q[k]; return typeof q.r==='function'?!!q.r(d):!!q.r; }
   function isEmpty(v){ return Array.isArray(v)?v.length===0:!v; }
