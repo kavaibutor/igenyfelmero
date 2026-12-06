@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /folytatas
+Sitemap: https://www.kavaibutor.hu/sitemap.xml
