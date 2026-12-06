@@ -1116,7 +1116,9 @@ dl.answers dd{white-space:pre-line}
   // ===== Beállítások =====
   // Ha a lap nem az Apps Scriptből fut (pl. Google Sites beágyazási kód vagy külön tárhely),
   // ide kell beírni a webalkalmazás …/exec címét.
-  var API_URL='https://script.google.com/macros/s/AKfycbwfoR2eUKlQ-pNWAeW1QBKNI4Ont7lauovWO8NcNynlkMWENnDaR4ONkSVFbCoczCPoyg/exec';
+  var API_URL='';
+  // GitHub Pages: ha nem az Apps Scriptből fut és nem helyi fájlként, a szkript webalkalmazásának küld
+  if(!(typeof google!=='undefined'&&google.script&&google.script.run)&&location.protocol!=='file:') API_URL='https://script.google.com/macros/s/AKfycbwfoR2eUKlQ-pNWAeW1QBKNI4Ont7lauovWO8NcNynlkMWENnDaR4ONkSVFbCoczCPoyg/exec';
   var PRIVAT=!!window.IGF_PRIVAT, PCODE='';   // a rejtett privát oldal (kavaibutor.hu/folytatas) betöltője állítja be
   var CONTACT={email:'ajanlat@kavaibutor.hu'};
   var FAIL='Most nem sikerült elküldeni. Kérjük, próbálja újra később.';
