@@ -2521,7 +2521,7 @@ dl.answers dd{white-space:pre-line}
     var demo=a.bontas==='Igen'||a.bontas==='Nem tudom';
     if(calc&&!fast){
       if(b){
-        var sh=calc.shipping||{}, exl=['szállítás','helyszíni kiszállás']; if(sh.parking>0) exl.push('parkolás (becsült)');
+        var sh=calc.shipping||{}, exl=['szállítás','helyszíni kiszállás','parkolás, ha van'];
         rows+='<tr class="main"><th>Tájékoztató ár<small>'+basis+'</small></th><td>'+band(b)+'</td></tr>';
         if(sh.total>0) rows+='<tr class="apart"><th>Szállítás és kiszállás<small>külön számoljuk: '+esc(exl.join(', '))+'</small></th><td>'+nw(ft(sh.total))+'</td></tr>';
       } else rows+='<tr class="main"><th>Konyha<small>'+basis+'</small></th><td><small>a tervezés után</small></td></tr>';
