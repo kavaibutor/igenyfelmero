@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D próba – Kávai Bútor</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<style>
+  html,body{margin:0;height:100%;background:#1b1a1b;color:#e7e9ec;font-family:Archivo,Helvetica,Arial,sans-serif;overflow:hidden}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .bar{position:fixed;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;box-sizing:border-box;pointer-events:none}
+  .top{top:0;justify-content:space-between;background:linear-gradient(#1b1a1bee,#1b1a1b00)}
+  .bottom{bottom:0;background:linear-gradient(#1b1a1b00,#1b1a1bee);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .bar>*{pointer-events:auto}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a2a2a6}
+  .hint{font-size:13px;color:#a2a2a6;width:100%}
+  .sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sw button{width:44px;height:44px;border-radius:2px;border:2px solid #3a3a3c;cursor:pointer;padding:0}
+  .sw button[aria-pressed="true"]{border-color:#e7e9ec}
+  .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a2a2a6;margin-right:4px}
+  .btn{background:transparent;color:#e7e9ec;border:1px solid #e7e9ec;border-radius:2px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;min-height:44px;cursor:pointer}
+  #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Forgatható 3D konyhavázlat"></canvas>
+
+<div class="bar top">
+  <a href="/" style="line-height:0"><img src="img/logo-feher.png" alt="Kávai Bútor" style="height:40px;width:auto"></a>
+  <span class="tag">Látványvázlat, nem terv</span>
+</div>
+
+<div class="bar bottom">
+  <div class="hint">Húzással forgatod, két ujjal vagy görgővel nagyítasz. Koppints egy ajtóra vagy fiókra, és kinyílik.</div>
+  <div class="sw" id="sw"><span class="lbl">Front</span></div>
+  <button class="btn" id="all">Mind nyit / zár</button>
+</div>
+
+<div id="err">A 3D nézet ezen az eszközön nem tölthető be (a böngésző nem támogatja a WebGL-t).</div>
+
+<script type="importmap">
+{ "imports": { "three": "./3d/vendor/three.module.min.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './3d/vendor/OrbitControls.js';
+
+/* ===== A konyha adatai (méter). Ez a lista lesz később a konfigurátor kimenete. ===== */
+const KONYHA = {
+  labazat: 0.10, korpuszM: 0.72, korpuszMely: 0.56, munkalapV: 0.038, munkalapMely: 0.60,
+  felsoAlja: 1.45, felsoM: 0.72, felsoMely: 0.33,
+  also: [
+    { tipus: 'fiok',     sz: 0.60, fiokok: 3, fozolap: true },
+    { tipus: 'ajto',     sz: 0.60, ajtok: 2 },
+    { tipus: 'mosogato', sz: 0.80, ajtok: 2 },
+    { tipus: 'ajto',     sz: 0.45, ajtok: 1, zsanér: 'J' }
+  ],
+  felso: [
+    { sz: 0.60, ajtok: 2 },
+    { sz: 0.60, ajtok: 2 },
+    { sz: 0.80, ajtok: 2 },
+    { sz: 0.45, ajtok: 1, zsanér: 'J' }
+  ]
+};
+const FRONT_SZINEK = [
+  { nev: 'Fehér matt',  hex: '#ecebe6' },
+  { nev: 'Antracit',    hex: '#3b3d40' },
+  { nev: 'Zsályazöld',  hex: '#7d8b74' },
+  { nev: 'Tölgy (közelítés)', hex: '#b08a5a' }
+];
+const LAP = 0.018, HEZAG = 0.003;
+
+/* ===== Alap jelenet ===== */
+const canvas = document.getElementById('c');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { document.getElementById('err').style.display = 'flex'; throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#1b1a1b');
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 50);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.minDistance = 1.2; controls.maxDistance = 7;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.enablePan = false;
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#3a3a3c', 1.2));
+const nap = new THREE.DirectionalLight('#ffffff', 1.6);
+nap.position.set(2.5, 4, 3); nap.castShadow = true;
+nap.shadow.mapSize.set(1024, 1024);
+Object.assign(nap.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
+scene.add(nap);
+
+/* ===== Anyagok ===== */
+const M = {
+  front:   new THREE.MeshStandardMaterial({ color: FRONT_SZINEK[0].hex, roughness: 0.6 }),
+  korpusz: new THREE.MeshStandardMaterial({ color: '#d9d9d6', roughness: 0.8 }),
+  belso:   new THREE.MeshStandardMaterial({ color: '#bdbdb9', roughness: 0.9 }),
+  munkalap:new THREE.MeshStandardMaterial({ color: '#8f7c66', roughness: 0.5 }),
+  labazat: new THREE.MeshStandardMaterial({ color: '#2a2a2b', roughness: 0.7 }),
+  fogantyu:new THREE.MeshStandardMaterial({ color: '#1e1e1f', roughness: 0.3, metalness: 0.6 }),
+  fal:     new THREE.MeshStandardMaterial({ color: '#cfcfcb', roughness: 1 }),
+  padlo:   new THREE.MeshStandardMaterial({ color: '#6e655c', roughness: 0.9 }),
+  fekete:  new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.4 }),
+  acel:    new THREE.MeshStandardMaterial({ color: '#c9cbce', roughness: 0.35, metalness: 0.3 })
+};
+
+function doboz(w, h, d, anyag, x, y, z, szulo) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), anyag);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  (szulo || scene).add(m); return m;
+}
+
+/* ===== Üreges korpusz: oldalak, alj, tető, hátfal ===== */
+function korpusz(x0, y0, w, h, d, szulo) {
+  const t = LAP;
+  doboz(t, h, d, M.korpusz, x0 + t / 2, y0 + h / 2, d / 2, szulo);           // bal oldal
+  doboz(t, h, d, M.korpusz, x0 + w - t / 2, y0 + h / 2, d / 2, szulo);       // jobb oldal
+  doboz(w - 2 * t, t, d, M.korpusz, x0 + w / 2, y0 + t / 2, d / 2, szulo);   // alj
+  doboz(w - 2 * t, t, d, M.korpusz, x0 + w / 2, y0 + h - t / 2, d / 2, szulo); // tető
+  doboz(w - 2 * t, h - 2 * t, 0.008, M.belso, x0 + w / 2, y0 + h / 2, 0.004, szulo); // hátfal
+}
+
+/* ===== Mozgó elemek ===== */
+const mozgok = [];   // { obj, tipus:'ajto'|'fiok', nyitva, t, cel }
+function ajto(x0, y0, z, w, h, zsanérBal, szulo) {
+  // a forgáspont a zsanér oldalán van
+  const g = new THREE.Group();
+  g.position.set(zsanérBal ? x0 : x0 + w, y0, z);
+  szulo.add(g);
+  const lap = doboz(w, h, LAP, M.front, zsanérBal ? w / 2 : -w / 2, h / 2, LAP / 2, g);
+  doboz(0.012, Math.min(0.16, h * 0.4), 0.02, M.fogantyu,
+        zsanérBal ? w - 0.04 : -w + 0.04, h - Math.min(0.12, h * 0.3), LAP + 0.01, g);
+  const rec = { obj: g, tipus: 'ajto', irany: zsanérBal ? -1 : 1, nyitva: false, t: 0 };
+  lap.userData.mozgo = rec; g.children[1].userData.mozgo = rec;
+  mozgok.push(rec);
+}
+function fiok(x0, y0, z, w, h, mely, szulo) {
+  const g = new THREE.Group(); g.position.set(x0, y0, z); szulo.add(g);
+  const f = doboz(w, h, LAP, M.front, w / 2, h / 2, LAP / 2, g);
+  doboz(w * 0.5, 0.012, 0.02, M.fogantyu, w / 2, h - 0.05, LAP + 0.01, g);
+  // a fiók teste, hogy kihúzva látsszon
+  const test = doboz(w - 0.04, h * 0.7, mely * 0.85, M.korpusz, w / 2, h * 0.45, -mely * 0.85 / 2, g);
+  const rec = { obj: g, tipus: 'fiok', alapZ: z, mely: mely * 0.7, nyitva: false, t: 0 };
+  [f, test, g.children[1]].forEach(o => o.userData.mozgo = rec);
+  mozgok.push(rec);
+}
+
+/* ===== Építés az adatokból ===== */
+const K = KONYHA, konyha = new THREE.Group(); scene.add(konyha);
+const hossz = K.also.reduce((s, m) => s + m.sz, 0);
+const yKorpusz = K.labazat, yMunkalap = K.labazat + K.korpuszM;
+const zFront = K.korpuszMely;           // a korpusz eleje (a fal z=0-nál)
+
+// fal, padló
+doboz(hossz + 1.6, 2.6, 0.04, M.fal, hossz / 2, 1.3, -0.02);
+doboz(hossz + 1.6, 0.02, 3, M.padlo, hossz / 2, -0.01, 1.4).castShadow = false;
+
+let x = 0;
+for (const m of K.also) {
+  // korpusz és lábazat
+  korpusz(x + 0.001, yKorpusz, m.sz - 0.002, K.korpuszM, K.korpuszMely, konyha);
+  doboz(m.sz, K.labazat, 0.02, M.labazat, x + m.sz / 2, K.labazat / 2, zFront - 0.05, konyha);
+  const fh = K.korpuszM - 2 * HEZAG;
+  if (m.tipus === 'fiok') {
+    const n = m.fiokok, egy = (fh - (n - 1) * HEZAG) / n;
+    for (let i = 0; i < n; i++)
+      fiok(x + HEZAG, yKorpusz + HEZAG + i * (egy + HEZAG), zFront, m.sz - 2 * HEZAG, egy, K.korpuszMely, konyha);
+    if (m.fozolap) doboz(m.sz - 0.04, 0.006, 0.5, M.fekete, x + m.sz / 2, yMunkalap + K.munkalapV + 0.003, 0.3, konyha);
+  } else {
+    const n = m.ajtok, w = (m.sz - 2 * HEZAG - (n - 1) * HEZAG) / n;
+    for (let i = 0; i < n; i++) {
+      const bal = n === 2 ? i === 0 : m.zsanér !== 'J';
+      ajto(x + HEZAG + i * (w + HEZAG), yKorpusz + HEZAG, zFront, w, fh, bal, konyha);
+    }
+    if (m.tipus === 'mosogato') {
+      doboz(m.sz * 0.6, 0.012, 0.4, M.acel, x + m.sz / 2, yMunkalap + K.munkalapV + 0.002, 0.3, konyha);
+      const csap = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.28, 16), M.acel);
+      csap.position.set(x + m.sz / 2, yMunkalap + K.munkalapV + 0.14, 0.06); csap.castShadow = true; konyha.add(csap);
+      doboz(0.02, 0.02, 0.18, M.acel, x + m.sz / 2, yMunkalap + K.munkalapV + 0.27, 0.15, konyha);
+    }
+  }
+  x += m.sz;
+}
+// munkalap
+doboz(hossz, K.munkalapV, K.munkalapMely, M.munkalap, hossz / 2, yMunkalap + K.munkalapV / 2, K.munkalapMely / 2, konyha);
+
+// felső sor
+x = 0;
+for (const m of K.felso) {
+  korpusz(x + 0.001, K.felsoAlja, m.sz - 0.002, K.felsoM, K.felsoMely, konyha);
+  const n = m.ajtok, w = (m.sz - 2 * HEZAG - (n - 1) * HEZAG) / n, fh = K.felsoM - 2 * HEZAG;
+  for (let i = 0; i < n; i++) {
+    const bal = n === 2 ? i === 0 : m.zsanér !== 'J';
+    ajto(x + HEZAG + i * (w + HEZAG), K.felsoAlja + HEZAG, K.felsoMely, w, fh, bal, konyha);
+  }
+  x += m.sz;
+}
+// a felső ajtók fogantyúja alul legyen: a felső sor ajtóinál átrakjuk
+mozgok.filter(r => r.tipus === 'ajto' && r.obj.position.y >= K.felsoAlja).forEach(r => {
+  const fog = r.obj.children[1]; fog.position.y = 0.09;
+});
+
+/* ===== Kamera ===== */
+const kozep = new THREE.Vector3(hossz / 2, 1.1, 0.25);
+controls.target.copy(kozep);
+camera.position.set(hossz / 2 + 1.4, 1.6, 4.0);
+const kozelAllo = window.innerWidth < window.innerHeight;
+if (kozelAllo) camera.position.set(hossz / 2 + 0.9, 1.6, 6.4);
+
+/* ===== Koppintás: nyit/zár (húzás nem számít koppintásnak) ===== */
+const ray = new THREE.Raycaster(), p = new THREE.Vector2();
+let le = null;
+canvas.addEventListener('pointerdown', e => { le = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerup', e => {
+  if (!le || Math.hypot(e.clientX - le.x, e.clientY - le.y) > 6) return;
+  const r = canvas.getBoundingClientRect();
+  p.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(p, camera);
+  const hit = ray.intersectObjects(konyha.children, true).find(h => h.object.userData.mozgo);
+  if (hit) hit.object.userData.mozgo.nyitva = !hit.object.userData.mozgo.nyitva;
+});
+document.getElementById('all').addEventListener('click', () => {
+  const nyit = !mozgok.some(r => r.nyitva);
+  mozgok.forEach(r => r.nyitva = nyit);
+});
+
+/* ===== Színválasztó ===== */
+const sw = document.getElementById('sw');
+FRONT_SZINEK.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.style.background = s.hex; b.title = s.nev; b.setAttribute('aria-label', 'Front színe: ' + s.nev);
+  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.onclick = () => {
+    M.front.color.set(s.hex);
+    sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true');
+  };
+  sw.appendChild(b);
+});
+
+/* ===== Méretezés és animáció ===== */
+function meret() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < h ? 55 : 40;   // állított telefonon szélesebb látószög
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', meret); meret();
+
+const ora = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(ora.getDelta(), 0.05);
+  for (const r of mozgok) {
+    const cel = r.nyitva ? 1 : 0;
+    r.t += (cel - r.t) * Math.min(1, dt * 8);
+    if (r.tipus === 'ajto') r.obj.rotation.y = r.irany * r.t * (Math.PI * 0.55);
+    else r.obj.position.z = r.alapZ + r.t * r.mely;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+window.__3dkesz = true;
+</script>
+</body>
+</html>
