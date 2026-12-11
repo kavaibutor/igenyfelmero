@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QR-kód szórólapra – Kávai Bútor</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="stylesheet" href="fonts/archivo.css">
+<style>
+body{margin:0;background:#1b1a1b;color:#e7e9ec;font-family:Archivo,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:640px;padding:40px 20px 64px;margin:0 auto}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px}
+p{margin:0 0 16px;color:#c4c5c9}
+label{display:block;font-weight:700;margin:24px 0 8px}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;background:#29292a;color:#e7e9ec;border:1px solid #4a4a4d;border-radius:2px}
+.out{margin-top:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.qr{background:#fff;padding:16px;line-height:0}
+.qr svg{width:200px;height:200px}
+.url{font-size:15px;word-break:break-all;color:#e7e9ec}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;background:#e7e9ec;color:#1b1a1b;border:0;border-radius:2px;cursor:pointer;min-height:44px}
+button.sec{background:transparent;color:#e7e9ec;border:1px solid #e7e9ec}
+small{color:#a2a2a6}
+</style>
+</head>
+<body>
+<main>
+<h1>QR-kód szórólapra</h1>
+<p>Minden szórólap-csomag kapjon saját nevet (pl. a környék vagy az utca). A heti jelentés ezen a néven mutatja, honnan hányan jöttek.</p>
+<label for="nev">Hova kerülnek a szórólapok?</label>
+<input id="nev" placeholder="pl. Nyírpalota út" maxlength="40" autocomplete="off">
+<small>Ékezet és szóköz nélkül kerül a linkbe. Rövid név = kisebb, könnyebben olvasható QR-kód.</small>
+<div class="out" id="out" hidden>
+<div class="qr" id="qr"></div>
+<div style="flex:1;min-width:220px">
+<div class="url" id="url"></div>
+<div class="btns">
+<button id="svg" type="button">SVG letöltése</button>
+<button id="png" type="button" class="sec">PNG letöltése</button>
+</div>
+<p style="margin-top:16px"><small>Nyomtatás előtt próbáld ki a telefonoddal. A kódot a szórólap tervben a régi QR helyére kell tenni.</small></p>
+</div>
+</div>
+</main>
+<script src="vendor/qrcode-generator.js"></script>
+<script>
+(function(){
+  var nev=document.getElementById('nev'), out=document.getElementById('out'), box=document.getElementById('qr'), urlEl=document.getElementById('url');
+  var cur={svg:'',url:'',slug:'',qr:null};
+  function slug(s){
+    return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,24).replace(/-+$/,'');
+  }
+  function render(){
+    var s=slug(nev.value);
+    if(!s){ out.hidden=true; return; }
+    var url='https://www.kavaibutor.hu/?src=szorolap-'+s;
+    var q=qrcode(0,'M'); q.addData(url); q.make();
+    var n=q.getModuleCount(), d='';
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d+='M'+c+','+r+'h1v1h-1z';
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+    cur={svg:svg,url:url,slug:s,qr:q,n:n};
+    box.innerHTML=svg; urlEl.textContent=url; out.hidden=false;
+  }
+  function dl(name,href){ var a=document.createElement('a'); a.href=href; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+  document.getElementById('svg').onclick=function(){
+    dl('qr-szorolap-'+cur.slug+'.svg',URL.createObjectURL(new Blob([cur.svg],{type:'image/svg+xml'})));
+  };
+  document.getElementById('png').onclick=function(){
+    var n=cur.n, px=Math.ceil(1200/(n+4)), size=px*(n+4), cv=document.createElement('canvas'); cv.width=cv.height=size;
+    var g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,size,size); g.fillStyle='#000';
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(cur.qr.isDark(r,c)) g.fillRect((c+2)*px,(r+2)*px,px,px);
+    dl('qr-szorolap-'+cur.slug+'.png',cv.toDataURL('image/png'));
+  };
+  nev.addEventListener('input',render);
+})();
+</script>
+</body>
+</html>
