@@ -146,7 +146,7 @@ function fiok(x0, y0, z, w, h, mely, szulo) {
   doboz(w * 0.5, 0.012, 0.02, M.fogantyu, w / 2, h - 0.05, LAP + 0.01, g);
   // a fiók teste, hogy kihúzva látsszon
   const test = doboz(w - 0.04, h * 0.7, mely * 0.85, M.korpusz, w / 2, h * 0.45, -mely * 0.85 / 2, g);
-  const rec = { obj: g, tipus: 'fiok', alapZ: z, mely: mely * 0.7, nyitva: false, t: 0 };
+  const rec = { obj: g, tipus: 'fiok', x0: x0, w: w, alapZ: z, mely: mely * 0.7, nyitva: false, t: 0 };
   [f, test, g.children[1]].forEach(o => o.userData.mozgo = rec);
   mozgok.push(rec);
 }
@@ -253,13 +253,40 @@ function meret() {
 }
 window.addEventListener('resize', meret); meret();
 
+/* ===== Ütközés: két ajtó ütközik, ha a zsanérjuk ugyanannál a korpusz-illesztésnél van ===== */
+const SZOG_MAX = THREE.MathUtils.degToRad(110), SZOG_PAR = THREE.MathUtils.degToRad(85);
+const ajtok = mozgok.filter(r => r.tipus === 'ajto');
+ajtok.forEach(r => { r.szog = 0; r.szomszed = []; });
+ajtok.forEach(a => ajtok.forEach(b => {
+  if (a === b || a.irany === b.irany) return;
+  const ugyanSor = Math.abs(a.obj.position.y - b.obj.position.y) < 0.01;
+  const zsanerKozel = Math.abs(a.obj.position.x - b.obj.position.x) < 2 * HEZAG + 0.01;
+  // egymás felé néző zsanérok: a bal oldali ajtó jobbra zsanérozott, a jobb oldali balra
+  const egymasFele = (a.obj.position.x < b.obj.position.x) ? a.irany === 1 : a.irany === -1;
+  if (ugyanSor && zsanerKozel && egymasFele) a.szomszed.push(b);
+}));
+// a zsanér felőli oldalon lévő kihúzott fiókkal is ütközne a 110°-ra nyíló ajtó
+const fiokok = mozgok.filter(r => r.tipus === 'fiok');
+ajtok.forEach(a => fiokok.forEach(f => {
+  if (a.obj.position.y >= K.felsoAlja) return;
+  const hx = a.obj.position.x, tures = 2 * HEZAG + 0.01;
+  if ((a.irany === -1 && Math.abs(f.x0 + f.w - hx) < tures) || (a.irany === 1 && Math.abs(f.x0 - hx) < tures)) a.szomszed.push(f);
+}));
+window.__ajtok = ajtok;
+window.__parok = ajtok.map((r, i) => r.szomszed.map(s => i + '-' + ajtok.indexOf(s))).flat();
+
 const ora = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(ora.getDelta(), 0.05);
   for (const r of mozgok) {
     const cel = r.nyitva ? 1 : 0;
     r.t += (cel - r.t) * Math.min(1, dt * 8);
-    if (r.tipus === 'ajto') r.obj.rotation.y = r.irany * r.t * (Math.PI * 0.55);
+    if (r.tipus === 'ajto') {
+      // 110° ha egyedül nyílik; ha az ütközhető szomszédja is nyitva, mindkettő csak 85°
+      const celSzog = !r.nyitva ? 0 : (r.szomszed.some(s => s.nyitva) ? SZOG_PAR : SZOG_MAX);
+      r.szog += (celSzog - r.szog) * Math.min(1, dt * 8);
+      r.obj.rotation.y = r.irany * r.szog;
+    }
     else r.obj.position.z = r.alapZ + r.t * r.mely;
   }
   controls.update();
