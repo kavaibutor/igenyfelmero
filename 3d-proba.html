@@ -22,7 +22,7 @@
   .btn{background:transparent;color:#e7e9ec;border:1px solid #e7e9ec;border-radius:2px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;min-height:44px;cursor:pointer}
   .btn.fo{background:#e7e9ec;color:#1b1a1b}
   .btn[aria-pressed="true"]{background:#e7e9ec;color:#1b1a1b}
-  .sheet{position:fixed;left:0;right:0;bottom:0;background:#1b1a1b;border-top:1px solid #3a3a3c;padding:8px 12px max(10px,env(safe-area-inset-bottom));box-sizing:border-box;display:none;z-index:5}
+  .sheet{position:fixed;left:0;right:0;bottom:0;background:#1b1a1b;border-top:1px solid #3a3a3c;padding:8px 10px max(10px,env(safe-area-inset-bottom));box-sizing:border-box;display:none;z-index:5}
   .sheet.open{display:block}
   .sheet h2{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#a2a2a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .shead{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -33,8 +33,8 @@
   .tab[aria-selected="true"]{color:#e7e9ec;border-bottom-color:#e7e9ec}
   .tabs:empty{display:none}
   .glbl{display:none}
-  .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto}
-  .chip{background:transparent;color:#e7e9ec;border:1px solid #4a4a4d;border-radius:2px;font:inherit;font-size:13px;font-weight:600;padding:8px 10px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
+  .chips{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto}
+  .chip{background:transparent;color:#e7e9ec;border:1px solid #4a4a4d;border-radius:2px;font:inherit;font-size:12.5px;font-weight:600;padding:8px 7px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
   .chip[aria-pressed="true"]{border-color:#e7e9ec;background:#29292a;box-shadow:inset 0 0 0 1px #e7e9ec}
   .chip:disabled{opacity:.35;cursor:default}
   .sw{flex:none;width:44px;height:44px;border-radius:2px;border:2px solid #3a3a3c;cursor:pointer;padding:0}
@@ -88,8 +88,8 @@ const MUNKALAP_SZINEK = [
 ];
 const HATFAL = [{ k: 'nincs', nev: 'Nincs' }, { k: 'dekor', nev: 'Dekor' }, { k: 'csempe', nev: 'Csempe' }];
 const ALSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'fiok', nev: 'Fiókos' }, { k: 'mosogato', nev: 'Mosogató' },
-                    { k: 'suto', nev: 'Sütő' }, { k: 'polc', nev: 'Polc' }];
-const FELSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'buko', nev: 'Felnyíló' }, { k: 'polc', nev: 'Polc' }];
+                    { k: 'suto', nev: 'Sütő' }, { k: 'sutofozo', nev: 'Sütő+főzőlap' }, { k: 'polc', nev: 'Polc' }];
+const FELSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'buko', nev: 'Felnyíló' }, { k: 'polc', nev: 'Polc' }, { k: 'elszivo', nev: 'Elszívós' }];
 
 /* ===== Az összeállítás (ez kerül a megosztott linkbe) ===== */
 const ALAP = {
@@ -119,13 +119,21 @@ function ervenyes(o) {   // a linkből jövő adatot nem hisszük el vakon
     o.also.forEach((m, i) => { if (okA.includes(m.t)) Object.assign(S.also[i], { t: m.t, n: m.n | 0, z: m.z === 'J' ? 'J' : 'B', fozolap: !!m.fozolap }); });
     o.felso.forEach((m, i) => { if (okF.includes(m.t)) Object.assign(S.felso[i], { t: m.t, n: m.n | 0, z: m.z === 'J' ? 'J' : 'B' }); });
     [...S.also, ...S.felso].forEach(normal);
+    elszivoRendben(S);
     return S;
   } catch (e) { return null; }
 }
+// Elszívó csak a főzőlap fölötti felső szekrénybe kerülhet
+function fozolapAlatt(st, i) {
+  let x = 0; const fx = st.felso.slice(0, i).reduce((s, m) => s + m.sz, 0), fw = st.felso[i].sz;
+  return st.also.some(m => { const a = x; x += m.sz; return m.fozolap && a < fx + fw - 0.01 && a + m.sz > fx + 0.01; });
+}
+function elszivoRendben(st) { st.felso.forEach((m, i) => { if (m.t === 'elszivo' && !fozolapAlatt(st, i)) { m.t = 'ajto'; normal(m); } }); }
 function normal(m) {   // ésszerű értékek: keskeny szekrényre nem kerül két ajtó, fiókszám 2–4
   if (m.t === 'fiok') m.n = Math.min(4, Math.max(2, m.n || 3));
   else if (m.t === 'ajto' || m.t === 'mosogato') { m.n = m.sz >= 0.6 ? (m.n === 1 ? 1 : 2) : 1; if (m.n === 1 && m.z !== 'J') m.z = 'B'; }
-  if (m.t !== 'fiok' && m.t !== 'suto') delete m.fozolap;
+  if (m.t === 'sutofozo') m.fozolap = true;
+  else if (m.t !== 'fiok') delete m.fozolap;
   return m;
 }
 let S = (() => { const h = location.hash.match(/k=([A-Za-z0-9_-]+)/); if (h) { try { const o = ervenyes(JSON.parse(b64d(h[1]))); if (o) return o; } catch (e) {} } return JSON.parse(JSON.stringify(ALAP)); })();
@@ -243,6 +251,7 @@ function urit(g) {
   while (g.children.length) g.remove(g.children[0]);
 }
 function epit() {
+  elszivoRendben(S);
   const nyitottak = new Set(mozgok.filter(r => r.nyitva).map(r => r.kulcs));
   urit(konyha); mozgok = []; keret = null;
   let x = 0;
@@ -267,7 +276,7 @@ function epit() {
         csap.position.set(x + m.sz / 2, yMunkalap + K.munkalapV + 0.14, 0.06); csap.castShadow = true; sz.add(csap);
         doboz(0.02, 0.02, 0.18, M.acel, x + m.sz / 2, yMunkalap + K.munkalapV + 0.27, 0.15, sz);
       }
-    } else if (m.t === 'suto') {
+    } else if (m.t === 'suto' || m.t === 'sutofozo') {
       const fiokH = 0.14, sutoH = fh - fiokH - HEZAG;
       fiok(x + HEZAG, yKorpusz + HEZAG, zFront, fw, fiokH, K.korpuszMely, sz);
       doboz(fw - 0.02, sutoH - 0.02, 0.5, M.fekete, x + m.sz / 2, yKorpusz + fiokH + 2 * HEZAG + sutoH / 2, zFront - 0.25, sz);
@@ -294,8 +303,20 @@ function epit() {
   S.felso.forEach((m, i) => {
     const sz = new THREE.Group(); sz.userData.cab = { sor: 'felso', i }; konyha.add(sz);
     const elotte = mozgok.length;
+    const fw = m.sz - 2 * HEZAG;
+    if (m.t === 'elszivo') {
+      // beépíthető páraelszívó: alul a gép, fölötte rövidebb szekrény felnyíló fronttal
+      const gepH = 0.24, kH = K.felsoM - gepH;
+      korpusz(x + 0.001, K.felsoAlja + gepH, m.sz - 0.002, kH, K.felsoMely, sz);
+      bukoFront(x + HEZAG, K.felsoAlja + gepH + HEZAG, K.felsoMely, fw, kH - 2 * HEZAG, false, M.front, sz);
+      doboz(m.sz - 0.06, gepH - 0.02, K.felsoMely - 0.04, M.korpusz, x + m.sz / 2, K.felsoAlja + gepH / 2 + 0.01, (K.felsoMely - 0.04) / 2, sz);
+      doboz(m.sz - 0.04, 0.05, 0.30, M.fekete, x + m.sz / 2, K.felsoAlja + 0.025, 0.15, sz);
+      doboz(m.sz - 0.06, 0.014, 0.05, M.acel, x + m.sz / 2, K.felsoAlja + 0.007, K.felsoMely - 0.02, sz);
+      mozgok.slice(elotte).forEach((r, j) => r.kulcs = 'f' + i + '-' + j);
+      x += m.sz; return;
+    }
     korpusz(x + 0.001, K.felsoAlja, m.sz - 0.002, K.felsoM, K.felsoMely, sz);
-    const fh = K.felsoM - 2 * HEZAG, fw = m.sz - 2 * HEZAG;
+    const fh = K.felsoM - 2 * HEZAG;
     if (m.t === 'ajto') {
       const w = (fw - (m.n - 1) * HEZAG) / m.n;
       for (let j = 0; j < m.n; j++) {
@@ -408,12 +429,12 @@ function szekrenyPanel(c, ful) {
   const lista = [{ k: 'szin', nev: 'Front színe' }, { k: 'funkcio', nev: 'Funkció' }];
   if (m.t === 'ajto' || m.t === 'mosogato') lista.push({ k: 'nyitas', nev: 'Nyitás' });
   if (m.t === 'fiok') lista.push({ k: 'fiokok', nev: 'Fiókok' });
-  if (m.t === 'fiok' || m.t === 'suto') lista.push({ k: 'fozolap', nev: 'Főzőlap' });
+  if (m.t === 'fiok') lista.push({ k: 'fozolap', nev: 'Főzőlap' });
   if (!lista.some(f => f.k === ful)) ful = 'funkcio';
   fulek(lista, ful, k => szekrenyPanel(c, k));
   const ujra = () => { epit(); szekrenyPanel(c, ful); };
   if (ful === 'szin') szinSor('Minden front ezt a színt kapja', FRONT_SZINEK, S.front, i => { S.front = i; M.front.color.set(FRONT_SZINEK[i].hex); szekrenyPanel(c, ful); });
-  if (ful === 'funkcio') chipSor('Mire szolgáljon ez a szekrény?', c.sor === 'also' ? ALSO_TIPUS : FELSO_TIPUS, m.t, k => { m.t = k; normal(m); ujra(); });
+  if (ful === 'funkcio') chipSor('Mire szolgáljon ez a szekrény?', c.sor === 'also' ? ALSO_TIPUS : FELSO_TIPUS.filter(o => o.k !== 'elszivo' || fozolapAlatt(S, c.i)), m.t, k => { m.t = k; normal(m); ujra(); });
   if (ful === 'nyitas') {
     const akt = m.n === 2 ? '2' : (m.z === 'J' ? '1J' : '1B');
     chipSor('Hogyan nyíljon?', [{ k: '1B', nev: '1 ajtó, bal' }, { k: '1J', nev: '1 ajtó, jobb' }, { k: '2', nev: '2 ajtó', tiltva: m.sz < 0.6 }],
@@ -511,6 +532,11 @@ function meret() {
   canvas.style.height = h + 'px';
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w < h ? 55 : 40;
+  // a konyha alja kerüljön a nézet aljához közel: a fölös üres hely felülre (a logó mögé) kerül
+  camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const v = new THREE.Vector3(hossz / 2, 0, zFront).project(camera);
+  const tol = h * 0.95 - (1 - v.y) / 2 * h;
+  if (tol > 0) camera.setViewOffset(w, h, 0, -tol, w, h);
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', meret); meret();
