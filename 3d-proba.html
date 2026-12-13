@@ -10,33 +10,34 @@
 <script src="stat.js"></script>
 <style>
   html,body{margin:0;height:100%;background:#1b1a1b;color:#e7e9ec;font-family:Archivo,Helvetica,Arial,sans-serif;overflow:hidden}
-  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #c{position:fixed;left:0;top:0;width:100%;display:block;touch-action:none}
   .bar{position:fixed;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;box-sizing:border-box;pointer-events:none}
   .top{top:0;justify-content:space-between;background:linear-gradient(#1b1a1bee,#1b1a1b00)}
-  .bottom{bottom:0;background:linear-gradient(#1b1a1b00,#1b1a1bf2 30%);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .bottom{bottom:0;background:#1b1a1b;padding:8px 12px max(10px,env(safe-area-inset-bottom));gap:6px}
   .bar>*{pointer-events:auto}
   .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a2a2a6}
-  .hint{font-size:13px;line-height:1.35;color:#a2a2a6;width:100%}
-  .row{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+  .hint{font-size:12px;line-height:1.3;color:#a2a2a6;width:100%}
+  .row{display:flex;gap:8px;width:100%}
+  .row .btn{flex:1}
   .btn{background:transparent;color:#e7e9ec;border:1px solid #e7e9ec;border-radius:2px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;min-height:44px;cursor:pointer}
   .btn.fo{background:#e7e9ec;color:#1b1a1b}
   .btn[aria-pressed="true"]{background:#e7e9ec;color:#1b1a1b}
-  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#1b1a1b;border-top:1px solid #3a3a3c;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box;display:none;z-index:5}
+  .sheet{position:fixed;left:0;right:0;bottom:0;background:#1b1a1b;border-top:1px solid #3a3a3c;padding:8px 12px max(10px,env(safe-area-inset-bottom));box-sizing:border-box;display:none;z-index:5}
   .sheet.open{display:block}
-  @media (min-width:900px){.sheet{left:auto;top:0;width:380px;max-height:none;border-top:0;border-left:1px solid #3a3a3c;padding-top:72px}}
-  .sheet h2{margin:0;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-  .shead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
-  .grp{margin-top:6px}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
-  .tab{background:none;border:0;border-bottom:2px solid transparent;color:#a2a2a6;font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 6px;min-height:40px;cursor:pointer}
+  .sheet h2{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#a2a2a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .x{background:none;border:0;color:#e7e9ec;font-size:26px;line-height:1;width:44px;height:40px;cursor:pointer;flex:none}
+  .grp{margin-top:4px}
+  .tabs{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 4px}
+  .tab{background:none;border:0;border-bottom:2px solid transparent;color:#a2a2a6;font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;min-height:36px;cursor:pointer;white-space:nowrap}
   .tab[aria-selected="true"]{color:#e7e9ec;border-bottom-color:#e7e9ec}
   .tabs:empty{display:none}
-  .glbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a2a2a6;margin-bottom:8px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:transparent;color:#e7e9ec;border:1px solid #4a4a4d;border-radius:2px;font:inherit;font-size:14px;font-weight:600;padding:10px 12px;min-height:44px;cursor:pointer}
+  .glbl{display:none}
+  .chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto}
+  .chip{background:transparent;color:#e7e9ec;border:1px solid #4a4a4d;border-radius:2px;font:inherit;font-size:13px;font-weight:600;padding:8px 10px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
   .chip[aria-pressed="true"]{border-color:#e7e9ec;background:#29292a;box-shadow:inset 0 0 0 1px #e7e9ec}
   .chip:disabled{opacity:.35;cursor:default}
-  .sw{width:44px;height:44px;border-radius:2px;border:2px solid #3a3a3c;cursor:pointer;padding:0}
+  .sw{flex:none;width:44px;height:44px;border-radius:2px;border:2px solid #3a3a3c;cursor:pointer;padding:0}
   .sw[aria-pressed="true"]{border-color:#e7e9ec;box-shadow:0 0 0 2px #1b1a1b inset}
   #toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:#e7e9ec;color:#1b1a1b;font-size:13px;font-weight:600;padding:8px 12px;border-radius:2px;display:none;z-index:9;max-width:90vw;text-align:center}
   #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
@@ -51,7 +52,7 @@
 </div>
 
 <div class="bar bottom" id="bar">
-  <div class="hint" id="hint">Koppints a konyha bármely részére (front, munkalap, fal), és megjelenik a beállítása. Húzással forgatod, két ujjal nagyítasz.</div>
+  <div class="hint" id="hint">Koppints egy frontra, a munkalapra vagy a falra a beállításhoz.</div>
   <div class="row">
     <button class="btn" id="bMind" type="button">Nyit / zár</button>
     <button class="btn fo" id="bOszt" type="button">Megosztom</button>
@@ -59,7 +60,7 @@
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sTitle">
-  <div class="shead"><h2 id="sTitle"></h2><button class="btn" id="sClose" type="button">Kész</button></div>
+  <div class="shead"><h2 id="sTitle"></h2><button class="x" id="sClose" type="button" aria-label="Bezárás">×</button></div>
   <div class="tabs" id="sTabs" role="tablist"></div>
   <div id="sBody"></div>
 </div>
@@ -85,10 +86,10 @@ const MUNKALAP_SZINEK = [
   { nev: 'Tölgy (közelítés)', hex: '#a07b52' }, { nev: 'Fehér', hex: '#e6e4df' },
   { nev: 'Beton (közelítés)', hex: '#9b9994' }, { nev: 'Antracit', hex: '#3a3b3d' }, { nev: 'Fekete', hex: '#1d1d1e' }
 ];
-const HATFAL = [{ k: 'nincs', nev: 'Nincs' }, { k: 'dekor', nev: 'Dekor (mint a munkalap)' }, { k: 'csempe', nev: 'Csempe' }];
+const HATFAL = [{ k: 'nincs', nev: 'Nincs' }, { k: 'dekor', nev: 'Dekor' }, { k: 'csempe', nev: 'Csempe' }];
 const ALSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'fiok', nev: 'Fiókos' }, { k: 'mosogato', nev: 'Mosogató' },
-                    { k: 'suto', nev: 'Sütő' }, { k: 'polc', nev: 'Nyitott polc' }];
-const FELSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'buko', nev: 'Felnyíló' }, { k: 'polc', nev: 'Nyitott polc' }];
+                    { k: 'suto', nev: 'Sütő' }, { k: 'polc', nev: 'Polc' }];
+const FELSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'buko', nev: 'Felnyíló' }, { k: 'polc', nev: 'Polc' }];
 
 /* ===== Az összeállítás (ez kerül a megosztott linkbe) ===== */
 const ALAP = {
@@ -146,6 +147,7 @@ controls.enableDamping = true;
 controls.minDistance = 1.2; controls.maxDistance = 7;
 controls.maxPolarAngle = Math.PI * 0.49;
 controls.enablePan = false;
+controls.minAzimuthAngle = -1.1; controls.maxAzimuthAngle = 1.1;
 
 scene.add(new THREE.HemisphereLight('#ffffff', '#3a3a3c', 1.2));
 const nap = new THREE.DirectionalLight('#ffffff', 1.6);
@@ -352,7 +354,7 @@ function jelol(c) {
 const kozep = new THREE.Vector3(hossz / 2, 1.1, 0.25);
 controls.target.copy(kozep);
 camera.position.set(hossz / 2 + 1.5, 1.7, 5.0);
-if (window.innerWidth < window.innerHeight) camera.position.set(hossz / 2 + 0.9, 1.6, 6.4);
+if (window.innerWidth < window.innerHeight) camera.position.set(hossz / 2 + 0.7, 1.5, 5.0);
 
 /* ===== Felület ===== */
 const $ = id => document.getElementById(id);
@@ -376,11 +378,10 @@ function szinSor(cim, lista, aktiv, valt) {
     b.title = s.nev; b.setAttribute('aria-label', cim + ': ' + s.nev); b.setAttribute('aria-pressed', i === aktiv ? 'true' : 'false');
     b.onclick = () => valt(i); d.lastChild.appendChild(b);
   });
-  const n = document.createElement('div'); n.className = 'hint'; n.style.marginTop = '6px'; n.textContent = lista[aktiv].nev; d.appendChild(n);
   sBody.appendChild(d);
 }
-function nyit(cim) { sTitle.textContent = cim; sheet.classList.add('open'); $('bar').style.display = 'none'; }
-function zar() { sheet.classList.remove('open'); $('bar').style.display = ''; kijelolt = null; jelol(null); }
+function nyit(cim) { sTitle.textContent = cim; sheet.classList.add('open'); $('bar').style.display = 'none'; meret(); }
+function zar() { sheet.classList.remove('open'); $('bar').style.display = ''; kijelolt = null; jelol(null); meret(); }
 $('sClose').onclick = zar;
 
 /* Egyszerre mindig csak egy beállításcsoport látszik: annak a résznek a beállítása, amelyre a látogató koppintott. */
@@ -395,7 +396,7 @@ function fulek(lista, aktiv, valt) {
 function munkalapPanel() {
   kijelolt = null; jelol(null); fulek([], null); sBody.innerHTML = '';
   szinSor('Munkalap színe', MUNKALAP_SZINEK, S.munkalap, i => { S.munkalap = i; M.munkalap.color.set(MUNKALAP_SZINEK[i].hex); munkalapPanel(); });
-  nyit('Munkalap');
+  nyit('Munkalap · ' + MUNKALAP_SZINEK[S.munkalap].nev);
 }
 function hatfalPanel() {
   kijelolt = null; jelol(null); fulek([], null); sBody.innerHTML = '';
@@ -415,13 +416,13 @@ function szekrenyPanel(c, ful) {
   if (ful === 'funkcio') chipSor('Mire szolgáljon ez a szekrény?', c.sor === 'also' ? ALSO_TIPUS : FELSO_TIPUS, m.t, k => { m.t = k; normal(m); ujra(); });
   if (ful === 'nyitas') {
     const akt = m.n === 2 ? '2' : (m.z === 'J' ? '1J' : '1B');
-    chipSor('Hogyan nyíljon?', [{ k: '1B', nev: '1 ajtó, balra nyílik' }, { k: '1J', nev: '1 ajtó, jobbra nyílik' }, { k: '2', nev: '2 ajtó', tiltva: m.sz < 0.6 }],
+    chipSor('Hogyan nyíljon?', [{ k: '1B', nev: '1 ajtó, bal' }, { k: '1J', nev: '1 ajtó, jobb' }, { k: '2', nev: '2 ajtó', tiltva: m.sz < 0.6 }],
       akt, k => { if (k === '2') m.n = 2; else { m.n = 1; m.z = k === '1J' ? 'J' : 'B'; } normal(m); ujra(); });
   }
   if (ful === 'fiokok') chipSor('Hány fiók legyen?', [2, 3, 4].map(n => ({ k: n, nev: n + ' fiók' })), m.n, k => { m.n = k; ujra(); });
   if (ful === 'fozolap') chipSor('Legyen fölötte főzőlap?', [{ k: true, nev: 'Igen' }, { k: false, nev: 'Nem' }], !!m.fozolap, k => { m.fozolap = k; ujra(); });
   kijelolt = c; jelol(c);
-  nyit((c.sor === 'also' ? 'Alsó' : 'Felső') + ' szekrény · ' + Math.round(m.sz * 100) + ' cm');
+  nyit((c.sor === 'also' ? 'Alsó' : 'Felső') + ' szekrény · ' + Math.round(m.sz * 100) + ' cm' + (ful === 'szin' ? ' · ' + FRONT_SZINEK[S.front].nev : ''));
 }
 $('bMind').onclick = () => { const ny = !mozgok.some(r => r.nyitva); mozgok.forEach(r => r.nyitva = ny); };
 
@@ -505,7 +506,9 @@ $('bOszt').onclick = async () => {
 
 /* ===== Méretezés és animáció ===== */
 function meret() {
-  const w = window.innerWidth, h = window.innerHeight;
+  const lent = (sheet && sheet.classList.contains('open')) ? sheet.offsetHeight : document.getElementById('bar').offsetHeight;
+  const w = window.innerWidth, h = Math.max(200, window.innerHeight - lent);
+  canvas.style.height = h + 'px';
   renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w < h ? 55 : 40;
   camera.updateProjectionMatrix();
