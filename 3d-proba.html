@@ -40,6 +40,8 @@
   .sw{flex:none;width:44px;height:44px;border-radius:2px;border:2px solid #3a3a3c;cursor:pointer;padding:0}
   .sw[aria-pressed="true"]{border-color:#e7e9ec;box-shadow:0 0 0 2px #1b1a1b inset}
   #toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:#e7e9ec;color:#1b1a1b;font-size:13px;font-weight:600;padding:8px 12px;border-radius:2px;display:none;z-index:9;max-width:90vw;text-align:center}
+  .inp{width:96px;font:inherit;font-size:16px;font-weight:700;text-align:center;background:#29292a;color:#e7e9ec;border:1px solid #4a4a4d;border-radius:2px;min-height:44px;box-sizing:border-box;flex:none}
+  .egys{align-self:center;color:#a2a2a6;font-size:13px;margin:0 4px;flex:none}
   #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
 </style>
 </head>
@@ -52,11 +54,13 @@
 </div>
 
 <div class="bar bottom" id="bar">
-  <div class="hint" id="hint">Koppints egy frontra, a munkalapra vagy a falra a beállításhoz.</div>
+  <div class="hint" id="hint">Koppints egy frontra, a munkalapra vagy a falra. A hosszt és a többit a Konyha gombnál állítod.</div>
   <div class="row">
+    <button class="btn" id="bKonyha" type="button">Konyha</button>
     <button class="btn" id="bMind" type="button">Nyit / zár</button>
-    <button class="btn fo" id="bOszt" type="button">Megosztom</button>
+    <button class="btn" id="bOszt" type="button">Megosztom</button>
   </div>
+  <button class="btn fo" id="bLista" type="button" style="width:100%">Kérem e-mailben a tételes listát</button>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sTitle">
@@ -78,6 +82,8 @@ import { OrbitControls } from './3d/vendor/OrbitControls.js';
 const K = { labazat: 0.10, korpuszM: 0.72, korpuszMely: 0.56, munkalapV: 0.038, munkalapMely: 0.60,
             felsoAlja: 1.45, felsoM: 0.72, felsoMely: 0.33 };
 const LAP = 0.018, HEZAG = 0.003;
+const SZELESSEGEK = [0.30, 0.40, 0.45, 0.50, 0.60, 0.80, 0.90];   // szabványos korpuszszélességek
+const HOSSZ_MIN = 1.2, HOSSZ_MAX = 5.0;
 const FRONT_SZINEK = [
   { nev: 'Fehér matt', hex: '#ecebe6' }, { nev: 'Antracit', hex: '#3b3d40' },
   { nev: 'Zsályazöld', hex: '#7d8b74' }, { nev: 'Tölgy (közelítés)', hex: '#b08a5a' }
@@ -87,56 +93,93 @@ const MUNKALAP_SZINEK = [
   { nev: 'Beton (közelítés)', hex: '#9b9994' }, { nev: 'Antracit', hex: '#3a3b3d' }, { nev: 'Fekete', hex: '#1d1d1e' }
 ];
 const HATFAL = [{ k: 'nincs', nev: 'Nincs' }, { k: 'dekor', nev: 'Dekor' }, { k: 'csempe', nev: 'Csempe' }];
+const TAKARO = [{ k: 'nincs', nev: 'Nincs' }, { k: 'bal', nev: 'Bal' }, { k: 'jobb', nev: 'Jobb' }, { k: 'mindketto', nev: 'Mindkettő' }];
 const ALSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'fiok', nev: 'Fiókos' }, { k: 'mosogato', nev: 'Mosogató' },
                     { k: 'suto', nev: 'Sütő' }, { k: 'sutofozo', nev: 'Sütő+főzőlap' }, { k: 'polc', nev: 'Polc' }];
 const FELSO_TIPUS = [{ k: 'ajto', nev: 'Ajtós' }, { k: 'buko', nev: 'Felnyíló' }, { k: 'polc', nev: 'Polc' }, { k: 'elszivo', nev: 'Elszívós' }];
+const NEV = Object.fromEntries([...ALSO_TIPUS, ...FELSO_TIPUS].map(o => [o.k, o.nev]));
 
 /* ===== Az összeállítás (ez kerül a megosztott linkbe) ===== */
 const ALAP = {
-  v: 1, front: 0, munkalap: 0, hatfal: 'nincs',
+  v: 1, front: 0, munkalap: 0, hatfal: 'nincs', takaro: 'mindketto', led: false, ill: 0,
   also: [
     { t: 'fiok', sz: 0.60, n: 3, fozolap: true },
-    { t: 'ajto', sz: 0.60, n: 2 },
-    { t: 'mosogato', sz: 0.80, n: 2 },
-    { t: 'ajto', sz: 0.45, n: 1, z: 'J' }
+    { t: 'ajto', sz: 0.60 },
+    { t: 'mosogato', sz: 0.80 },
+    { t: 'ajto', sz: 0.45, z: 'J' }
   ],
-  felso: [
-    { t: 'ajto', sz: 0.60, n: 2 }, { t: 'ajto', sz: 0.60, n: 2 },
-    { t: 'ajto', sz: 0.80, n: 2 }, { t: 'ajto', sz: 0.45, n: 1, z: 'J' }
-  ]
+  felso: [{ t: 'ajto', sz: 0.60 }, { t: 'ajto', sz: 0.60 }, { t: 'ajto', sz: 0.80 }, { t: 'ajto', sz: 0.45, z: 'J' }]
 };
 function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64d(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); return decodeURIComponent(escape(atob(s))); }
-function ervenyes(o) {   // a linkből jövő adatot nem hisszük el vakon
-  try {
-    const okA = ALSO_TIPUS.map(x => x.k), okF = FELSO_TIPUS.map(x => x.k);
-    if (!o || o.v !== 1 || !Array.isArray(o.also) || !Array.isArray(o.felso)) return null;
-    if (o.also.length !== ALAP.also.length || o.felso.length !== ALAP.felso.length) return null;
-    const S = JSON.parse(JSON.stringify(ALAP));
-    S.front = Math.min(FRONT_SZINEK.length - 1, Math.max(0, o.front | 0));
-    S.munkalap = Math.min(MUNKALAP_SZINEK.length - 1, Math.max(0, o.munkalap | 0));
-    S.hatfal = HATFAL.some(h => h.k === o.hatfal) ? o.hatfal : 'nincs';
-    o.also.forEach((m, i) => { if (okA.includes(m.t)) Object.assign(S.also[i], { t: m.t, n: m.n | 0, z: m.z === 'J' ? 'J' : 'B', fozolap: !!m.fozolap }); });
-    o.felso.forEach((m, i) => { if (okF.includes(m.t)) Object.assign(S.felso[i], { t: m.t, n: m.n | 0, z: m.z === 'J' ? 'J' : 'B' }); });
-    [...S.also, ...S.felso].forEach(normal);
-    elszivoRendben(S);
-    return S;
-  } catch (e) { return null; }
+const kerek = v => Math.round(v * 1000) / 1000;
+
+// Ajtószám: 60 cm felett két ajtó, addig egy (ilyenkor választható, merre nyíljon)
+function normal(m) {
+  if (m.t === 'fiok') m.n = Math.min(4, Math.max(2, m.n || 3)); else delete m.n;
+  const ajtos = m.t === 'ajto' || m.t === 'mosogato' || (m.t === 'elszivo' && m.f === 'ajto');
+  if (ajtos && m.sz <= 0.6) { if (m.z !== 'J') m.z = 'B'; } else delete m.z;
+  if (m.t === 'elszivo') { if (m.f !== 'ajto') m.f = 'buko'; } else delete m.f;
+  if (m.t === 'sutofozo') m.fozolap = true; else if (m.t !== 'fiok') delete m.fozolap;
+  return m;
 }
+const ajtoszam = m => m.sz > 0.6 ? 2 : 1;
 // Elszívó csak a főzőlap fölötti felső szekrénybe kerülhet
 function fozolapAlatt(st, i) {
   let x = 0; const fx = st.felso.slice(0, i).reduce((s, m) => s + m.sz, 0), fw = st.felso[i].sz;
   return st.also.some(m => { const a = x; x += m.sz; return m.fozolap && a < fx + fw - 0.01 && a + m.sz > fx + 0.01; });
 }
-function elszivoRendben(st) { st.felso.forEach((m, i) => { if (m.t === 'elszivo' && !fozolapAlatt(st, i)) { m.t = 'ajto'; normal(m); } }); }
-function normal(m) {   // ésszerű értékek: keskeny szekrényre nem kerül két ajtó, fiókszám 2–4
-  if (m.t === 'fiok') m.n = Math.min(4, Math.max(2, m.n || 3));
-  else if (m.t === 'ajto' || m.t === 'mosogato') { m.n = m.sz >= 0.6 ? (m.n === 1 ? 1 : 2) : 1; if (m.n === 1 && m.z !== 'J') m.z = 'B'; }
-  if (m.t === 'sutofozo') m.fozolap = true;
-  else if (m.t !== 'fiok') delete m.fozolap;
-  return m;
+function rendbe(st) {
+  // a felső sor mindig az alsó szélességeit követi
+  st.felso = st.also.map((m, i) => normal(Object.assign({ t: 'ajto' }, st.felso[i] || {}, { sz: m.sz })));
+  st.also.forEach(normal);
+  st.felso.forEach((m, i) => { if (m.t === 'elszivo' && !fozolapAlatt(st, i)) { m.t = 'ajto'; normal(m); } });
+  return st;
 }
-let S = (() => { const h = location.hash.match(/k=([A-Za-z0-9_-]+)/); if (h) { try { const o = ervenyes(JSON.parse(b64d(h[1]))); if (o) return o; } catch (e) {} } return JSON.parse(JSON.stringify(ALAP)); })();
+function ervenyes(o) {   // a linkből jövő adatot nem hisszük el vakon
+  try {
+    const okA = ALSO_TIPUS.map(x => x.k), okF = FELSO_TIPUS.map(x => x.k);
+    if (!o || o.v !== 1 || !Array.isArray(o.also) || !Array.isArray(o.felso)) return null;
+    if (o.also.length < 1 || o.also.length > 16) return null;
+    const S = { v: 1 };
+    S.front = Math.min(FRONT_SZINEK.length - 1, Math.max(0, o.front | 0));
+    S.munkalap = Math.min(MUNKALAP_SZINEK.length - 1, Math.max(0, o.munkalap | 0));
+    S.hatfal = HATFAL.some(h => h.k === o.hatfal) ? o.hatfal : 'nincs';
+    S.takaro = TAKARO.some(h => h.k === o.takaro) ? o.takaro : 'nincs';
+    S.led = !!o.led;
+    S.ill = Math.min(0.3, Math.max(0, Number(o.ill) || 0));
+    S.also = o.also.map(m => ({ t: okA.includes(m.t) ? m.t : 'ajto', sz: SZELESSEGEK.includes(Number(m.sz)) ? Number(m.sz) : 0.6,
+                                n: m.n | 0, z: m.z === 'J' ? 'J' : 'B', fozolap: !!m.fozolap }));
+    S.felso = o.also.map((_, i) => { const m = o.felso[i] || {}; return { t: okF.includes(m.t) ? m.t : 'ajto', z: m.z === 'J' ? 'J' : 'B', f: m.f === 'ajto' ? 'ajto' : 'buko' }; });
+    if (S.also.reduce((s, m) => s + m.sz, 0) + S.ill > HOSSZ_MAX + 0.01) return null;
+    return rendbe(S);
+  } catch (e) { return null; }
+}
+let S = (() => { const h = location.hash.match(/k=([A-Za-z0-9_-]+)/); if (h) { try { const o = ervenyes(JSON.parse(b64d(h[1]))); if (o) return o; } catch (e) {} } return rendbe(JSON.parse(JSON.stringify(ALAP))); })();
+const hosszOf = () => kerek(S.also.reduce((s, m) => s + m.sz, 0) + S.ill);
+
+// Hossz megadása: a megadott szekrényeket megtartja, amennyire lehet; a végét szabványos szélességekkel tölti ki,
+// a 30 cm alatti maradékot illesztőléc fedi.
+function hosszBeallit(L) {
+  L = kerek(Math.min(HOSSZ_MAX, Math.max(HOSSZ_MIN, L)));
+  const fontos = m => m.t === 'mosogato' || m.t === 'suto' || m.t === 'sutofozo' || m.fozolap;
+  let also = S.also.slice(), felso = S.felso.slice();
+  const sum = () => kerek(also.reduce((s, m) => s + m.sz, 0));
+  while (sum() > L && also.length > 1) {
+    let idx = -1;
+    for (let i = also.length - 1; i >= 0; i--) if (!fontos(also[i])) { idx = i; break; }
+    if (idx < 0) idx = also.length - 1;
+    also.splice(idx, 1); felso.splice(idx, 1);
+  }
+  if (sum() > L) { also[0] = Object.assign({}, also[0], { sz: SZELESSEGEK.filter(w => w <= L).pop() || 0.3 }); }
+  let gap = kerek(L - sum());
+  while (gap >= 0.30 - 1e-6) {
+    const w = SZELESSEGEK.filter(x => x <= gap + 1e-6).pop();
+    also.push({ t: 'ajto', sz: w }); felso.push({ t: 'ajto' }); gap = kerek(gap - w);
+  }
+  S.also = also; S.felso = felso; S.ill = gap;
+  rendbe(S);
+}
 
 /* ===== Alap jelenet ===== */
 const canvas = document.getElementById('c');
@@ -152,17 +195,16 @@ scene.background = new THREE.Color('#1b1a1b');
 const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 50);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
-controls.minDistance = 1.2; controls.maxDistance = 7;
+controls.minDistance = 1.2; controls.maxDistance = 9;
 controls.maxPolarAngle = Math.PI * 0.49;
 controls.enablePan = false;
 controls.minAzimuthAngle = -1.1; controls.maxAzimuthAngle = 1.1;
 
-scene.add(new THREE.HemisphereLight('#ffffff', '#3a3a3c', 1.2));
+const egbolt = new THREE.HemisphereLight('#ffffff', '#3a3a3c', 1.2); scene.add(egbolt);
 const nap = new THREE.DirectionalLight('#ffffff', 1.6);
 nap.position.set(2.5, 4, 3); nap.castShadow = true;
 nap.shadow.mapSize.set(1024, 1024);
-Object.assign(nap.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
-scene.add(nap);
+scene.add(nap); scene.add(nap.target);
 
 /* ===== Anyagok ===== */
 function csempeTextura() {   // egyszerű fehér metrócsempe fugával (közelítés)
@@ -185,7 +227,8 @@ const M = {
   fekete:   new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.4 }),
   uveg:     new THREE.MeshStandardMaterial({ color: '#111214', roughness: 0.15, metalness: 0.2 }),
   acel:     new THREE.MeshStandardMaterial({ color: '#c9cbce', roughness: 0.35, metalness: 0.3 }),
-  csempe:   new THREE.MeshStandardMaterial({ map: csempeTextura(), roughness: 0.35 })
+  csempe:   new THREE.MeshStandardMaterial({ map: csempeTextura(), roughness: 0.35 }),
+  led:      new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#fff1cf', emissiveIntensity: 2 })
 };
 
 function doboz(w, h, d, anyag, x, y, z, szulo) {
@@ -204,8 +247,7 @@ function korpusz(x0, y0, w, h, d, szulo) {
 
 /* ===== Mozgó elemek ===== */
 let mozgok = [];
-// Oldalra nyíló ajtó: forgáspont a zsanér oldalán
-function ajto(x0, y0, z, w, h, zsanerBal, felso, szulo) {
+function ajto(x0, y0, z, w, h, zsanerBal, felso, szulo) {   // oldalra nyíló ajtó, forgáspont a zsanér oldalán
   const g = new THREE.Group(); g.position.set(zsanerBal ? x0 : x0 + w, y0, z); szulo.add(g);
   const lap = doboz(w, h, LAP, M.front, zsanerBal ? w / 2 : -w / 2, h / 2, LAP / 2, g);
   const fy = felso ? 0.09 : h - Math.min(0.12, h * 0.3);
@@ -213,14 +255,16 @@ function ajto(x0, y0, z, w, h, zsanerBal, felso, szulo) {
   const rec = { obj: g, tipus: 'ajto', irany: zsanerBal ? -1 : 1, nyitva: false, t: 0, szog: 0, szomszed: [], felso };
   lap.userData.mozgo = fog.userData.mozgo = rec; mozgok.push(rec);
 }
-// Felnyíló (bukó) felső front, illetve lefelé nyíló sütőajtó: forgáspont a felső / alsó élen
-function bukoFront(x0, y0, z, w, h, le, anyag, szulo) {
+function ajtok(m, x, y0, z, h, felso, szulo) {   // a szabály szerinti 1 vagy 2 ajtó
+  const fw = m.sz - 2 * HEZAG, n = ajtoszam(m), w = (fw - (n - 1) * HEZAG) / n;
+  for (let j = 0; j < n; j++) ajto(x + HEZAG + j * (w + HEZAG), y0, z, w, h, n === 2 ? j === 0 : m.z !== 'J', felso, szulo);
+}
+function bukoFront(x0, y0, z, w, h, le, anyag, szulo) {   // felnyíló felső front / lefelé nyíló sütőajtó
   const g = new THREE.Group(); g.position.set(x0, le ? y0 : y0 + h, z); szulo.add(g);
   const lap = doboz(w, h, LAP, anyag, w / 2, le ? h / 2 : -h / 2, LAP / 2, g);
   const fog = doboz(w * 0.5, 0.012, 0.02, M.fogantyu, w / 2, le ? h - 0.05 : -h + 0.05, LAP + 0.01, g);
   const rec = { obj: g, tipus: 'buko', le, nyitva: false, t: 0 };
   lap.userData.mozgo = fog.userData.mozgo = rec; mozgok.push(rec);
-  return g;
 }
 function fiok(x0, y0, z, w, h, mely, szulo) {
   const g = new THREE.Group(); g.position.set(x0, y0, z); szulo.add(g);
@@ -236,24 +280,30 @@ function polcok(x0, y0, w, h, d, db, szulo) {
 
 /* ===== Építés az összeállításból ===== */
 const konyha = new THREE.Group(); scene.add(konyha);
-const hossz = ALAP.also.reduce((s, m) => s + m.sz, 0);
-const yKorpusz = K.labazat, yMunkalap = K.labazat + K.korpuszM, zFront = K.korpuszMely;
-let kijelolt = null, keret = null, munkalapMesh = null;
-
-// fal és árnyékfogó (padló nincs, csak az árnyék látszik)
 const fal = new THREE.Group(); scene.add(fal);
-doboz(hossz + 1.6, 2.6, 0.04, M.fal, hossz / 2, 1.3, -0.02, fal).userData.resz = 'fal';
-const arnyek = new THREE.Mesh(new THREE.PlaneGeometry(hossz + 3, 4), new THREE.ShadowMaterial({ opacity: 0.35 }));
-arnyek.rotation.x = -Math.PI / 2; arnyek.position.set(hossz / 2, 0, 1.6); arnyek.receiveShadow = true; scene.add(arnyek);
+const fenyek = new THREE.Group(); scene.add(fenyek);
+const yKorpusz = K.labazat, yMunkalap = K.labazat + K.korpuszM, zFront = K.korpuszMely;
+let hossz = hosszOf(), kijelolt = null, keret = null;
+const arnyek = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.35 }));
+arnyek.rotation.x = -Math.PI / 2; arnyek.receiveShadow = true; scene.add(arnyek);
 
 function urit(g) {
   g.traverse(o => { if (o.geometry) o.geometry.dispose(); });
   while (g.children.length) g.remove(g.children[0]);
 }
 function epit() {
-  elszivoRendben(S);
+  rendbe(S);
+  hossz = hosszOf();
   const nyitottak = new Set(mozgok.filter(r => r.nyitva).map(r => r.kulcs));
-  urit(konyha); mozgok = []; keret = null;
+  urit(konyha); urit(fal); fenyek.clear(); mozgok = []; keret = null;
+
+  // fal, árnyékfogó, napfény a hosszhoz igazítva (padló nincs, csak az árnyék látszik)
+  doboz(hossz + 1.6, 2.6, 0.04, M.fal, hossz / 2, 1.3, -0.02, fal).userData.resz = 'fal';
+  arnyek.scale.set(hossz + 3, 4, 1); arnyek.position.set(hossz / 2, 0, 1.6);
+  nap.position.set(hossz / 2 + 1.3, 4, 3); nap.target.position.set(hossz / 2, 0.8, 0);
+  const fel = Math.max(3, hossz / 2 + 1.2);
+  Object.assign(nap.shadow.camera, { left: -fel, right: fel, top: 3, bottom: -3 }); nap.shadow.camera.updateProjectionMatrix();
+
   let x = 0;
   S.also.forEach((m, i) => {
     const sz = new THREE.Group(); sz.userData.cab = { sor: 'also', i }; konyha.add(sz);
@@ -265,13 +315,9 @@ function epit() {
       const egy = (fh - (m.n - 1) * HEZAG) / m.n;
       for (let j = 0; j < m.n; j++) fiok(x + HEZAG, yKorpusz + HEZAG + j * (egy + HEZAG), zFront, fw, egy, K.korpuszMely, sz);
     } else if (m.t === 'ajto' || m.t === 'mosogato') {
-      const w = (fw - (m.n - 1) * HEZAG) / m.n;
-      for (let j = 0; j < m.n; j++) {
-        const bal = m.n === 2 ? j === 0 : m.z !== 'J';
-        ajto(x + HEZAG + j * (w + HEZAG), yKorpusz + HEZAG, zFront, w, fh, bal, false, sz);
-      }
+      ajtok(m, x, yKorpusz + HEZAG, zFront, fh, false, sz);
       if (m.t === 'mosogato') {
-        doboz(m.sz * 0.6, 0.012, 0.4, M.acel, x + m.sz / 2, yMunkalap + K.munkalapV + 0.002, 0.3, sz);
+        doboz(Math.min(0.6, m.sz * 0.7), 0.012, 0.4, M.acel, x + m.sz / 2, yMunkalap + K.munkalapV + 0.002, 0.3, sz);
         const csap = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.28, 16), M.acel);
         csap.position.set(x + m.sz / 2, yMunkalap + K.munkalapV + 0.14, 0.06); csap.castShadow = true; sz.add(csap);
         doboz(0.02, 0.02, 0.18, M.acel, x + m.sz / 2, yMunkalap + K.munkalapV + 0.27, 0.15, sz);
@@ -284,68 +330,81 @@ function epit() {
     } else if (m.t === 'polc') {
       polcok(x + 0.001, yKorpusz, m.sz - 0.002, K.korpuszM, K.korpuszMely, 1, sz);
     }
-    if (m.fozolap) doboz(m.sz - 0.04, 0.006, 0.5, M.fekete, x + m.sz / 2, yMunkalap + K.munkalapV + 0.003, 0.3, sz);
+    if (m.fozolap) doboz(Math.min(0.58, m.sz - 0.04), 0.006, 0.5, M.fekete, x + m.sz / 2, yMunkalap + K.munkalapV + 0.003, 0.3, sz);
     mozgok.slice(elotte).forEach((r, j) => r.kulcs = 'a' + i + '-' + j);
     x += m.sz;
   });
-  munkalapMesh = doboz(hossz, K.munkalapV, K.munkalapMely, M.munkalap, hossz / 2, yMunkalap + K.munkalapV / 2, K.munkalapMely / 2, konyha);
-  munkalapMesh.userData.resz = 'munkalap';
+  // illesztőléc a sor végén (a 30 cm alatti maradék)
+  if (S.ill > 0.005) {
+    doboz(S.ill - 0.002, K.korpuszM, LAP, M.front, x + S.ill / 2, yKorpusz + K.korpuszM / 2, zFront + LAP / 2, konyha);
+    doboz(S.ill, K.labazat, 0.02, M.labazat, x + S.ill / 2, K.labazat / 2, zFront - 0.05, konyha);
+    doboz(S.ill - 0.002, K.felsoM, LAP, M.front, x + S.ill / 2, K.felsoAlja + K.felsoM / 2, K.felsoMely + LAP / 2, konyha);
+  }
+  const lap = doboz(hossz, K.munkalapV, K.munkalapMely, M.munkalap, hossz / 2, yMunkalap + K.munkalapV / 2, K.munkalapMely / 2, konyha);
+  lap.userData.resz = 'munkalap';
 
-  // hátfal a munkalap és a felső szekrények között
-  if (S.hatfal !== 'nincs') {
+  if (S.hatfal !== 'nincs') {   // hátfal a munkalap és a felső szekrények között
     const h = K.felsoAlja - (yMunkalap + K.munkalapV);
     const hf = doboz(hossz, h, 0.01, S.hatfal === 'csempe' ? M.csempe : M.munkalap, hossz / 2, yMunkalap + K.munkalapV + h / 2, 0.005, konyha);
-    if (S.hatfal === 'csempe') { M.csempe.map.repeat.set(hossz / 0.2, h / 0.1); }
+    if (S.hatfal === 'csempe') M.csempe.map.repeat.set(hossz / 0.2, h / 0.1);
     hf.castShadow = false; hf.userData.resz = 'hatfal';
   }
 
   x = 0;
   S.felso.forEach((m, i) => {
     const sz = new THREE.Group(); sz.userData.cab = { sor: 'felso', i }; konyha.add(sz);
-    const elotte = mozgok.length;
-    const fw = m.sz - 2 * HEZAG;
+    const elotte = mozgok.length, fw = m.sz - 2 * HEZAG;
     if (m.t === 'elszivo') {
-      // beépíthető páraelszívó: alul a gép, fölötte rövidebb szekrény felnyíló fronttal
-      const gepH = 0.24, kH = K.felsoM - gepH;
-      korpusz(x + 0.001, K.felsoAlja + gepH, m.sz - 0.002, kH, K.felsoMely, sz);
-      bukoFront(x + HEZAG, K.felsoAlja + gepH + HEZAG, K.felsoMely, fw, kH - 2 * HEZAG, false, M.front, sz);
+      // beépíthető páraelszívó alul, fölötte rövidebb szekrény (felnyíló vagy ajtós front)
+      const gepH = 0.24, kH = K.felsoM - gepH, y0 = K.felsoAlja + gepH;
+      korpusz(x + 0.001, y0, m.sz - 0.002, kH, K.felsoMely, sz);
+      if (m.f === 'ajto') ajtok(m, x, y0 + HEZAG, K.felsoMely, kH - 2 * HEZAG, true, sz);
+      else bukoFront(x + HEZAG, y0 + HEZAG, K.felsoMely, fw, kH - 2 * HEZAG, false, M.front, sz);
       doboz(m.sz - 0.06, gepH - 0.02, K.felsoMely - 0.04, M.korpusz, x + m.sz / 2, K.felsoAlja + gepH / 2 + 0.01, (K.felsoMely - 0.04) / 2, sz);
       doboz(m.sz - 0.04, 0.05, 0.30, M.fekete, x + m.sz / 2, K.felsoAlja + 0.025, 0.15, sz);
       doboz(m.sz - 0.06, 0.014, 0.05, M.acel, x + m.sz / 2, K.felsoAlja + 0.007, K.felsoMely - 0.02, sz);
-      mozgok.slice(elotte).forEach((r, j) => r.kulcs = 'f' + i + '-' + j);
-      x += m.sz; return;
+    } else {
+      korpusz(x + 0.001, K.felsoAlja, m.sz - 0.002, K.felsoM, K.felsoMely, sz);
+      const fh = K.felsoM - 2 * HEZAG;
+      if (m.t === 'ajto') ajtok(m, x, K.felsoAlja + HEZAG, K.felsoMely, fh, true, sz);
+      else if (m.t === 'buko') bukoFront(x + HEZAG, K.felsoAlja + HEZAG, K.felsoMely, fw, fh, false, M.front, sz);
+      else if (m.t === 'polc') polcok(x + 0.001, K.felsoAlja, m.sz - 0.002, K.felsoM, K.felsoMely, 2, sz);
     }
-    korpusz(x + 0.001, K.felsoAlja, m.sz - 0.002, K.felsoM, K.felsoMely, sz);
-    const fh = K.felsoM - 2 * HEZAG;
-    if (m.t === 'ajto') {
-      const w = (fw - (m.n - 1) * HEZAG) / m.n;
-      for (let j = 0; j < m.n; j++) {
-        const bal = m.n === 2 ? j === 0 : m.z !== 'J';
-        ajto(x + HEZAG + j * (w + HEZAG), K.felsoAlja + HEZAG, K.felsoMely, w, fh, bal, true, sz);
-      }
-    } else if (m.t === 'buko') {
-      bukoFront(x + HEZAG, K.felsoAlja + HEZAG, K.felsoMely, fw, fh, false, M.front, sz);
-    } else if (m.t === 'polc') {
-      polcok(x + 0.001, K.felsoAlja, m.sz - 0.002, K.felsoM, K.felsoMely, 2, sz);
+    // LED-szalag a felső szekrények alatt
+    if (S.led && m.t !== 'elszivo') {
+      doboz(m.sz - 0.04, 0.008, 0.012, M.led, x + m.sz / 2, K.felsoAlja - 0.004, K.felsoMely - 0.05, sz).castShadow = false;
+      const fny = new THREE.SpotLight('#ffe9c4', 1.6, 1.4, Math.PI / 2.6, 0.8, 1.5);
+      fny.position.set(x + m.sz / 2, K.felsoAlja - 0.01, K.felsoMely - 0.05); fny.target.position.set(x + m.sz / 2, yMunkalap, 0.25);
+      fenyek.add(fny); fenyek.add(fny.target);
     }
     mozgok.slice(elotte).forEach((r, j) => r.kulcs = 'f' + i + '-' + j);
     x += m.sz;
   });
 
+  // takaró oldalak a sor végein (front színben)
+  const oldalak = S.takaro === 'mindketto' ? [0, hossz + LAP] : S.takaro === 'bal' ? [0] : S.takaro === 'jobb' ? [hossz + LAP] : [];
+  oldalak.forEach(px => {
+    const xx = px - LAP / 2;
+    doboz(LAP, yMunkalap, K.korpuszMely + LAP, M.front, xx, yMunkalap / 2, (K.korpuszMely + LAP) / 2, konyha).userData.resz = 'takaro';
+    doboz(LAP, K.felsoM, K.felsoMely + LAP, M.front, xx, K.felsoAlja + K.felsoM / 2, (K.felsoMely + LAP) / 2, konyha).userData.resz = 'takaro';
+  });
+  egbolt.intensity = S.led ? 1.0 : 1.2;
+
   mozgok.forEach(r => { if (nyitottak.has(r.kulcs)) { r.nyitva = true; r.t = 1; } });
   utkozesek();
+  if (kijelolt && !cabGroup(kijelolt)) kijelolt = null;
   if (kijelolt) jelol(kijelolt);
 }
 
 /* ===== Ütközés: 110°, de ha az ütközhető szomszéd is nyitva, mindkettő 85° ===== */
 const SZOG_MAX = THREE.MathUtils.degToRad(110), SZOG_PAR = THREE.MathUtils.degToRad(85);
 function utkozesek() {
-  const ajtok = mozgok.filter(r => r.tipus === 'ajto'), fiokok = mozgok.filter(r => r.tipus === 'fiok');
+  const ajtoLista = mozgok.filter(r => r.tipus === 'ajto'), fiokok = mozgok.filter(r => r.tipus === 'fiok');
   const tures = 2 * HEZAG + 0.01;
-  ajtok.forEach(a => { a.szomszed = []; });
-  ajtok.forEach(a => {
-    const ax = a.obj.parent.position.x + a.obj.position.x;
-    ajtok.forEach(b => {
+  ajtoLista.forEach(a => { a.szomszed = []; });
+  ajtoLista.forEach(a => {
+    const ax = a.obj.position.x;
+    ajtoLista.forEach(b => {
       if (a === b || a.irany === b.irany || a.felso !== b.felso) return;
       const bx = b.obj.position.x;
       const egymasFele = ax < bx ? a.irany === 1 : a.irany === -1;
@@ -355,7 +414,7 @@ function utkozesek() {
       if ((a.irany === -1 && Math.abs(f.x0 + f.w - ax) < tures) || (a.irany === 1 && Math.abs(f.x0 - ax) < tures)) a.szomszed.push(f);
     });
   });
-  window.__ajtok = ajtok;
+  window.__ajtok = ajtoLista;
 }
 
 /* ===== Kijelölés keret ===== */
@@ -371,16 +430,20 @@ function jelol(c) {
   keret.position.copy(kp); konyha.add(keret);
 }
 
-/* ===== Kamera ===== */
-const kozep = new THREE.Vector3(hossz / 2, 1.1, 0.25);
-controls.target.copy(kozep);
-camera.position.set(hossz / 2 + 1.5, 1.7, 5.0);
-if (window.innerWidth < window.innerHeight) camera.position.set(hossz / 2 + 0.7, 1.5, 5.0);
+/* ===== Kamera: a konyha hosszához igazítva ===== */
+function kameraIgazit() {
+  const allo = window.innerWidth < window.innerHeight;
+  const tav = allo ? Math.max(5.0, hossz * 2.15) : Math.max(5.0, hossz * 1.45);
+  controls.target.set(hossz / 2, 1.1, 0.25);
+  camera.position.set(hossz / 2 + (allo ? 0.35 : 1.2), allo ? 1.5 : 1.7, tav);
+  controls.maxDistance = tav + 3;
+  controls.update();
+}
 
 /* ===== Felület ===== */
 const $ = id => document.getElementById(id);
-const sheet = $('sheet'), sBody = $('sBody'), sTitle = $('sTitle'), hint = $('hint');
-function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 2600); }
+const sheet = $('sheet'), sBody = $('sBody'), sTitle = $('sTitle');
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 3200); }
 function chipSor(cim, opciok, aktiv, valt) {
   const d = document.createElement('div'); d.className = 'grp';
   d.innerHTML = '<div class="glbl"></div><div class="chips"></div>'; d.firstChild.textContent = cim;
@@ -424,26 +487,54 @@ function hatfalPanel() {
   chipSor('A munkalap és a felső szekrények között', HATFAL, S.hatfal, k => { S.hatfal = k; epit(); hatfalPanel(); });
   nyit('Hátfal');
 }
+function konyhaPanel(ful) {
+  kijelolt = null; jelol(null); sBody.innerHTML = '';
+  ful = ful || 'hossz';
+  fulek([{ k: 'hossz', nev: 'Hossz' }, { k: 'takaro', nev: 'Takaró oldalak' }, { k: 'led', nev: 'LED' }], ful, konyhaPanel);
+  if (ful === 'hossz') {
+    const d = document.createElement('div'); d.className = 'grp';
+    d.innerHTML = '<div class="chips"><button type="button" class="chip" id="hM" aria-label="5 cm-rel rövidebb">−5</button>'
+      + '<input class="inp" id="hI" type="number" inputmode="numeric" min="' + HOSSZ_MIN * 100 + '" max="' + HOSSZ_MAX * 100 + '" step="1" aria-label="A konyha hossza centiméterben">'
+      + '<span class="egys">cm</span><button type="button" class="chip" id="hP" aria-label="5 cm-rel hosszabb">+5</button>'
+      + '<button type="button" class="chip" id="hOk" aria-pressed="true">Alkalmaz</button></div>';
+    sBody.appendChild(d);
+    const inp = $('hI'); inp.value = Math.round(hossz * 100);
+    const alkalmaz = () => {
+      const cm = Math.round(Number(String(inp.value).replace(',', '.')));
+      if (!cm) { toast('Adj meg egy hosszt centiméterben.'); return; }
+      hosszBeallit(cm / 100); epit(); kameraIgazit(); meret(); konyhaPanel('hossz');
+      if (cm / 100 < HOSSZ_MIN || cm / 100 > HOSSZ_MAX) toast('A hossz ' + HOSSZ_MIN * 100 + '–' + HOSSZ_MAX * 100 + ' cm között lehet.');
+    };
+    $('hM').onclick = () => { inp.value = Math.max(HOSSZ_MIN * 100, Number(inp.value) - 5); alkalmaz(); };
+    $('hP').onclick = () => { inp.value = Math.min(HOSSZ_MAX * 100, Number(inp.value) + 5); alkalmaz(); };
+    $('hOk').onclick = alkalmaz;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') alkalmaz(); });
+  }
+  if (ful === 'takaro') chipSor('Takaró oldalak', TAKARO, S.takaro, k => { S.takaro = k; epit(); konyhaPanel('takaro'); });
+  if (ful === 'led') chipSor('LED-szalag a felső szekrények alatt', [{ k: true, nev: 'Igen' }, { k: false, nev: 'Nem' }], S.led, k => { S.led = k; epit(); konyhaPanel('led'); });
+  const ill = S.ill > 0.005 ? ' + ' + Math.round(S.ill * 100) + ' cm illesztés' : '';
+  nyit('Konyha · ' + Math.round(hossz * 100) + ' cm · ' + S.also.length + ' szekrény' + ill);
+}
+$('bKonyha').onclick = () => konyhaPanel('hossz');
+
 function szekrenyPanel(c, ful) {
   const m = S[c.sor][c.i]; sBody.innerHTML = '';
   const lista = [{ k: 'szin', nev: 'Front színe' }, { k: 'funkcio', nev: 'Funkció' }];
-  if (m.t === 'ajto' || m.t === 'mosogato') lista.push({ k: 'nyitas', nev: 'Nyitás' });
-  if (m.t === 'fiok') lista.push({ k: 'fiokok', nev: 'Fiókok' });
-  if (m.t === 'fiok') lista.push({ k: 'fozolap', nev: 'Főzőlap' });
+  if (m.t === 'elszivo') lista.push({ k: 'front', nev: 'Felnyíló/ajtó' });
+  if (m.z) lista.push({ k: 'nyitas', nev: 'Nyitás' });
+  if (m.t === 'fiok') lista.push({ k: 'fiokok', nev: 'Fiókok' }, { k: 'fozolap', nev: 'Főzőlap' });
   if (!lista.some(f => f.k === ful)) ful = 'funkcio';
   fulek(lista, ful, k => szekrenyPanel(c, k));
   const ujra = () => { epit(); szekrenyPanel(c, ful); };
   if (ful === 'szin') szinSor('Minden front ezt a színt kapja', FRONT_SZINEK, S.front, i => { S.front = i; M.front.color.set(FRONT_SZINEK[i].hex); szekrenyPanel(c, ful); });
   if (ful === 'funkcio') chipSor('Mire szolgáljon ez a szekrény?', c.sor === 'also' ? ALSO_TIPUS : FELSO_TIPUS.filter(o => o.k !== 'elszivo' || fozolapAlatt(S, c.i)), m.t, k => { m.t = k; normal(m); ujra(); });
-  if (ful === 'nyitas') {
-    const akt = m.n === 2 ? '2' : (m.z === 'J' ? '1J' : '1B');
-    chipSor('Hogyan nyíljon?', [{ k: '1B', nev: '1 ajtó, bal' }, { k: '1J', nev: '1 ajtó, jobb' }, { k: '2', nev: '2 ajtó', tiltva: m.sz < 0.6 }],
-      akt, k => { if (k === '2') m.n = 2; else { m.n = 1; m.z = k === '1J' ? 'J' : 'B'; } normal(m); ujra(); });
-  }
+  if (ful === 'front') chipSor('Az elszívó fölötti szekrény frontja', [{ k: 'buko', nev: 'Felnyíló' }, { k: 'ajto', nev: ajtoszam(m) === 2 ? '2 ajtó' : '1 ajtó' }], m.f, k => { m.f = k; normal(m); ujra(); });
+  if (ful === 'nyitas') chipSor('Merre nyíljon?', [{ k: 'B', nev: 'Balra nyílik' }, { k: 'J', nev: 'Jobbra nyílik' }], m.z, k => { m.z = k; ujra(); });
   if (ful === 'fiokok') chipSor('Hány fiók legyen?', [2, 3, 4].map(n => ({ k: n, nev: n + ' fiók' })), m.n, k => { m.n = k; ujra(); });
   if (ful === 'fozolap') chipSor('Legyen fölötte főzőlap?', [{ k: true, nev: 'Igen' }, { k: false, nev: 'Nem' }], !!m.fozolap, k => { m.fozolap = k; ujra(); });
   kijelolt = c; jelol(c);
-  nyit((c.sor === 'also' ? 'Alsó' : 'Felső') + ' szekrény · ' + Math.round(m.sz * 100) + ' cm' + (ful === 'szin' ? ' · ' + FRONT_SZINEK[S.front].nev : ''));
+  const ajtoInfo = (m.t === 'ajto' || m.t === 'mosogato') ? ' · ' + ajtoszam(m) + ' ajtó' : '';
+  nyit((c.sor === 'also' ? 'Alsó' : 'Felső') + ' · ' + Math.round(m.sz * 100) + ' cm · ' + NEV[m.t] + ajtoInfo + (ful === 'szin' ? ' · ' + FRONT_SZINEK[S.front].nev : ''));
 }
 $('bMind').onclick = () => { const ny = !mozgok.some(r => r.nyitva); mozgok.forEach(r => r.nyitva = ny); };
 
@@ -461,23 +552,92 @@ canvas.addEventListener('pointerup', e => {
   const o = hit.object;
   if (o.userData.resz === 'munkalap') return munkalapPanel();
   if (o.userData.resz === 'hatfal' || o.userData.resz === 'fal') return hatfalPanel();
+  if (o.userData.resz === 'takaro') return konyhaPanel('takaro');
   let g = o; while (g && !g.userData.cab) g = g.parent;
   if (!g) { zar(); return; }
   if (o.userData.mozgo) { o.userData.mozgo.nyitva = !o.userData.mozgo.nyitva; return szekrenyPanel(g.userData.cab, 'szin'); }
   szekrenyPanel(g.userData.cab, 'funkcio');
 });
 
+/* ===== Tételes lista ===== */
+function link() { return 'https://www.kavaibutor.hu/3d-proba?src=megosztas#k=' + b64e(JSON.stringify(S)); }
+function tetelesLista() {
+  const cm = v => Math.round(v * 100) + ' cm';
+  const L = [];
+  let ajtoDb = 0, fiokDb = 0, bukoDb = 0;
+  L.push('Konyha – tételes lista (3D látványvázlat alapján)');
+  L.push('');
+  L.push('Hossz: ' + cm(hossz) + (S.ill > 0.005 ? ' (ebből illesztőléc: ' + cm(S.ill) + ')' : ''));
+  L.push('Front színe: ' + FRONT_SZINEK[S.front].nev);
+  L.push('Munkalap: ' + MUNKALAP_SZINEK[S.munkalap].nev + ', ' + cm(hossz) + ' hosszú, ' + cm(K.munkalapMely) + ' mély');
+  L.push('Hátfal: ' + (S.hatfal === 'nincs' ? 'nincs' : (S.hatfal === 'csempe' ? 'csempe' : 'dekor (munkalap színben)') + ', kb. ' + (hossz * (K.felsoAlja - yMunkalap - K.munkalapV)).toFixed(2).replace('.', ',') + ' m²'));
+  L.push('Takaró oldalak: ' + ({ nincs: 'nincs', bal: 'bal oldalon (alsó + felső)', jobb: 'jobb oldalon (alsó + felső)', mindketto: 'mindkét oldalon (2 alsó + 2 felső)' })[S.takaro]);
+  L.push('LED a felső szekrények alatt: ' + (S.led ? 'igen, kb. ' + cm(S.felso.filter(m => m.t !== 'elszivo').reduce((s, m) => s + m.sz, 0)) : 'nem'));
+  L.push('');
+  L.push('ALSÓ SZEKRÉNYEK (balról jobbra)');
+  S.also.forEach((m, i) => {
+    let r = (i + 1) + '. ' + cm(m.sz) + ' – ' + NEV[m.t];
+    if (m.t === 'ajto' || m.t === 'mosogato') { const n = ajtoszam(m); ajtoDb += n; r += ', ' + n + ' ajtó' + (n === 1 ? (m.z === 'J' ? ', jobbra nyílik' : ', balra nyílik') : ''); }
+    if (m.t === 'fiok') { fiokDb += m.n; r += ', ' + m.n + ' fiók'; }
+    if (m.t === 'suto' || m.t === 'sutofozo') { fiokDb += 1; r += ', beépített sütő + 1 fiók'; }
+    if (m.fozolap) r += ', fölötte főzőlap';
+    if (m.t === 'mosogato') r += ', mosogató + csaptelep';
+    L.push(r);
+  });
+  L.push('');
+  L.push('FELSŐ SZEKRÉNYEK (balról jobbra)');
+  S.felso.forEach((m, i) => {
+    let r = (i + 1) + '. ' + cm(m.sz) + ' – ' + NEV[m.t];
+    if (m.t === 'ajto') { const n = ajtoszam(m); ajtoDb += n; r += ', ' + n + ' ajtó' + (n === 1 ? (m.z === 'J' ? ', jobbra nyílik' : ', balra nyílik') : ''); }
+    if (m.t === 'buko') { bukoDb += 1; r += ', felnyíló front'; }
+    if (m.t === 'elszivo') {
+      r += ', beépíthető páraelszívó, fölötte ';
+      if (m.f === 'ajto') { const n = ajtoszam(m); ajtoDb += n; r += n + ' ajtós szekrény' + (n === 1 ? (m.z === 'J' ? ' (jobbra nyílik)' : ' (balra nyílik)') : ''); }
+      else { bukoDb += 1; r += 'felnyíló frontos szekrény'; }
+    }
+    L.push(r);
+  });
+  L.push('');
+  L.push('ÖSSZESÍTŐ');
+  L.push('Ajtó: ' + ajtoDb + ' db, fiók: ' + fiokDb + ' db, felnyíló front: ' + bukoDb + ' db, fogantyú: ' + (ajtoDb + fiokDb + bukoDb) + ' db');
+  L.push('Korpusz: ' + S.also.length + ' alsó + ' + S.felso.length + ' felső');
+  L.push('');
+  L.push('Az összeállítás megnyitása: ' + link());
+  L.push('');
+  L.push('Ez egy látványvázlat alapján készült lista, nem árajánlat és nem gyártási terv.');
+  return L.join('\n');
+}
+window.__lista = tetelesLista;
+
+/* ===== Kérem e-mailben: egyelőre csak a Kávai Bútor címére megy ===== */
+const API = 'https://script.google.com/macros/s/AKfycbwfoR2eUKlQ-pNWAeW1QBKNI4Ont7lauovWO8NcNynlkMWENnDaR4ONkSVFbCoczCPoyg/exec';
+$('bLista').onclick = async () => {
+  const szoveg = tetelesLista(), gomb = $('bLista');
+  gomb.disabled = true; gomb.textContent = 'Küldés…';
+  let ok = false;
+  try {
+    const teszt = !!(window.KB_STAT && KB_STAT.tester);
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'lista', szoveg, hossz: Math.round(hossz * 100), teszt }) });
+    const j = await r.json(); ok = !!(j && j.ok);
+  } catch (e) {}
+  gomb.disabled = false; gomb.textContent = 'Kérem e-mailben a tételes listát';
+  if (ok) { toast('Elküldtük a listát.'); return; }
+  // tartalék: a látogató saját levelezője nyílik meg a kitöltött levéllel
+  location.href = 'mailto:ajanlat@kavaibutor.hu?subject=' + encodeURIComponent('3D konyha – tételes lista (' + Math.round(hossz * 100) + ' cm)')
+    + '&body=' + encodeURIComponent(szoveg.slice(0, 1800));
+};
+
 /* ===== Megosztó kép: 1080×1350, a logó és a cím a képbe égetve ===== */
 const logo = new Image(); logo.src = 'img/logo-feher.png';
-function link() { return 'https://www.kavaibutor.hu/3d-proba?src=megosztas#k=' + b64e(JSON.stringify(S)); }
 function kepKeszit() {
   const W = 1080, H = 1350, also = 250;
   if (keret) keret.visible = false;
-  // a képen minden front csukva, és egy rögzített, jól kivágott nézet
-  const allas = mozgok.map(r => [r.t, r.szog]);
+  const allas = mozgok.map(r => [r.t, r.szog]);   // a képen minden front csukva
   mozgok.forEach(r => { r.t = 0; r.szog = 0; if (r.tipus === 'ajto') r.obj.rotation.y = 0; else if (r.tipus === 'fiok') r.obj.position.z = r.alapZ; else r.obj.rotation.x = 0; });
   const kam = new THREE.PerspectiveCamera(42, W / (H - also), 0.05, 50);
-  kam.position.set(hossz / 2 + 0.9, 1.45, 4.2); kam.lookAt(hossz / 2, 1.12, 0.3);
+  const tav = Math.max(4.2, hossz * 1.55);
+  kam.position.set(hossz / 2 + 0.9, 1.45, tav); kam.lookAt(hossz / 2, 1.12, 0.3);
   const regiPR = renderer.getPixelRatio(), regi = renderer.getSize(new THREE.Vector2());
   renderer.setPixelRatio(1); renderer.setSize(W, H - also, false);
   renderer.render(scene, kam);
@@ -489,11 +649,9 @@ function kepKeszit() {
   meret();
   mozgok.forEach((r, i) => { r.t = allas[i][0]; r.szog = allas[i][1]; });
   if (keret) keret.visible = true;
-  // címke a kép bal felső sarkában
   g.font = '700 22px Archivo, Arial, sans-serif'; g.textBaseline = 'middle';
   const cimke = 'LÁTVÁNYVÁZLAT'; const cw = g.measureText(cimke).width + 28;
   g.fillStyle = 'rgba(27,26,27,.85)'; g.fillRect(32, 32, cw, 44); g.fillStyle = '#e7e9ec'; g.fillText(cimke, 46, 54);
-  // alsó sáv: logó + szöveg + cím
   const y0 = H - also;
   g.fillStyle = '#1b1a1b'; g.fillRect(0, y0, W, also);
   g.fillStyle = '#3a3a3c'; g.fillRect(0, y0, W, 2);
@@ -527,7 +685,7 @@ $('bOszt').onclick = async () => {
 
 /* ===== Méretezés és animáció ===== */
 function meret() {
-  const lent = (sheet && sheet.classList.contains('open')) ? sheet.offsetHeight : document.getElementById('bar').offsetHeight;
+  const lent = sheet.classList.contains('open') ? sheet.offsetHeight : $('bar').offsetHeight;
   const w = window.innerWidth, h = Math.max(200, window.innerHeight - lent);
   canvas.style.height = h + 'px';
   renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -539,9 +697,9 @@ function meret() {
   if (tol > 0) camera.setViewOffset(w, h, 0, -tol, w, h);
   camera.updateProjectionMatrix();
 }
-window.addEventListener('resize', meret); meret();
+window.addEventListener('resize', meret);
 
-epit();
+epit(); kameraIgazit(); meret();
 const ora = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(ora.getDelta(), 0.05), k = Math.min(1, dt * 8);
