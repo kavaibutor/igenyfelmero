@@ -3,3 +3,4 @@ Disallow: /folytatas
 Sitemap: https://www.kavaibutor.hu/sitemap.xml
 Disallow: /3d-proba
 Disallow: /qr
+Disallow: /chat-proba
