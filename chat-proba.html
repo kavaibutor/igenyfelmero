@@ -24,8 +24,9 @@ header .cim{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:u
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .chips button{background:transparent;color:#e7e9ec;border:1px solid #4a4a4c;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .chips button:hover{border-color:#e7e9ec}
-.cta{display:none;margin:0 auto;max-width:760px;width:100%;padding:0 clamp(16px,5vw,80px) 8px}
-.cta a{display:block;text-align:center;background:#e7e9ec;color:#1b1a1b;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:12px;font-size:14px}
+.cta{display:none;gap:8px;margin:0 auto;max-width:760px;width:100%;padding:0 clamp(16px,5vw,80px) 8px}
+.cta a{flex:1;display:block;text-align:center;background:#e7e9ec;color:#1b1a1b;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:12px;font-size:14px}
+.cta a.email{flex:0 0 auto;padding:12px 18px;background:transparent;color:#e7e9ec;border:1px solid #e7e9ec}
 form{flex:none;max-width:760px;width:100%;margin:0 auto;padding:8px clamp(16px,5vw,80px) 6px;display:flex;gap:8px}
 input[type=text]{flex:1;min-width:0;background:#262526;color:#e7e9ec;border:1px solid #3a3a3c;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px}
 input[type=text]:focus{outline:none;border-color:#e7e9ec}
@@ -39,7 +40,7 @@ form button:disabled{opacity:.5;cursor:default}
 <body>
 <header><a href="/" aria-label="Kávai Bútor főoldal"><img src="img/logo-feher.png" alt="Kávai Bútor"></a><span class="cim">Kérdezz tőlünk</span></header>
 <div id="log" aria-live="polite"></div>
-<div class="cta" id="cta"><a id="ctaLink" href="igenyfelmero">Ársáv 15–30 perc alatt: igényfelmérő</a></div>
+<div class="cta" id="cta"><a id="ctaLink" href="igenyfelmero">Ársáv 15–30 perc alatt: igényfelmérő</a><a class="email" id="ctaMail" href="mailto:ajanlat@kavaibutor.hu">E-mail</a></div>
 <form id="f" autocomplete="off">
   <input type="text" id="q" maxlength="500" placeholder="Írd ide a kérdésed…" aria-label="Kérdés">
   <button type="submit" id="send">Küldés</button>
@@ -92,12 +93,14 @@ form button:disabled{opacity:.5;cursor:default}
         w.remove();
         if(j&&j.ok){hist.push({r:'a',t:j.t}); add('a',j.t)}
         else{hist.pop(); add('a',ERR[(j&&j.error)]||ERR.hiba)}
-        if(nU>=2) cta.style.display='block';
+        if(nU>=2||/@kavaibutor\.hu|kavaibutor\.hu\/igenyfelmero/.test(j&&j.t||'')) cta.style.display='flex';
       })
       .catch(function(){w.remove(); hist.pop(); add('a',ERR.hiba)})
       .then(function(){busy=false; btn.disabled=false; q.focus()});
   }
   f.addEventListener('submit',function(e){e.preventDefault(); var t=q.value.trim(); if(!t) return; q.value=''; ask(t)});
+  document.getElementById('ctaMail').addEventListener('click',function(){ if(window.KB_STAT) KB_STAT.ev('chat-email',sid) });
+  document.getElementById('ctaLink').addEventListener('click',function(){ if(window.KB_STAT) KB_STAT.ev('chat-igenyfelmero',sid) });
   add('a','Szia! A Kávai Bútor segítője vagyok. Kérdezz bátran a bútorainkról és a rendelés menetéről.');
   chips();
 })();
