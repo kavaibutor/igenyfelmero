@@ -25,14 +25,14 @@ header .cim{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:u
 .chips button{background:transparent;color:#e7e9ec;border:1px solid #4a4a4c;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .chips button:hover{border-color:#e7e9ec}
 .cta{display:none;gap:8px;margin:0 auto;max-width:760px;width:100%;padding:0 clamp(16px,5vw,80px) 8px}
-.cta a{flex:1;display:block;text-align:center;background:#e7e9ec;color:#1b1a1b;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:12px;font-size:14px}
-.cta a.email{flex:0 0 auto;padding:12px 18px;background:transparent;color:#e7e9ec;border:1px solid #e7e9ec}
+.cta a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;background:#e7e9ec;color:#1b1a1b;font-weight:700;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:8px 10px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px}
+.cta a.email{flex:0 0 auto;padding:8px 16px;background:transparent;color:#e7e9ec;border:1px solid #4a4a4c}
 form{flex:none;max-width:760px;width:100%;margin:0 auto;padding:8px clamp(16px,5vw,80px) 6px;display:flex;gap:8px}
 input[type=text]{flex:1;min-width:0;background:#262526;color:#e7e9ec;border:1px solid #3a3a3c;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px}
 input[type=text]:focus{outline:none;border-color:#e7e9ec}
 form button{background:#e7e9ec;color:#1b1a1b;border:0;border-radius:10px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
 form button:disabled{opacity:.5;cursor:default}
-.lab{flex:none;max-width:760px;width:100%;margin:0 auto;padding:0 clamp(16px,5vw,80px) calc(10px + env(safe-area-inset-bottom));font-size:12px;line-height:17px;color:#a2a2a6}
+.lab{flex:none;max-width:760px;width:100%;margin:0 auto;padding:0 clamp(16px,5vw,80px) calc(10px + env(safe-area-inset-bottom));font-size:10.5px;line-height:14px;color:#8a8a8e}
 .lab a{color:#a2a2a6}
 </style>
 <script src="stat.js"></script>
@@ -40,12 +40,12 @@ form button:disabled{opacity:.5;cursor:default}
 <body>
 <header><a href="/" aria-label="Kávai Bútor főoldal"><img src="img/logo-feher.png" alt="Kávai Bútor"></a><span class="cim">Káv AI</span></header>
 <div id="log" aria-live="polite"></div>
-<div class="cta" id="cta"><a id="ctaLink" href="igenyfelmero">Ársáv 15–30 perc alatt: igényfelmérő</a><a class="email" id="ctaMail" href="mailto:ajanlat@kavaibutor.hu">E-mail</a></div>
+<div class="cta" id="cta"><a id="ctaLink" href="igenyfelmero">Igényfelmérő: ársáv 15–30 perc alatt</a><a class="email" id="ctaMail" href="mailto:ajanlat@kavaibutor.hu">E-mail</a></div>
 <form id="f" autocomplete="off">
   <input type="text" id="q" maxlength="500" placeholder="Írd ide a kérdésed…" aria-label="Kérdés">
   <button type="submit" id="send">Küldés</button>
 </form>
-<p class="lab">AI-asszisztens, tévedhet. Árat és határidőt nem mond, azt az igényfelmérő vagy e-mail alapján adjuk meg. Ne írj be személyes adatot: az üzeneteid feldolgozásra az Anthropic (USA) AI-szolgáltatásához kerülnek. A beszélgetést a szolgáltatás javítására 90 napig megőrizzük, név és IP-cím nélkül. <a href="adatkezeles" target="_blank" rel="noopener" style="color:inherit">Adatkezelési tájékoztató</a></p>
+<p class="lab">AI-asszisztens, tévedhet. Ne írj be személyes adatot: az üzenetek az Anthropic (USA) AI-szolgáltatásához kerülnek, és 90 napig megőrizzük őket, név és IP-cím nélkül. <a href="adatkezeles" target="_blank" rel="noopener" style="color:inherit">Adatkezelési tájékoztató</a></p>
 <script>
 (function(){
   var API='https://script.google.com/macros/s/AKfycbwfoR2eUKlQ-pNWAeW1QBKNI4Ont7lauovWO8NcNynlkMWENnDaR4ONkSVFbCoczCPoyg/exec';
